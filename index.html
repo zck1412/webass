@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Raumania — Hanoi Integrated Payment System on Public Transport</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --editorial-accent: #B45309;
+      --editorial-gold: #9A6B26;
+      --editorial-alabaster: #F8F7F4;
+      --editorial-stone: #FAFAF9;
+      --editorial-ink: #1F2937;
+      --editorial-body: #374151;
+      --editorial-border: #E7E5E4;
+      --editorial-rule: #D6D3D1;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--editorial-body);
+      background-color: #FFFFFF;
+      scroll-behavior: smooth;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .font-serif-editorial {
+      font-family: "Merriweather", "Lora", Georgia, "Times New Roman", serif;
+    }
+
+    /* Sticky Navbar Scroll Morph (300ms ease) */
+    #site-navbar {
+      transition: background-color 300ms ease, color 300ms ease, box-shadow 300ms ease, border-color 300ms ease, backdrop-filter 300ms ease;
+    }
+
+    #site-navbar.nav-transparent {
+      background: linear-gradient(180deg, rgba(18, 16, 14, 0.56) 0%, rgba(18, 16, 14, 0.18) 72%, rgba(18, 16, 14, 0) 100%);
+      color: #FFFFFF;
+      border-bottom: 1px solid transparent;
+    }
+
+    #site-navbar.nav-scrolled {
+      background-color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #1E293B;
+      border-bottom: 1px solid rgba(231, 229, 228, 0.9);
+      box-shadow: 0 4px 20px rgba(18, 16, 14, 0.06);
+    }
+
+    #site-navbar.nav-transparent .uts-badge {
+      background-color: #FFFFFF;
+      color: #1F2937;
+    }
+
+    #site-navbar.nav-scrolled .uts-badge {
+      background-color: #1F2937;
+      color: #FFFFFF;
+    }
+
+    /* Center-out animated underline on nav links */
+    .nav-link {
+      position: relative;
+      padding-bottom: 4px;
+      transition: color 250ms ease;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background-color: currentColor;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.is-active::after {
+      transform: scaleX(1);
+    }
+
+    #site-navbar.nav-scrolled .nav-link.is-active {
+      color: var(--editorial-gold);
+    }
+
+    #site-navbar.nav-scrolled .nav-link.is-active::after {
+      background-color: var(--editorial-gold);
+    }
+
+    /* Smooth fade-down dropdown menus */
+    .dropdown-panel {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition: opacity 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1), visibility 220ms ease;
+      pointer-events: none;
+    }
+
+    .dropdown-group:hover .dropdown-panel,
+    .dropdown-group.open .dropdown-panel {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Ultra-thin 2px Reading Progress Indicator */
+    #reading-progress {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, #9A6B26 0%, #B45309 100%);
+      transition: width 80ms linear;
+      pointer-events: none;
+    }
+
+    /* Hero Sizing & Ambient Slow Zoom (1.0 -> 1.04) */
+    .hero-home-height {
+      height: 68vh;
+      min-height: 520px;
+      max-height: 760px;
+    }
+
+    .hero-sub-height {
+      height: 38vh;
+      min-height: 280px;
+      max-height: 400px;
+    }
+
+    .hero-bg-layer {
+      position: absolute;
+      inset: -6% 0;
+      width: 100%;
+      height: 112%;
+      object-fit: cover;
+      object-position: center 45%;
+      will-change: transform;
+      animation: heroAmbientZoom 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes heroAmbientZoom {
+      from { transform: scale(1.0); }
+      to { transform: scale(1.04); }
+    }
+
+    .hero-amber-overlay {
+      background: linear-gradient(180deg, rgba(18, 16, 14, 0.55) 0%, rgba(18, 16, 14, 0.35) 50%, rgba(18, 16, 14, 0.65) 100%);
+    }
+
+    /* Hero Entrance Animations */
+    .hero-frame-enter {
+      opacity: 0;
+      transform: scale(0.975);
+      animation: frameReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hero-title-enter {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: riseFade 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+    }
+
+    .hero-subtitle-enter {
+      opacity: 0;
+      transform: translateY(14px);
+      animation: riseFade 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.36s forwards;
+    }
+
+    .scroll-cue-float {
+      animation: gentleFloat 2.4s ease-in-out infinite;
+    }
+
+    @keyframes frameReveal {
+      from { opacity: 0; transform: scale(0.975); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes riseFade {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); opacity: 0.82; }
+      50% { transform: translateY(5px); opacity: 1; }
+    }
+
+    /* Smooth 250ms Crossfade Page Transition */
+    #page-root {
+      transition: opacity 250ms ease;
+      opacity: 1;
+    }
+
+    #page-root.page-fading-out {
+      opacity: 0;
+    }
+
+    /* Staggered Scroll-Reveal Elements */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 600ms ease-out, transform 600ms ease-out;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Classic Editorial Serif Drop Cap */
+    .drop-cap::first-letter {
+      float: left;
+      font-family: "Merriweather", "Lora", Georgia, "Times New Roman", serif;
+      font-size: 3.2rem;
+      line-height: 0.85;
+      padding-right: 11px;
+      padding-top: 5px;
+      color: var(--editorial-gold);
+      font-weight: 700;
+    }
+
+    /* Minimal Architectural Index Block (Explore the Design Process) */
+    .process-index-card {
+      border-top: 1.5px solid var(--editorial-rule);
+      transition: border-color 280ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .process-index-card:hover {
+      border-top-color: var(--editorial-gold);
+      transform: translateY(-4px);
+    }
+
+    .process-index-card .process-arrow {
+      display: inline-block;
+      transition: transform 250ms ease, color 250ms ease;
+    }
+
+    .process-index-card:hover .process-arrow {
+      transform: translateX(4px);
+      color: var(--editorial-gold);
+    }
+
+    /* Editorial Image Frame, Lightbox Trigger & Hover Zoom */
+    .editorial-photo-wrap {
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+      position: relative;
+      cursor: zoom-in;
+    }
+
+    .editorial-photo-wrap img {
+      transition: transform 400ms ease;
+    }
+
+    .editorial-photo-wrap:hover img {
+      transform: scale(1.02);
+    }
+
+    .photo-zoom-hint {
+      opacity: 0;
+      transition: opacity 250ms ease;
+    }
+
+    .editorial-photo-wrap:hover .photo-zoom-hint {
+      opacity: 1;
+    }
+
+    /* Interactive Image Lightbox Modal */
+    #image-lightbox {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 240ms ease, visibility 240ms ease;
+    }
+
+    #image-lightbox.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    #image-lightbox .lightbox-inner {
+      transform: scale(0.96);
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #image-lightbox.is-open .lightbox-inner {
+      transform: scale(1);
+    }
+
+    /* Previous / Next & Back-to-Top Arrow Micro-Interactions */
+    .nav-prev-btn .arrow-prev,
+    .nav-next-btn .arrow-next,
+    .cta-text-link .arrow-next,
+    .back-top-btn .arrow-up {
+      display: inline-block;
+      transition: transform 250ms ease;
+    }
+
+    .nav-prev-btn:hover .arrow-prev { transform: translateX(-4px); }
+    .nav-next-btn:hover .arrow-next,
+    .cta-text-link:hover .arrow-next { transform: translateX(4px); }
+    .back-top-btn:hover .arrow-up { transform: translateY(-3px); }
+
+    .editorial-body {
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--editorial-body);
+    }
+
+    .academic-table th,
+    .academic-table td {
+      padding: 16px 20px;
+    }
+
+    .section-num {
+      color: var(--editorial-gold);
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body class="bg-white text-[#374151] antialiased">
+
+  <!-- Top Horizontal Navigation Bar -->
+  <header id="site-navbar" class="nav-transparent fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+
+      <!-- Left: UTS Badge + The Raumania Serif Title -->
+      <button onclick="navigate('home')" class="flex items-center gap-3 cursor-pointer shrink-0 text-left group">
+        <span class="uts-badge inline-flex items-center justify-center px-2.5 py-1 text-[11px] font-bold tracking-[0.14em] rounded-[2px] transition duration-300">
+          UTS
+        </span>
+        <span class="font-serif-editorial text-lg font-normal tracking-tight">
+          The Raumania
+        </span>
+      </button>
+
+      <!-- Right: Horizontal Navigation Links -->
+      <nav id="desktop-nav" class="hidden lg:flex items-center gap-6 text-[13.5px] font-medium"></nav>
+
+      <!-- Mobile Toggle -->
+      <button onclick="toggleMobileMenu()" class="lg:hidden p-2 -mr-2 rounded cursor-pointer hover:bg-black/10" aria-label="Toggle menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Ultra-thin 2px Reading Progress Indicator -->
+    <div id="reading-progress"></div>
+
+    <!-- Mobile Menu Panel -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white text-[#1E293B] border-t border-stone-200 shadow-lg max-h-[80vh] overflow-y-auto">
+      <div id="mobile-menu-links" class="px-6 py-4 space-y-1 text-sm"></div>
+    </div>
+  </header>
+
+  <!-- Main Page Stage (Crossfade transition on navigation) -->
+  <main id="page-root"></main>
+
+  <!-- Understated Academic Footer + Back to Top -->
+  <footer class="bg-[#F8F7F4] border-t border-[#E7E5E4] px-6 sm:px-10 py-10">
+    <div class="max-w-[1040px] mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-stone-500">
+      <div class="leading-relaxed">
+        <span class="font-serif-editorial font-semibold text-[#1F2937]">Team The Raumania</span>
+        <span class="mx-2 text-stone-300">•</span>
+        <span>University of Technology Sydney (UTS)</span>
+        <span class="mx-2 text-stone-300">•</span>
+        <span>Hanoi Integrated Public Transport Payment System</span>
+      </div>
+      <button onclick="scrollToTop()" class="back-top-btn shrink-0 inline-flex items-center gap-1.5 font-medium text-[#1F2937] hover:text-[#9A6B26] transition cursor-pointer">
+        <span>Back to Top</span>
+        <span class="arrow-up">↑</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Minimal Full-Screen Interactive Image Lightbox -->
+  <div id="image-lightbox" onclick="closeLightbox()" class="fixed inset-0 z-[100] bg-stone-950/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-8">
+    <button onclick="closeLightbox()" class="absolute top-5 right-6 text-white/80 hover:text-white text-sm tracking-widest uppercase px-3 py-1.5 rounded border border-white/20 hover:border-white/50 transition cursor-pointer">
+      Close ✕
+    </button>
+    <div class="lightbox-inner max-w-5xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="" class="max-h-[80vh] w-auto max-w-full rounded-[6px] shadow-2xl object-contain" />
+      <p id="lightbox-caption" class="mt-4 text-xs sm:text-sm italic text-stone-300 text-center max-w-2xl leading-relaxed"></p>
+    </div>
+  </div>
+
+  <script>
+    const HERO_PHOTO = "./assets/images/hanoi-old-quarter.jpg";
+    const COMMUTER_PHOTO = "./assets/images/commuter-validator.jpg";
+
+    const ALL_PAGES = [
+      { id: 'home', title: 'Home' },
+      { id: 'project-details', title: 'Project Details & Background' },
+      { id: 'problem-description', title: 'Problem Description' },
+      { id: 'design-criteria', title: 'Design Criteria', parent: 'Problem Description', parentId: 'problem-description' },
+      { id: 'design-options', title: 'Design Solution Options' },
+      { id: 'design-option-1', title: 'Design option 1', parent: 'Design Solution Options', parentId: 'design-options' },
+      { id: 'design-selection', title: 'Design Selection' },
+      { id: 'detailed-design', title: 'Detailed Design', parent: 'Design Selection', parentId: 'design-selection' },
+      { id: 'implementation-plan', title: 'Implementation Plan', parent: 'Design Selection', parentId: 'design-selection' },
+      { id: 'prototyping', title: 'Prototyping', parent: 'Design Selection', parentId: 'design-selection' },
+      { id: 'cost-analysis', title: 'Cost Analysis', parent: 'Design Selection', parentId: 'design-selection' },
+      { id: 'other-considerations', title: 'Other considerations' },
+      { id: 'recommendations', title: 'Recommendations', parent: 'Other considerations', parentId: 'other-considerations' },
+      { id: 'references', title: 'References' },
+      { id: 'contact', title: 'Contact & Help' }
+    ];
+
+    const TOP_MENU = [
+      { id: 'home', label: 'Home' },
+      { id: 'project-details', label: 'Project Details & Background' },
+      {
+        id: 'problem-description',
+        label: 'Problem Description',
+        items: [
+          { id: 'problem-description', label: 'Problem Description' },
+          { id: 'design-criteria', label: 'Design Criteria' }
+        ]
+      },
+      {
+        id: 'design-options',
+        label: 'Design Solution Options',
+        items: [
+          { id: 'design-options', label: 'Design Solution Options' },
+          { id: 'design-option-1', label: 'Design option 1' }
+        ]
+      },
+      {
+        id: 'design-selection',
+        label: 'Design Selection',
+        items: [
+          { id: 'design-selection', label: 'Design Selection' },
+          { id: 'detailed-design', label: 'Detailed Design' },
+          { id: 'implementation-plan', label: 'Implementation Plan' },
+          { id: 'prototyping', label: 'Prototyping' },
+          { id: 'cost-analysis', label: 'Cost Analysis' }
+        ]
+      },
+      {
+        id: 'more',
+        label: 'More',
+        items: [
+          { id: 'other-considerations', label: 'Other considerations' },
+          { id: 'recommendations', label: 'Recommendations' },
+          { id: 'references', label: 'References' },
+          { id: 'contact', label: 'Contact & Help' }
+        ]
+      }
+    ];
+
+    let currentPageId = 'home';
+    let revealObserver = null;
+    let navTransitionTimer = null;
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scrollToHomeOverview() {
+      const target = document.getElementById('home-overview');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function openLightbox(src, caption) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-img').alt = caption || '';
+      document.getElementById('lightbox-caption').textContent = caption || '';
+      document.getElementById('image-lightbox').classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('image-lightbox').classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    function handleScroll() {
+      const scrollY = window.scrollY || document.documentElement.scrollTop;
+      const nav = document.getElementById('site-navbar');
+
+      if (scrollY > 56) {
+        nav.classList.remove('nav-transparent');
+        nav.classList.add('nav-scrolled');
+      } else {
+        nav.classList.add('nav-transparent');
+        nav.classList.remove('nav-scrolled');
+      }
+
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollY / docHeight) * 100)) : 0;
+      document.getElementById('reading-progress').style.width = progress + '%';
+
+      const parallaxWrap = document.getElementById('hero-parallax-wrap');
+      if (parallaxWrap && scrollY < 760) {
+        parallaxWrap.style.transform = `translate3d(0, ${Math.round(scrollY * 0.2)}px, 0)`;
+      }
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    function initScrollReveal() {
+      if (revealObserver) revealObserver.disconnect();
+      const targets = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        targets.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+
+      revealObserver = new IntersectionObserver((entries) => {
+        const visibleBatch = entries.filter(e => e.isIntersecting);
+        visibleBatch.forEach((entry, batchIdx) => {
+          const delay = Math.min(batchIdx * 80, 480);
+          entry.target.style.transitionDelay = delay + 'ms';
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+
+      targets.forEach(el => revealObserver.observe(el));
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function renderNavigation() {
+      const desktop = document.getElementById('desktop-nav');
+      desktop.innerHTML = TOP_MENU.map(m => {
+        const isActive = m.id === currentPageId || (m.items && m.items.some(i => i.id === currentPageId));
+        if (!m.items) {
+          return `
+            <button onclick="navigate('${m.id}')" class="nav-link whitespace-nowrap cursor-pointer ${isActive ? 'is-active' : ''}">
+              ${m.label}
+            </button>
+          `;
+        }
+        return `
+          <div class="dropdown-group relative py-2">
+            <button onclick="${m.id !== 'more' ? `navigate('${m.id}')` : 'this.parentElement.classList.toggle(\'open\')'}" class="nav-link inline-flex items-center gap-1 whitespace-nowrap cursor-pointer ${isActive ? 'is-active' : ''}">
+              <span>${m.label}</span>
+              <span class="text-[10px] opacity-80">▾</span>
+            </button>
+            <div class="dropdown-panel absolute ${m.id === 'more' ? 'right-0' : 'left-0'} top-full pt-2 z-50">
+              <div class="bg-white text-[#1E293B] border border-[#E7E5E4] rounded-[6px] shadow-lg py-1.5 min-w-[220px]">
+                ${m.items.map(sub => `
+                  <button onclick="navigate('${sub.id}')" class="w-full text-left px-4 py-2 text-[13.5px] hover:bg-[#F8F7F4] hover:text-[#9A6B26] transition cursor-pointer ${currentPageId === sub.id ? 'font-semibold text-[#9A6B26] bg-[#F8F7F4]' : 'text-stone-700'}">
+                    ${sub.label}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const mobile = document.getElementById('mobile-menu-links');
+      mobile.innerHTML = ALL_PAGES.map(p => `
+        <button onclick="navigate('${p.id}')" class="w-full text-left py-2 rounded px-2 hover:bg-[#F8F7F4] cursor-pointer ${p.parent ? 'pl-6 text-stone-600' : 'font-medium text-stone-900'} ${currentPageId === p.id ? 'bg-[#F8F7F4] font-semibold text-[#9A6B26]' : ''}">
+          ${p.title}
+        </button>
+      `).join('');
+    }
+
+    function renderSubPageBanner(pageObj, displayTitle) {
+      const crumbs = [
+        `<button onclick="navigate('home')" class="hover:text-white transition cursor-pointer">Home</button>`
+      ];
+      if (pageObj.parent && pageObj.parentId) {
+        crumbs.push(`<span class="opacity-50 mx-2">/</span>`);
+        crumbs.push(`<button onclick="navigate('${pageObj.parentId}')" class="hover:text-white transition cursor-pointer">${pageObj.parent}</button>`);
+      }
+      crumbs.push(`<span class="opacity-50 mx-2">/</span>`);
+      crumbs.push(`<span class="text-white">${pageObj.title}</span>`);
+
+      return `
+        <section class="hero-sub-height relative overflow-hidden pt-20 pb-10 px-6 flex flex-col items-center justify-center text-center">
+          <div id="hero-parallax-wrap" class="absolute inset-0 pointer-events-none">
+            <img src="${HERO_PHOTO}" alt="Hanoi Old Quarter street" class="hero-bg-layer" />
+          </div>
+          <div class="hero-amber-overlay absolute inset-0 pointer-events-none"></div>
+
+          <div class="relative z-10 max-w-[820px] w-full flex flex-col items-center">
+            <!-- Breadcrumb Trail above Architectural White Frame -->
+            <nav aria-label="Breadcrumb" class="hero-title-enter mb-4 text-[11px] sm:text-xs uppercase tracking-[0.15em] text-white/75 font-medium">
+              ${crumbs.join('')}
+            </nav>
+
+            <div class="hero-frame-enter border-[3px] border-white px-7 sm:px-12 py-4 sm:py-6 w-full">
+              <h1 class="hero-title-enter font-serif-editorial text-2xl sm:text-4xl font-bold uppercase tracking-[0.04em] text-white leading-snug break-normal">
+                ${displayTitle || pageObj.title}
+              </h1>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderPrevNext(pageId) {
+      const idx = ALL_PAGES.findIndex(p => p.id === pageId);
+      const prev = idx > 0 ? ALL_PAGES[idx - 1] : null;
+      const next = idx >= 0 && idx < ALL_PAGES.length - 1 ? ALL_PAGES[idx + 1] : null;
+      return `
+        <nav class="reveal mt-16 pt-8 border-t border-[#E7E5E4] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm">
+          <div>
+            ${prev ? `
+              <button onclick="navigate('${prev.id}')" class="nav-prev-btn group text-left cursor-pointer">
+                <div class="text-[11px] uppercase tracking-[0.14em] font-semibold text-[#9A6B26] mb-1">Previous Section</div>
+                <div class="font-serif-editorial font-semibold text-[#1F2937] group-hover:text-[#9A6B26] transition">
+                  <span class="arrow-prev mr-1.5">←</span>${prev.title}
+                </div>
+              </button>
+            ` : ''}
+          </div>
+          <div class="sm:text-right">
+            ${next ? `
+              <button onclick="navigate('${next.id}')" class="nav-next-btn group sm:text-right cursor-pointer">
+                <div class="text-[11px] uppercase tracking-[0.14em] font-semibold text-[#9A6B26] mb-1">Next Section</div>
+                <div class="font-serif-editorial font-semibold text-[#1F2937] group-hover:text-[#9A6B26] transition">
+                  ${next.title}<span class="arrow-next ml-1.5">→</span>
+                </div>
+              </button>
+            ` : ''}
+          </div>
+        </nav>
+      `;
+    }
+
+    function viewHome() {
+      const commuterCaption = "Contactless fare validation on public transport — H-Transit Pay extends Hanoi’s 2026 integrated ticketing platform with an optional hands-free layer.";
+
+      return `
+        <!-- Grand 68vh Home Hero Banner with Ambient Zoom, Architectural Frame & Scroll Cue -->
+        <section class="hero-home-height relative overflow-hidden pt-20 pb-14 px-6 flex flex-col items-center justify-center text-center">
+          <div id="hero-parallax-wrap" class="absolute inset-0 pointer-events-none">
+            <img src="${HERO_PHOTO}" alt="Hanoi Old Quarter street scene" class="hero-bg-layer" />
+          </div>
+          <div class="hero-amber-overlay absolute inset-0 pointer-events-none"></div>
+
+          <div class="relative z-10 max-w-[820px] w-full flex flex-col items-center">
+            <div class="hero-frame-enter border-[3px] border-white px-7 sm:px-14 py-8 sm:py-11 w-full">
+              <h1 class="hero-title-enter font-serif-editorial text-3xl sm:text-[46px] font-bold uppercase tracking-[0.04em] text-white leading-[1.22]">
+                HANOI INTEGRATED PAYMENT SYSTEM
+              </h1>
+            </div>
+            <p class="hero-subtitle-enter mt-6 text-sm sm:text-lg uppercase tracking-[0.2em] text-white font-medium">
+              ON PUBLIC TRANSPORT
+            </p>
+          </div>
+
+          <!-- Refined Scroll-Down Indicator -->
+          <button onclick="scrollToHomeOverview()" class="scroll-cue-float absolute bottom-6 left-1/2 -translate-x-1/2 z-10 text-white/85 hover:text-white text-[11px] uppercase tracking-[0.2em] font-medium flex flex-col items-center gap-1 cursor-pointer">
+            <span>Scroll to explore</span>
+            <span class="text-sm leading-none">↓</span>
+          </button>
+        </section>
+
+        <!-- Clean Editorial 2-Column Split (45% Lightbox-Enabled Photo / 55% Project Background & Purpose) -->
+        <section id="home-overview" class="bg-white py-20 sm:py-24 px-6 sm:px-10">
+          <div class="max-w-[1040px] mx-auto flex flex-col md:flex-row items-start gap-10 md:gap-14">
+
+            <!-- Left Column (45%): Clickable Editorial Photo with Lightbox -->
+            <figure class="reveal w-full md:w-[45%] shrink-0 m-0">
+              <div onclick="openLightbox(COMMUTER_PHOTO, '${commuterCaption.replace(/'/g, "\\'")}')" class="editorial-photo-wrap" title="Click to inspect full image">
+                <img
+                  src="${COMMUTER_PHOTO}"
+                  alt="Commuter tapping a smartphone and transit card on an orange public transport validator"
+                  class="w-full h-auto object-cover block"
+                />
+                <span class="photo-zoom-hint absolute bottom-3 right-3 bg-stone-900/75 text-white text-[11px] tracking-wider uppercase px-2.5 py-1 rounded backdrop-blur-xs">
+                  Inspect ⤢
+                </span>
+              </div>
+              <figcaption class="mt-3.5 text-xs italic text-stone-500 leading-relaxed">
+                ${commuterCaption}
+              </figcaption>
+            </figure>
+
+            <!-- Right Column (55%): Project Background & Purpose with Editorial Drop Cap -->
+            <div class="reveal w-full md:w-[55%] space-y-5">
+              <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26]">
+                University of Technology Sydney • Team The Raumania
+              </div>
+              <h2 class="font-serif-editorial text-2xl sm:text-[31px] font-bold text-[#1F2937] leading-snug">
+                Project Background &amp; Purpose
+              </h2>
+              <div class="editorial-body space-y-4">
+                <p class="drop-cap">
+                  This project examines how to elevate the everyday passenger payment experience across Hanoi’s bus and urban rail network. Following Hanoi’s introduction of an integrated electronic ticketing system in June 2026 across 128 bus routes and two metro lines, commuters can already travel using transport cards, bank cards, QR codes, and concession arrangements.
+                </p>
+                <p>
+                  <strong class="text-[#1F2937]">H-Transit Pay</strong> is proposed as an optional, inclusive biometric and tap-to-pay authentication layer built to interoperate with this existing platform—offering faster, hands-free boarding for passengers who choose to enrol, while keeping traditional payment methods, privacy safeguards, and accessibility at the centre of the system.
+                </p>
+              </div>
+              <div class="pt-3">
+                <button onclick="navigate('project-details')" class="cta-text-link font-serif-editorial text-[15px] font-semibold text-[#1F2937] hover:text-[#9A6B26] border-b border-[#9A6B26] pb-1 transition cursor-pointer">
+                  Read Project Details <span class="arrow-next ml-1">→</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Enriched Interactive Project Directory: Explore the Design Process (#F8F7F4) -->
+        <section class="bg-[#F8F7F4] border-t border-[#E7E5E4] py-20 px-6 sm:px-10">
+          <div class="max-w-[1040px] mx-auto">
+            <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+              <div>
+                <div class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9A6B26] mb-2">
+                  Design Exhibition Index
+                </div>
+                <h2 class="font-serif-editorial text-2xl sm:text-[28px] font-bold text-[#1F2937]">
+                  Explore the Design Process
+                </h2>
+              </div>
+              <p class="text-sm text-stone-500 max-w-sm">
+                Navigate directly to each stage of our engineering methodology and system specification.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              ${[
+                {
+                  num: '01',
+                  id: 'design-criteria',
+                  title: 'Problem & Design Criteria',
+                  desc: 'Identifying commuter friction & evaluation benchmarks'
+                },
+                {
+                  num: '02',
+                  id: 'design-options',
+                  title: 'Solution Options',
+                  desc: 'Comparing ticketing & authentication architectures'
+                },
+                {
+                  num: '03',
+                  id: 'detailed-design',
+                  title: 'Detailed Design & Prototyping',
+                  desc: 'H-Transit Pay system flow & hardware/UX prototype'
+                },
+                {
+                  num: '04',
+                  id: 'implementation-plan',
+                  title: 'Implementation & Cost Analysis',
+                  desc: 'Rollout roadmap, feasibility & financial model'
+                }
+              ].map(item => `
+                <button onclick="navigate('${item.id}')" class="reveal process-index-card text-left pt-5 pb-2 flex flex-col justify-between cursor-pointer group">
+                  <div>
+                    <div class="font-serif-editorial text-xs font-bold tracking-[0.16em] text-[#9A6B26] mb-3">${item.num}</div>
+                    <h3 class="font-serif-editorial text-[17px] font-bold text-[#1F2937] group-hover:text-[#9A6B26] transition leading-snug mb-2.5">
+                      ${item.title}
+                    </h3>
+                    <p class="text-sm text-stone-600 leading-relaxed mb-5">
+                      ${item.desc}
+                    </p>
+                  </div>
+                  <div class="text-xs font-semibold uppercase tracking-[0.14em] text-[#1F2937] group-hover:text-[#9A6B26] transition">
+                    Explore <span class="process-arrow ml-1">→</span>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function viewProjectDetails(pageObj) {
+      return `
+        ${renderSubPageBanner(pageObj, 'Project Details & Background')}
+
+        <!-- Part 1 on Crisp White -->
+        <section class="bg-white py-16 sm:py-20 px-6 sm:px-10">
+          <div class="max-w-[860px] mx-auto editorial-body space-y-11">
+
+            <div class="reveal pb-3 border-b border-[#E7E5E4]">
+              <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26] mb-1.5">Part One</div>
+              <h2 class="font-serif-editorial text-2xl sm:text-[26px] font-bold text-[#1F2937]">
+                <span class="section-num">1.</span>Project details
+              </h2>
+            </div>
+
+            <div class="reveal space-y-4">
+              <h3 class="font-serif-editorial text-lg font-bold text-[#1F2937]">
+                <span class="section-num">1.1</span>Context and project selection
+              </h3>
+              <p class="drop-cap">
+                The project focuses on the passenger payment experience across Hanoi’s public transport network, particularly buses and urban rail. Public transport is an important part of a more accessible and lower-emission urban mobility system. However, a payment method only improves the passenger experience if it is quick, understandable, dependable and available to people with different levels of digital access.
+              </p>
+              <p>
+                Hanoi’s electronic ticketing environment has developed since the project was first scoped. The city introduced an integrated electronic ticketing system in June 2026, supporting multiple payment channels across public transport. Passengers can use transport cards, bank cards, QR codes and digital payment options; age-based and other concession arrangements are also supported (DTiNews, 2026; Kim Anh, 2026). H-Transit Pay is designed as a proposed additional layer within this developing ecosystem, not as a claim that Hanoi currently has no integrated ticketing.
+              </p>
+            </div>
+
+            <div class="reveal space-y-4">
+              <h3 class="font-serif-editorial text-lg font-bold text-[#1F2937]">
+                <span class="section-num">1.2</span>Needs statement
+              </h3>
+              <blockquote class="bg-[#F8F7F4] border-l-[3px] border-[#9A6B26] px-6 sm:px-7 py-5 rounded-r-[4px]">
+                <div class="text-[11px] uppercase tracking-[0.16em] font-semibold text-[#9A6B26] mb-2">How Might We</div>
+                <p class="font-serif-editorial text-[17px] sm:text-[18px] text-[#1F2937] leading-relaxed">
+                  How might Hanoi make public transport payments faster and more convenient for a wider range of commuters, while keeping the system inclusive, secure and reliable?
+                </p>
+              </blockquote>
+              <p>
+                The statement places everyday commuters at the centre of the design. The intended benefit is not limited to older passengers or people who use smartphones frequently. It considers regular commuters, occasional passengers, visitors, people with disabilities, cash-reliant users and people who prefer not to use biometric technology.
+              </p>
+            </div>
+
+            <div class="reveal space-y-4">
+              <h3 class="font-serif-editorial text-lg font-bold text-[#1F2937]">
+                <span class="section-num">1.3</span>Project scope
+              </h3>
+              <ul class="space-y-3.5 list-disc pl-6">
+                <li>
+                  <strong class="text-[#1F2937]">In scope:</strong> an optional face-authentication journey; one-time user enrolment; connection to an existing passenger account and fare system; bus and metro use cases; fallback payment methods; privacy, accessibility and operational considerations.
+                </li>
+                <li>
+                  <strong class="text-[#1F2937]">Out of scope:</strong> replacing Hanoi’s integrated ticketing platform; replacing all existing cards, QR codes or bank payments; designing a city-wide biometric database; determining government concession policy; and claiming city-wide deployment costs without procurement data.
+                </li>
+                <li>
+                  <strong class="text-[#1F2937]">Assumption to validate:</strong> the existing ticketing operator and transport authorities would permit a secure interface for a third-party or supplementary authentication method. This requires technical, legal and commercial approval.
+                </li>
+              </ul>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Part 2 on Warm Alabaster (#F8F7F4) -->
+        <section class="bg-[#F8F7F4] border-t border-[#E7E5E4] py-16 sm:py-20 px-6 sm:px-10">
+          <div class="max-w-[860px] mx-auto editorial-body space-y-11">
+
+            <div class="reveal pb-3 border-b border-[#E7E5E4]">
+              <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26] mb-1.5">Part Two</div>
+              <h2 class="font-serif-editorial text-2xl sm:text-[26px] font-bold text-[#1F2937]">
+                <span class="section-num">2.</span>Background and stakeholder empathy
+              </h2>
+            </div>
+
+            <div class="reveal space-y-4">
+              <h3 class="font-serif-editorial text-lg font-bold text-[#1F2937]">
+                <span class="section-num">2.1</span>Transport and payment context
+              </h3>
+              <p class="drop-cap">
+                The transition to integrated electronic ticketing provides a foundation for H-Transit Pay. In June 2026, Hanoi’s integrated ticket system was reported to support transport cards, bank cards, QR codes and digital cards across the public transport network (DTiNews, 2026). A July 2026 report stated that the system covered 128 bus routes and the city’s two metro lines, allowing passengers to travel across modes using a shared ticketing environment (Nhân Dân, 2026). This progress should be recognised: H-Transit Pay is an extension proposal that would need to interoperate with this environment.
+              </p>
+              <p>
+                Research on mobility-as-a-service adoption in Hanoi identifies the importance of practical utility, payment habits, trust and operational reliability. Hoang (2026), based on a survey of 372 university students, reports that willingness to adopt integrated mobility services varies by travel behaviour and that system design must address cash, digital trust and congestion-related conditions. The study is useful background, but its student sample should not be treated as representative of every Hanoi commuter.
+              </p>
+            </div>
+
+            <div class="reveal space-y-4">
+              <h3 class="font-serif-editorial text-lg font-bold text-[#1F2937]">
+                <span class="section-num">2.2</span>Why consider an additional face-based option?
+              </h3>
+              <p>
+                A card or phone must be presented at the point of travel. Facial recognition could offer a hands-free alternative for a passenger who has voluntarily enrolled and linked a face template to a valid transport account. The potential value is convenience, not the removal of every other payment method. It may be useful for passengers carrying bags, people who regularly forget or misplace cards, or commuters who prefer not to open an app for each journey. These benefits are hypotheses to test, not proven outcomes.
+              </p>
+              <p>
+                The technology also creates risks. A passenger may not consent to biometric processing, a camera may fail in poor lighting, face matching may be inaccurate for some users, and a network interruption may prevent account verification. A face image or template is sensitive personal data. For these reasons, facial recognition should be opt-in, proportionate, securely governed and supported by non-biometric alternatives.
+              </p>
+            </div>
+
+            <div class="reveal space-y-4">
+              <h3 class="font-serif-editorial text-lg font-bold text-[#1F2937]">
+                <span class="section-num">2.3</span>Stakeholders and their needs
+              </h3>
+              <div class="overflow-x-auto bg-white border border-[#E7E5E4] rounded-[6px]">
+                <table class="academic-table w-full text-left border-collapse text-[15px]">
+                  <thead>
+                    <tr class="bg-[#F5F4F0] border-b border-[#E7E5E4] text-[#1F2937] font-serif-editorial text-sm">
+                      <th class="font-bold">Stakeholder</th>
+                      <th class="font-bold">Needs / concerns</th>
+                      <th class="font-bold">Design implications</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="hover:bg-[#F8F7F4] transition text-sm text-stone-500">
+                      <td colspan="3">Stakeholder matrix entries pending restoration from the team’s source document.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>
+                Stakeholder engagement should continue throughout the design process. The team should interview or survey different passenger groups, not rely only on student opinions. Particular attention should be paid to people who may be excluded by a digital-only or biometric-only system.
+              </p>
+            </div>
+
+            ${renderPrevNext('project-details')}
+          </div>
+        </section>
+      `;
+    }
+
+    function viewDesignCriteria(pageObj) {
+      const criteria = [
+        ['Convenience', 'The passenger should complete authentication quickly with minimal steps. This matters because delays at boarding points affect both individual journeys and service flow.'],
+        ['Inclusiveness', 'The service must not exclude people who cannot or do not want to use face recognition. Existing accepted payment methods and staff assistance must remain available.'],
+        ['Security and privacy', 'Biometric data must be collected only when necessary, with informed consent, secure storage, restricted access, retention limits and a clear deletion process.'],
+        ['Reliability', 'The system must handle poor lighting, camera faults, network loss, incorrect matches and payment failures safely, without charging the wrong account.'],
+        ['Interoperability', 'The face-authentication service must connect to the approved ticketing and fare platform rather than create a separate fare account or isolated payment network.'],
+        ['Affordability and maintainability', 'Equipment, integration, support and replacement costs must be realistic for the operator and sustainable over the system life.'],
+        ['User trust', 'Passengers must understand what is collected, why it is collected, how to opt out and what happens when a scan fails.']
+      ];
+
+      return `
+        ${renderSubPageBanner(pageObj, 'Design Criteria')}
+
+        <!-- 3.1 Refined Problem on Crisp White -->
+        <section class="bg-white py-16 sm:py-20 px-6 sm:px-10">
+          <div class="max-w-[860px] mx-auto editorial-body space-y-10">
+
+            <div class="reveal pb-3 border-b border-[#E7E5E4]">
+              <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26] mb-1.5">Part Three</div>
+              <h2 class="font-serif-editorial text-2xl sm:text-[26px] font-bold text-[#1F2937]">
+                <span class="section-num">3.</span>Problem description and design criteria
+              </h2>
+            </div>
+
+            <div class="reveal space-y-4">
+              <h3 class="font-serif-editorial text-lg font-bold text-[#1F2937]">
+                <span class="section-num">3.1</span>Refined problem
+              </h3>
+              <p class="drop-cap">
+                Hanoi has made substantial progress toward integrated electronic ticketing. The design problem addressed by H-Transit Pay is narrower: some passengers may value an additional payment-authentication option that reduces the need to present a physical card or phone at each journey. The challenge is to introduce this option without weakening the existing system’s inclusiveness, reliability, privacy or fare accuracy. The ideal situation is a passenger-controlled, optional service that works across participating bus and metro services and allows passengers to switch to an established payment method whenever necessary.
+              </p>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 3.2 Design Criteria Table on Warm Alabaster -->
+        <section class="bg-[#F8F7F4] border-t border-[#E7E5E4] py-16 sm:py-20 px-6 sm:px-10">
+          <div class="max-w-[860px] mx-auto editorial-body space-y-6">
+
+            <h3 class="reveal font-serif-editorial text-lg font-bold text-[#1F2937]">
+              <span class="section-num">3.2</span>Design criteria
+            </h3>
+
+            <div class="reveal overflow-x-auto bg-white border border-[#E7E5E4] rounded-[6px] shadow-[0_6px_24px_rgba(0,0,0,0.03)]">
+              <table class="academic-table w-full text-left border-collapse text-[15px]">
+                <thead>
+                  <tr class="bg-[#F5F4F0] border-b border-[#E7E5E4] text-[#1F2937] font-serif-editorial text-sm">
+                    <th class="font-bold w-[31%]">Criterion</th>
+                    <th class="font-bold">Definition and justification</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#E7E5E4]">
+                  ${criteria.map(([name, desc]) => `
+                    <tr class="reveal hover:bg-[#F8F7F4] transition duration-200">
+                      <td class="align-top font-semibold text-[#1F2937]">${name}</td>
+                      <td class="align-top text-[#374151] leading-[1.7]">${desc}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+
+            ${renderPrevNext('design-criteria')}
+          </div>
+        </section>
+      `;
+    }
+
+    function viewContact(pageObj) {
+      return `
+        ${renderSubPageBanner(pageObj, 'Contact & Help')}
+
+        <article class="bg-white py-16 sm:py-20 px-6 sm:px-10">
+          <div class="max-w-[860px] mx-auto editorial-body space-y-10">
+
+            <div class="reveal space-y-3">
+              <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26]">Inquiries</div>
+              <h2 class="font-serif-editorial text-2xl font-bold text-[#1F2937]">Get in Touch</h2>
+              <p>
+                If you have any questions or you want to know more information, feel free to contact with us through:
+              </p>
+              <p>
+                We always here to help you and explain your question. Therefore, donnot be shy.🥰
+              </p>
+            </div>
+
+            <div class="reveal bg-[#F8F7F4] border border-[#E7E5E4] rounded-[6px] divide-y divide-[#E7E5E4] text-[15px]">
+              <div class="px-6 py-4 grid sm:grid-cols-3 gap-2 hover:bg-white transition">
+                <div class="font-serif-editorial font-semibold text-[#1F2937]">Our email</div>
+                <div class="sm:col-span-2">
+                  <a href="mailto:Linh.D.Phan@student.uts.edu.au" class="text-[#9A6B26] underline underline-offset-4 hover:opacity-75">
+                    Linh.D.Phan@student.uts.edu.au
+                  </a>
+                </div>
+              </div>
+              <div class="px-6 py-4 grid sm:grid-cols-3 gap-2 hover:bg-white transition">
+                <div class="font-serif-editorial font-semibold text-[#1F2937]">Our phone number</div>
+                <div class="sm:col-span-2">
+                  <a href="tel:+84964842071" class="text-[#1F2937] hover:text-[#9A6B26] hover:underline underline-offset-4 transition">
+                    +84 964 842 071
+                  </a>
+                </div>
+              </div>
+              <div class="px-6 py-4 grid sm:grid-cols-3 gap-2 hover:bg-white transition">
+                <div class="font-serif-editorial font-semibold text-[#1F2937]">Our adress</div>
+                <div class="sm:col-span-2">
+                  <a href="https://maps.app.goo.gl/HTWVvxjwbpAS2Qcg8" target="_blank" rel="noopener" class="text-[#9A6B26] underline underline-offset-4 break-all hover:opacity-75">
+                    https://maps.app.goo.gl/HTWVvxjwbpAS2Qcg8
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            ${renderPrevNext('contact')}
+          </div>
+        </article>
+      `;
+    }
+
+    function viewStandardSubPage(pageObj) {
+      return `
+        ${renderSubPageBanner(pageObj, pageObj.title)}
+
+        <article class="bg-white py-16 sm:py-20 px-6 sm:px-10">
+          <div class="max-w-[860px] mx-auto editorial-body">
+            <div class="reveal bg-[#F8F7F4] border border-[#E7E5E4] rounded-[6px] p-8 space-y-2.5">
+              <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26]">Chapter in Progress</div>
+              <h2 class="font-serif-editorial text-xl font-bold text-[#1F2937]">${pageObj.title}</h2>
+              <p class="text-stone-500 text-[15px]">
+                Content for this chapter will be published as project milestones are completed, following the same editorial typography, drop-cap styling, and academic table structure.
+              </p>
+            </div>
+            ${renderPrevNext(pageObj.id)}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderActivePage(pageId) {
+      const pageObj = ALL_PAGES.find(p => p.id === pageId) || ALL_PAGES[0];
+      const root = document.getElementById('page-root');
+
+      if (pageId === 'home') root.innerHTML = viewHome();
+      else if (pageId === 'project-details') root.innerHTML = viewProjectDetails(pageObj);
+      else if (pageId === 'design-criteria') root.innerHTML = viewDesignCriteria(pageObj);
+      else if (pageId === 'contact') root.innerHTML = viewContact(pageObj);
+      else root.innerHTML = viewStandardSubPage(pageObj);
+
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      handleScroll();
+      requestAnimationFrame(() => initScrollReveal());
+    }
+
+    function navigate(pageId, skipFade) {
+      if (navTransitionTimer) clearTimeout(navTransitionTimer);
+      currentPageId = pageId;
+      document.getElementById('mobile-menu').classList.add('hidden');
+      renderNavigation();
+
+      const root = document.getElementById('page-root');
+      if (skipFade) {
+        renderActivePage(pageId);
+        return;
+      }
+
+      // Smooth 250ms crossfade between pages
+      root.classList.add('page-fading-out');
+      navTransitionTimer = setTimeout(() => {
+        renderActivePage(pageId);
+        requestAnimationFrame(() => root.classList.remove('page-fading-out'));
+      }, 220);
+    }
+
+    navigate('home', true);
+  </script>
+</body>
+</html>
