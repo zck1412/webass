@@ -13,15 +13,15 @@
       --editorial-accent: #B45309;
       --editorial-gold: #9A6B26;
       --editorial-alabaster: #F8F7F4;
-      --editorial-stone: #FAFAF9;
-      --editorial-ink: #1F2937;
-      --editorial-body: #374151;
-      --editorial-border: #E7E5E4;
+      --editorial-ink: #1A202C;
+      --editorial-body: #2D3748;
+      --editorial-muted: #5A6577;
+      --editorial-border: #E5E3DE;
       --editorial-rule: #D6D3D1;
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, Helvetica, Arial, sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: var(--editorial-body);
       background-color: #FFFFFF;
       scroll-behavior: smooth;
@@ -31,37 +31,51 @@
     }
 
     .font-serif-editorial {
-      font-family: "Merriweather", "Lora", Georgia, "Times New Roman", serif;
+      font-family: "Merriweather", Georgia, "Times New Roman", serif;
     }
 
-    /* Sticky Navbar Scroll Morph (300ms ease) */
+    /* Sticky Navbar Scroll Morph */
     #site-navbar {
       transition: background-color 300ms ease, color 300ms ease, box-shadow 300ms ease, border-color 300ms ease, backdrop-filter 300ms ease;
     }
 
     #site-navbar.nav-transparent {
-      background: linear-gradient(180deg, rgba(18, 16, 14, 0.56) 0%, rgba(18, 16, 14, 0.18) 72%, rgba(18, 16, 14, 0) 100%);
+      background: linear-gradient(180deg, rgba(18, 16, 14, 0.62) 0%, rgba(18, 16, 14, 0.22) 72%, rgba(18, 16, 14, 0) 100%);
       color: #FFFFFF;
       border-bottom: 1px solid transparent;
     }
 
     #site-navbar.nav-scrolled {
-      background-color: rgba(255, 255, 255, 0.94);
+      background-color: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      color: #1E293B;
-      border-bottom: 1px solid rgba(231, 229, 228, 0.9);
+      color: #1A202C;
+      border-bottom: 1px solid var(--editorial-border);
       box-shadow: 0 4px 20px rgba(18, 16, 14, 0.06);
     }
 
-    #site-navbar.nav-transparent .uts-badge {
-      background-color: #FFFFFF;
-      color: #1F2937;
+    /* Official UTS Vector Logo Auto-Contrast */
+    .uts-logo-img {
+      height: 28px;
+      width: auto;
+      display: block;
+      transition: filter 300ms ease;
     }
 
-    #site-navbar.nav-scrolled .uts-badge {
-      background-color: #1F2937;
-      color: #FFFFFF;
+    #site-navbar.nav-transparent .uts-logo-img {
+      filter: brightness(0) invert(1);
+    }
+
+    #site-navbar.nav-scrolled .uts-logo-img {
+      filter: none;
+    }
+
+    #site-navbar.nav-transparent .brand-divider {
+      background-color: rgba(255, 255, 255, 0.35);
+    }
+
+    #site-navbar.nav-scrolled .brand-divider {
+      background-color: #D6D3D1;
     }
 
     /* Center-out animated underline on nav links */
@@ -126,7 +140,7 @@
       pointer-events: none;
     }
 
-    /* Hero Sizing & Ambient Slow Zoom (1.0 -> 1.04) */
+    /* Hero Sizing & Ambient Slow Zoom */
     .hero-home-height {
       height: 68vh;
       min-height: 520px;
@@ -136,7 +150,7 @@
     .hero-sub-height {
       height: 38vh;
       min-height: 280px;
-      max-height: 400px;
+      max-height: 390px;
     }
 
     .hero-bg-layer {
@@ -156,7 +170,7 @@
     }
 
     .hero-amber-overlay {
-      background: linear-gradient(180deg, rgba(18, 16, 14, 0.55) 0%, rgba(18, 16, 14, 0.35) 50%, rgba(18, 16, 14, 0.65) 100%);
+      background: linear-gradient(180deg, rgba(18, 16, 14, 0.56) 0%, rgba(18, 16, 14, 0.36) 50%, rgba(18, 16, 14, 0.66) 100%);
     }
 
     /* Hero Entrance Animations */
@@ -193,7 +207,7 @@
     }
 
     @keyframes gentleFloat {
-      0%, 100% { transform: translateY(0); opacity: 0.82; }
+      0%, 100% { transform: translateY(0); opacity: 0.84; }
       50% { transform: translateY(5px); opacity: 1; }
     }
 
@@ -210,8 +224,8 @@
     /* Staggered Scroll-Reveal Elements */
     .reveal {
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 600ms ease-out, transform 600ms ease-out;
+      transform: translateY(18px);
+      transition: opacity 550ms ease-out, transform 550ms ease-out;
     }
 
     .reveal.is-visible {
@@ -219,27 +233,17 @@
       transform: translateY(0);
     }
 
-    /* Classic Editorial Serif Drop Cap */
-    .drop-cap::first-letter {
-      float: left;
-      font-family: "Merriweather", "Lora", Georgia, "Times New Roman", serif;
-      font-size: 3.2rem;
-      line-height: 0.85;
-      padding-right: 11px;
-      padding-top: 5px;
-      color: var(--editorial-gold);
-      font-weight: 700;
-    }
-
-    /* Minimal Architectural Index Block (Explore the Design Process) */
+    /* Balanced Architectural Process Card (2x2 Grid) */
     .process-index-card {
-      border-top: 1.5px solid var(--editorial-rule);
-      transition: border-color 280ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      border: 1px solid var(--editorial-border);
+      border-top: 2px solid var(--editorial-rule);
+      transition: border-top-color 280ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease;
     }
 
     .process-index-card:hover {
       border-top-color: var(--editorial-gold);
       transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(18, 16, 14, 0.06);
     }
 
     .process-index-card .process-arrow {
@@ -299,7 +303,7 @@
       transform: scale(1);
     }
 
-    /* Previous / Next & Back-to-Top Arrow Micro-Interactions */
+    /* Arrow Micro-Interactions */
     .nav-prev-btn .arrow-prev,
     .nav-next-btn .arrow-next,
     .cta-text-link .arrow-next,
@@ -313,35 +317,48 @@
     .cta-text-link:hover .arrow-next { transform: translateX(4px); }
     .back-top-btn:hover .arrow-up { transform: translateY(-3px); }
 
+    /* High-Readability Academic Body Copy */
     .editorial-body {
-      font-size: 16px;
-      line-height: 1.75;
+      font-size: 16.5px;
+      line-height: 1.82;
       color: var(--editorial-body);
+    }
+
+    .editorial-body p {
+      margin-bottom: 1.15rem;
+    }
+
+    .editorial-body p:last-child {
+      margin-bottom: 0;
     }
 
     .academic-table th,
     .academic-table td {
-      padding: 16px 20px;
+      padding: 18px 22px;
     }
 
     .section-num {
       color: var(--editorial-gold);
-      margin-right: 6px;
+      margin-right: 8px;
+      font-weight: 700;
     }
   </style>
 </head>
-<body class="bg-white text-[#374151] antialiased">
+<body class="bg-white text-[#2D3748] antialiased">
 
   <!-- Top Horizontal Navigation Bar -->
   <header id="site-navbar" class="nav-transparent fixed top-0 left-0 right-0 z-50">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
 
-      <!-- Left: UTS Badge + The Raumania Serif Title -->
-      <button onclick="navigate('home')" class="flex items-center gap-3 cursor-pointer shrink-0 text-left group">
-        <span class="uts-badge inline-flex items-center justify-center px-2.5 py-1 text-[11px] font-bold tracking-[0.14em] rounded-[2px] transition duration-300">
-          UTS
-        </span>
-        <span class="font-serif-editorial text-lg font-normal tracking-tight">
+      <!-- Left: Official UTS University Logo + The Raumania Title -->
+      <button onclick="navigate('home')" class="flex items-center gap-3.5 cursor-pointer shrink-0 text-left group">
+        <img
+          src="./assets/images/uts-logo.svg"
+          alt="University of Technology Sydney (UTS)"
+          class="uts-logo-img"
+        />
+        <span class="brand-divider h-5 w-px hidden sm:inline-block transition duration-300"></span>
+        <span class="font-serif-editorial text-[16px] sm:text-[17px] font-normal tracking-tight">
           The Raumania
         </span>
       </button>
@@ -361,25 +378,25 @@
     <div id="reading-progress"></div>
 
     <!-- Mobile Menu Panel -->
-    <div id="mobile-menu" class="hidden lg:hidden bg-white text-[#1E293B] border-t border-stone-200 shadow-lg max-h-[80vh] overflow-y-auto">
+    <div id="mobile-menu" class="hidden lg:hidden bg-white text-[#1A202C] border-t border-stone-200 shadow-lg max-h-[80vh] overflow-y-auto">
       <div id="mobile-menu-links" class="px-6 py-4 space-y-1 text-sm"></div>
     </div>
   </header>
 
-  <!-- Main Page Stage (Crossfade transition on navigation) -->
+  <!-- Main Page Stage -->
   <main id="page-root"></main>
 
   <!-- Understated Academic Footer + Back to Top -->
-  <footer class="bg-[#F8F7F4] border-t border-[#E7E5E4] px-6 sm:px-10 py-10">
-    <div class="max-w-[1040px] mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-stone-500">
-      <div class="leading-relaxed">
-        <span class="font-serif-editorial font-semibold text-[#1F2937]">Team The Raumania</span>
-        <span class="mx-2 text-stone-300">•</span>
+  <footer class="bg-[#F8F7F4] border-t border-[#E5E3DE] px-6 sm:px-10 py-10">
+    <div class="max-w-[1040px] mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-stone-600">
+      <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 leading-relaxed">
+        <span class="font-serif-editorial font-bold text-[#1A202C]">Team The Raumania</span>
+        <span class="text-stone-300">•</span>
         <span>University of Technology Sydney (UTS)</span>
-        <span class="mx-2 text-stone-300">•</span>
+        <span class="text-stone-300">•</span>
         <span>Hanoi Integrated Public Transport Payment System</span>
       </div>
-      <button onclick="scrollToTop()" class="back-top-btn shrink-0 inline-flex items-center gap-1.5 font-medium text-[#1F2937] hover:text-[#9A6B26] transition cursor-pointer">
+      <button onclick="scrollToTop()" class="back-top-btn shrink-0 inline-flex items-center gap-1.5 font-semibold text-[#1A202C] hover:text-[#9A6B26] transition cursor-pointer">
         <span>Back to Top</span>
         <span class="arrow-up">↑</span>
       </button>
@@ -469,8 +486,8 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function scrollToHomeOverview() {
-      const target = document.getElementById('home-overview');
+    function scrollToEl(elId) {
+      const target = document.getElementById(elId);
       if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
@@ -526,12 +543,12 @@
       revealObserver = new IntersectionObserver((entries) => {
         const visibleBatch = entries.filter(e => e.isIntersecting);
         visibleBatch.forEach((entry, batchIdx) => {
-          const delay = Math.min(batchIdx * 80, 480);
+          const delay = Math.min(batchIdx * 75, 420);
           entry.target.style.transitionDelay = delay + 'ms';
           entry.target.classList.add('is-visible');
           revealObserver.unobserve(entry.target);
         });
-      }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+      }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
 
       targets.forEach(el => revealObserver.observe(el));
     }
@@ -558,7 +575,7 @@
               <span class="text-[10px] opacity-80">▾</span>
             </button>
             <div class="dropdown-panel absolute ${m.id === 'more' ? 'right-0' : 'left-0'} top-full pt-2 z-50">
-              <div class="bg-white text-[#1E293B] border border-[#E7E5E4] rounded-[6px] shadow-lg py-1.5 min-w-[220px]">
+              <div class="bg-white text-[#1A202C] border border-[#E5E3DE] rounded-[6px] shadow-lg py-1.5 min-w-[220px]">
                 ${m.items.map(sub => `
                   <button onclick="navigate('${sub.id}')" class="w-full text-left px-4 py-2 text-[13.5px] hover:bg-[#F8F7F4] hover:text-[#9A6B26] transition cursor-pointer ${currentPageId === sub.id ? 'font-semibold text-[#9A6B26] bg-[#F8F7F4]' : 'text-stone-700'}">
                     ${sub.label}
@@ -597,8 +614,7 @@
           <div class="hero-amber-overlay absolute inset-0 pointer-events-none"></div>
 
           <div class="relative z-10 max-w-[820px] w-full flex flex-col items-center">
-            <!-- Breadcrumb Trail above Architectural White Frame -->
-            <nav aria-label="Breadcrumb" class="hero-title-enter mb-4 text-[11px] sm:text-xs uppercase tracking-[0.15em] text-white/75 font-medium">
+            <nav aria-label="Breadcrumb" class="hero-title-enter mb-4 text-[11px] sm:text-xs uppercase tracking-[0.15em] text-white/80 font-medium">
               ${crumbs.join('')}
             </nav>
 
@@ -612,17 +628,32 @@
       `;
     }
 
+    function renderSectionJumpBar(items) {
+      return `
+        <div class="bg-[#F8F7F4] border-b border-[#E5E3DE] px-6 sm:px-10 py-3.5">
+          <div class="max-w-[820px] mx-auto flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px]">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-500">On this page:</span>
+            ${items.map(item => `
+              <button onclick="scrollToEl('${item.id}')" class="text-stone-700 hover:text-[#9A6B26] font-medium transition cursor-pointer">
+                ${item.label}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
     function renderPrevNext(pageId) {
       const idx = ALL_PAGES.findIndex(p => p.id === pageId);
       const prev = idx > 0 ? ALL_PAGES[idx - 1] : null;
       const next = idx >= 0 && idx < ALL_PAGES.length - 1 ? ALL_PAGES[idx + 1] : null;
       return `
-        <nav class="reveal mt-16 pt-8 border-t border-[#E7E5E4] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm">
+        <nav class="reveal mt-16 pt-8 border-t border-[#E5E3DE] grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
           <div>
             ${prev ? `
               <button onclick="navigate('${prev.id}')" class="nav-prev-btn group text-left cursor-pointer">
                 <div class="text-[11px] uppercase tracking-[0.14em] font-semibold text-[#9A6B26] mb-1">Previous Section</div>
-                <div class="font-serif-editorial font-semibold text-[#1F2937] group-hover:text-[#9A6B26] transition">
+                <div class="font-serif-editorial font-bold text-[#1A202C] group-hover:text-[#9A6B26] transition">
                   <span class="arrow-prev mr-1.5">←</span>${prev.title}
                 </div>
               </button>
@@ -632,7 +663,7 @@
             ${next ? `
               <button onclick="navigate('${next.id}')" class="nav-next-btn group sm:text-right cursor-pointer">
                 <div class="text-[11px] uppercase tracking-[0.14em] font-semibold text-[#9A6B26] mb-1">Next Section</div>
-                <div class="font-serif-editorial font-semibold text-[#1F2937] group-hover:text-[#9A6B26] transition">
+                <div class="font-serif-editorial font-bold text-[#1A202C] group-hover:text-[#9A6B26] transition">
                   ${next.title}<span class="arrow-next ml-1.5">→</span>
                 </div>
               </button>
@@ -643,10 +674,10 @@
     }
 
     function viewHome() {
-      const commuterCaption = "Contactless fare validation on public transport — H-Transit Pay extends Hanoi’s 2026 integrated ticketing platform with an optional hands-free layer.";
+      const commuterCaption = "Contactless fare validation on Hanoi public transport — H-Transit Pay extends the city’s 2026 integrated ticketing platform with an optional hands-free layer.";
 
       return `
-        <!-- Grand 68vh Home Hero Banner with Ambient Zoom, Architectural Frame & Scroll Cue -->
+        <!-- Grand 68vh Home Hero Banner -->
         <section class="hero-home-height relative overflow-hidden pt-20 pb-14 px-6 flex flex-col items-center justify-center text-center">
           <div id="hero-parallax-wrap" class="absolute inset-0 pointer-events-none">
             <img src="${HERO_PHOTO}" alt="Hanoi Old Quarter street scene" class="hero-bg-layer" />
@@ -664,52 +695,52 @@
             </p>
           </div>
 
-          <!-- Refined Scroll-Down Indicator -->
-          <button onclick="scrollToHomeOverview()" class="scroll-cue-float absolute bottom-6 left-1/2 -translate-x-1/2 z-10 text-white/85 hover:text-white text-[11px] uppercase tracking-[0.2em] font-medium flex flex-col items-center gap-1 cursor-pointer">
+          <!-- Scroll-Down Indicator -->
+          <button onclick="scrollToEl('home-overview')" class="scroll-cue-float absolute bottom-6 left-1/2 -translate-x-1/2 z-10 text-white/85 hover:text-white text-[11px] uppercase tracking-[0.2em] font-medium flex flex-col items-center gap-1 cursor-pointer">
             <span>Scroll to explore</span>
             <span class="text-sm leading-none">↓</span>
           </button>
         </section>
 
-        <!-- Clean Editorial 2-Column Split (45% Lightbox-Enabled Photo / 55% Project Background & Purpose) -->
+        <!-- Balanced 2-Column Editorial Overview (Vietnam Transit Photo + Project Background & Purpose) -->
         <section id="home-overview" class="bg-white py-20 sm:py-24 px-6 sm:px-10">
-          <div class="max-w-[1040px] mx-auto flex flex-col md:flex-row items-start gap-10 md:gap-14">
+          <div class="max-w-[1040px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-center">
 
-            <!-- Left Column (45%): Clickable Editorial Photo with Lightbox -->
-            <figure class="reveal w-full md:w-[45%] shrink-0 m-0">
+            <!-- Left Column (5/12): Authentic Vietnam Public Bus Validator Photo -->
+            <figure class="reveal md:col-span-5 m-0">
               <div onclick="openLightbox(COMMUTER_PHOTO, '${commuterCaption.replace(/'/g, "\\'")}')" class="editorial-photo-wrap" title="Click to inspect full image">
                 <img
                   src="${COMMUTER_PHOTO}"
-                  alt="Commuter tapping a smartphone and transit card on an orange public transport validator"
-                  class="w-full h-auto object-cover block"
+                  alt="Vietnamese commuter tapping a smartphone and transit card on an orange validator aboard a Hanoi public bus"
+                  class="w-full h-auto aspect-[4/3] object-cover block"
                 />
                 <span class="photo-zoom-hint absolute bottom-3 right-3 bg-stone-900/75 text-white text-[11px] tracking-wider uppercase px-2.5 py-1 rounded backdrop-blur-xs">
                   Inspect ⤢
                 </span>
               </div>
-              <figcaption class="mt-3.5 text-xs italic text-stone-500 leading-relaxed">
+              <figcaption class="mt-3 text-[12.5px] italic text-stone-500 leading-relaxed">
                 ${commuterCaption}
               </figcaption>
             </figure>
 
-            <!-- Right Column (55%): Project Background & Purpose with Editorial Drop Cap -->
-            <div class="reveal w-full md:w-[55%] space-y-5">
+            <!-- Right Column (7/12): Clean, Easy-to-Read Project Background & Purpose -->
+            <div class="reveal md:col-span-7 space-y-5">
               <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26]">
                 University of Technology Sydney • Team The Raumania
               </div>
-              <h2 class="font-serif-editorial text-2xl sm:text-[31px] font-bold text-[#1F2937] leading-snug">
+              <h2 class="font-serif-editorial text-2xl sm:text-[30px] font-bold text-[#1A202C] leading-snug">
                 Project Background &amp; Purpose
               </h2>
-              <div class="editorial-body space-y-4">
-                <p class="drop-cap">
+              <div class="editorial-body">
+                <p>
                   This project examines how to elevate the everyday passenger payment experience across Hanoi’s bus and urban rail network. Following Hanoi’s introduction of an integrated electronic ticketing system in June 2026 across 128 bus routes and two metro lines, commuters can already travel using transport cards, bank cards, QR codes, and concession arrangements.
                 </p>
                 <p>
-                  <strong class="text-[#1F2937]">H-Transit Pay</strong> is proposed as an optional, inclusive biometric and tap-to-pay authentication layer built to interoperate with this existing platform—offering faster, hands-free boarding for passengers who choose to enrol, while keeping traditional payment methods, privacy safeguards, and accessibility at the centre of the system.
+                  <strong class="text-[#1A202C]">H-Transit Pay</strong> is proposed as an optional, inclusive biometric and tap-to-pay authentication layer built to interoperate with this existing platform—offering faster, hands-free boarding for passengers who choose to enrol, while keeping traditional payment methods, privacy safeguards, and accessibility at the centre of the system.
                 </p>
               </div>
-              <div class="pt-3">
-                <button onclick="navigate('project-details')" class="cta-text-link font-serif-editorial text-[15px] font-semibold text-[#1F2937] hover:text-[#9A6B26] border-b border-[#9A6B26] pb-1 transition cursor-pointer">
+              <div class="pt-2">
+                <button onclick="navigate('project-details')" class="cta-text-link font-serif-editorial text-[15px] font-bold text-[#1A202C] hover:text-[#9A6B26] border-b-2 border-[#9A6B26] pb-1 transition cursor-pointer">
                   Read Project Details <span class="arrow-next ml-1">→</span>
                 </button>
               </div>
@@ -718,62 +749,63 @@
           </div>
         </section>
 
-        <!-- Enriched Interactive Project Directory: Explore the Design Process (#F8F7F4) -->
-        <section class="bg-[#F8F7F4] border-t border-[#E7E5E4] py-20 px-6 sm:px-10">
+        <!-- Symmetric 2x2 Architectural Index Grid: Explore the Design Process -->
+        <section class="bg-[#F8F7F4] border-t border-[#E5E3DE] py-20 px-6 sm:px-10">
           <div class="max-w-[1040px] mx-auto">
             <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
               <div>
                 <div class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9A6B26] mb-2">
                   Design Exhibition Index
                 </div>
-                <h2 class="font-serif-editorial text-2xl sm:text-[28px] font-bold text-[#1F2937]">
+                <h2 class="font-serif-editorial text-2xl sm:text-[28px] font-bold text-[#1A202C]">
                   Explore the Design Process
                 </h2>
               </div>
-              <p class="text-sm text-stone-500 max-w-sm">
-                Navigate directly to each stage of our engineering methodology and system specification.
+              <p class="text-sm text-stone-600 max-w-md leading-relaxed">
+                Navigate directly to each core chapter of our engineering methodology and system specification.
               </p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Even, Spacious 2x2 Grid (Equal heights, clean readability) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
               ${[
                 {
                   num: '01',
                   id: 'design-criteria',
                   title: 'Problem & Design Criteria',
-                  desc: 'Identifying commuter friction & evaluation benchmarks'
+                  desc: 'Identifying commuter boarding friction across Hanoi’s bus and metro network and defining seven core evaluation benchmarks.'
                 },
                 {
                   num: '02',
                   id: 'design-options',
                   title: 'Solution Options',
-                  desc: 'Comparing ticketing & authentication architectures'
+                  desc: 'Comparing ticketing, contactless, and optional biometric authentication architectures for safe interoperability.'
                 },
                 {
                   num: '03',
                   id: 'detailed-design',
                   title: 'Detailed Design & Prototyping',
-                  desc: 'H-Transit Pay system flow & hardware/UX prototype'
+                  desc: 'H-Transit Pay end-to-end passenger journey, system architecture, fallback flows, and hardware/UX prototype.'
                 },
                 {
                   num: '04',
                   id: 'implementation-plan',
                   title: 'Implementation & Cost Analysis',
-                  desc: 'Rollout roadmap, feasibility & financial model'
+                  desc: 'Phased rollout roadmap, operator integration feasibility, maintainability, and lifecycle financial model.'
                 }
               ].map(item => `
-                <button onclick="navigate('${item.id}')" class="reveal process-index-card text-left pt-5 pb-2 flex flex-col justify-between cursor-pointer group">
+                <button onclick="navigate('${item.id}')" class="reveal process-index-card h-full bg-white rounded-[4px] p-7 sm:p-8 text-left flex flex-col justify-between cursor-pointer group">
                   <div>
-                    <div class="font-serif-editorial text-xs font-bold tracking-[0.16em] text-[#9A6B26] mb-3">${item.num}</div>
-                    <h3 class="font-serif-editorial text-[17px] font-bold text-[#1F2937] group-hover:text-[#9A6B26] transition leading-snug mb-2.5">
+                    <div class="font-serif-editorial text-xs font-bold tracking-[0.16em] text-[#9A6B26] mb-3">CHAPTER ${item.num}</div>
+                    <h3 class="font-serif-editorial text-[20px] font-bold text-[#1A202C] group-hover:text-[#9A6B26] transition leading-snug mb-3">
                       ${item.title}
                     </h3>
-                    <p class="text-sm text-stone-600 leading-relaxed mb-5">
+                    <p class="text-[15px] text-[#4A5568] leading-[1.7] mb-6">
                       ${item.desc}
                     </p>
                   </div>
-                  <div class="text-xs font-semibold uppercase tracking-[0.14em] text-[#1F2937] group-hover:text-[#9A6B26] transition">
-                    Explore <span class="process-arrow ml-1">→</span>
+                  <div class="pt-4 border-t border-[#F0EFEA] text-xs font-semibold uppercase tracking-[0.14em] text-[#1A202C] group-hover:text-[#9A6B26] transition">
+                    Open Chapter <span class="process-arrow ml-1">→</span>
                   </div>
                 </button>
               `).join('')}
@@ -787,22 +819,31 @@
       return `
         ${renderSubPageBanner(pageObj, 'Project Details & Background')}
 
+        ${renderSectionJumpBar([
+          { id: 'sec-1-1', label: '1.1 Context' },
+          { id: 'sec-1-2', label: '1.2 Needs Statement' },
+          { id: 'sec-1-3', label: '1.3 Project Scope' },
+          { id: 'sec-2-1', label: '2.1 Transport Context' },
+          { id: 'sec-2-2', label: '2.2 Face-Based Option' },
+          { id: 'sec-2-3', label: '2.3 Stakeholders' }
+        ])}
+
         <!-- Part 1 on Crisp White -->
         <section class="bg-white py-16 sm:py-20 px-6 sm:px-10">
-          <div class="max-w-[860px] mx-auto editorial-body space-y-11">
+          <div class="max-w-[820px] mx-auto editorial-body space-y-12">
 
-            <div class="reveal pb-3 border-b border-[#E7E5E4]">
+            <div class="reveal pb-4 border-b border-[#E5E3DE]">
               <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26] mb-1.5">Part One</div>
-              <h2 class="font-serif-editorial text-2xl sm:text-[26px] font-bold text-[#1F2937]">
+              <h2 class="font-serif-editorial text-2xl sm:text-[26px] font-bold text-[#1A202C]">
                 <span class="section-num">1.</span>Project details
               </h2>
             </div>
 
-            <div class="reveal space-y-4">
-              <h3 class="font-serif-editorial text-lg font-bold text-[#1F2937]">
+            <div id="sec-1-1" class="reveal scroll-mt-24 space-y-4">
+              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]">
                 <span class="section-num">1.1</span>Context and project selection
               </h3>
-              <p class="drop-cap">
+              <p>
                 The project focuses on the passenger payment experience across Hanoi’s public transport network, particularly buses and urban rail. Public transport is an important part of a more accessible and lower-emission urban mobility system. However, a payment method only improves the passenger experience if it is quick, understandable, dependable and available to people with different levels of digital access.
               </p>
               <p>
@@ -810,13 +851,15 @@
               </p>
             </div>
 
-            <div class="reveal space-y-4">
-              <h3 class="font-serif-editorial text-lg font-bold text-[#1F2937]">
+            <hr class="border-[#EFECE6]" />
+
+            <div id="sec-1-2" class="reveal scroll-mt-24 space-y-5">
+              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]">
                 <span class="section-num">1.2</span>Needs statement
               </h3>
-              <blockquote class="bg-[#F8F7F4] border-l-[3px] border-[#9A6B26] px-6 sm:px-7 py-5 rounded-r-[4px]">
+              <blockquote class="bg-[#F8F7F4] border-l-[3px] border-[#9A6B26] px-6 sm:px-8 py-6 rounded-r-[4px]">
                 <div class="text-[11px] uppercase tracking-[0.16em] font-semibold text-[#9A6B26] mb-2">How Might We</div>
-                <p class="font-serif-editorial text-[17px] sm:text-[18px] text-[#1F2937] leading-relaxed">
+                <p class="font-serif-editorial text-[17.5px] sm:text-[18.5px] text-[#1A202C] leading-[1.65] !mb-0">
                   How might Hanoi make public transport payments faster and more convenient for a wider range of commuters, while keeping the system inclusive, secure and reliable?
                 </p>
               </blockquote>
@@ -825,42 +868,53 @@
               </p>
             </div>
 
-            <div class="reveal space-y-4">
-              <h3 class="font-serif-editorial text-lg font-bold text-[#1F2937]">
+            <hr class="border-[#EFECE6]" />
+
+            <div id="sec-1-3" class="reveal scroll-mt-24 space-y-5">
+              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]">
                 <span class="section-num">1.3</span>Project scope
               </h3>
-              <ul class="space-y-3.5 list-disc pl-6">
-                <li>
-                  <strong class="text-[#1F2937]">In scope:</strong> an optional face-authentication journey; one-time user enrolment; connection to an existing passenger account and fare system; bus and metro use cases; fallback payment methods; privacy, accessibility and operational considerations.
-                </li>
-                <li>
-                  <strong class="text-[#1F2937]">Out of scope:</strong> replacing Hanoi’s integrated ticketing platform; replacing all existing cards, QR codes or bank payments; designing a city-wide biometric database; determining government concession policy; and claiming city-wide deployment costs without procurement data.
-                </li>
-                <li>
-                  <strong class="text-[#1F2937]">Assumption to validate:</strong> the existing ticketing operator and transport authorities would permit a secure interface for a third-party or supplementary authentication method. This requires technical, legal and commercial approval.
-                </li>
-              </ul>
+              <div class="border border-[#E5E3DE] rounded-[6px] divide-y divide-[#E5E3DE] bg-white">
+                <div class="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6">
+                  <div class="sm:col-span-3 font-serif-editorial text-[14.5px] font-bold text-[#1A202C]">In scope</div>
+                  <div class="sm:col-span-9 text-[15.5px] leading-[1.75] text-[#2D3748]">
+                    An optional face-authentication journey; one-time user enrolment; connection to an existing passenger account and fare system; bus and metro use cases; fallback payment methods; privacy, accessibility and operational considerations.
+                  </div>
+                </div>
+                <div class="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 bg-[#FCFCFB]">
+                  <div class="sm:col-span-3 font-serif-editorial text-[14.5px] font-bold text-[#1A202C]">Out of scope</div>
+                  <div class="sm:col-span-9 text-[15.5px] leading-[1.75] text-[#2D3748]">
+                    Replacing Hanoi’s integrated ticketing platform; replacing all existing cards, QR codes or bank payments; designing a city-wide biometric database; determining government concession policy; and claiming city-wide deployment costs without procurement data.
+                  </div>
+                </div>
+                <div class="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6">
+                  <div class="sm:col-span-3 font-serif-editorial text-[14.5px] font-bold text-[#9A6B26]">Assumption to validate</div>
+                  <div class="sm:col-span-9 text-[15.5px] leading-[1.75] text-[#2D3748]">
+                    The existing ticketing operator and transport authorities would permit a secure interface for a third-party or supplementary authentication method. This requires technical, legal and commercial approval.
+                  </div>
+                </div>
+              </div>
             </div>
 
           </div>
         </section>
 
         <!-- Part 2 on Warm Alabaster (#F8F7F4) -->
-        <section class="bg-[#F8F7F4] border-t border-[#E7E5E4] py-16 sm:py-20 px-6 sm:px-10">
-          <div class="max-w-[860px] mx-auto editorial-body space-y-11">
+        <section class="bg-[#F8F7F4] border-t border-[#E5E3DE] py-16 sm:py-20 px-6 sm:px-10">
+          <div class="max-w-[820px] mx-auto editorial-body space-y-12">
 
-            <div class="reveal pb-3 border-b border-[#E7E5E4]">
+            <div class="reveal pb-4 border-b border-[#E5E3DE]">
               <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26] mb-1.5">Part Two</div>
-              <h2 class="font-serif-editorial text-2xl sm:text-[26px] font-bold text-[#1F2937]">
+              <h2 class="font-serif-editorial text-2xl sm:text-[26px] font-bold text-[#1A202C]">
                 <span class="section-num">2.</span>Background and stakeholder empathy
               </h2>
             </div>
 
-            <div class="reveal space-y-4">
-              <h3 class="font-serif-editorial text-lg font-bold text-[#1F2937]">
+            <div id="sec-2-1" class="reveal scroll-mt-24 space-y-4">
+              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]">
                 <span class="section-num">2.1</span>Transport and payment context
               </h3>
-              <p class="drop-cap">
+              <p>
                 The transition to integrated electronic ticketing provides a foundation for H-Transit Pay. In June 2026, Hanoi’s integrated ticket system was reported to support transport cards, bank cards, QR codes and digital cards across the public transport network (DTiNews, 2026). A July 2026 report stated that the system covered 128 bus routes and the city’s two metro lines, allowing passengers to travel across modes using a shared ticketing environment (Nhân Dân, 2026). This progress should be recognised: H-Transit Pay is an extension proposal that would need to interoperate with this environment.
               </p>
               <p>
@@ -868,8 +922,10 @@
               </p>
             </div>
 
-            <div class="reveal space-y-4">
-              <h3 class="font-serif-editorial text-lg font-bold text-[#1F2937]">
+            <hr class="border-[#E5E3DE]" />
+
+            <div id="sec-2-2" class="reveal scroll-mt-24 space-y-4">
+              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]">
                 <span class="section-num">2.2</span>Why consider an additional face-based option?
               </h3>
               <p>
@@ -880,21 +936,23 @@
               </p>
             </div>
 
-            <div class="reveal space-y-4">
-              <h3 class="font-serif-editorial text-lg font-bold text-[#1F2937]">
+            <hr class="border-[#E5E3DE]" />
+
+            <div id="sec-2-3" class="reveal scroll-mt-24 space-y-5">
+              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]">
                 <span class="section-num">2.3</span>Stakeholders and their needs
               </h3>
-              <div class="overflow-x-auto bg-white border border-[#E7E5E4] rounded-[6px]">
+              <div class="overflow-x-auto bg-white border border-[#E5E3DE] rounded-[6px]">
                 <table class="academic-table w-full text-left border-collapse text-[15px]">
                   <thead>
-                    <tr class="bg-[#F5F4F0] border-b border-[#E7E5E4] text-[#1F2937] font-serif-editorial text-sm">
+                    <tr class="bg-[#F3F2EE] border-b border-[#E5E3DE] text-[#1A202C] font-serif-editorial text-sm">
                       <th class="font-bold">Stakeholder</th>
                       <th class="font-bold">Needs / concerns</th>
                       <th class="font-bold">Design implications</th>
                     </tr>
                   </thead>
                   <tbody>
-                    <tr class="hover:bg-[#F8F7F4] transition text-sm text-stone-500">
+                    <tr class="text-sm text-stone-500">
                       <td colspan="3">Stakeholder matrix entries pending restoration from the team’s source document.</td>
                     </tr>
                   </tbody>
@@ -925,22 +983,27 @@
       return `
         ${renderSubPageBanner(pageObj, 'Design Criteria')}
 
+        ${renderSectionJumpBar([
+          { id: 'sec-3-1', label: '3.1 Refined Problem' },
+          { id: 'sec-3-2', label: '3.2 Design Criteria' }
+        ])}
+
         <!-- 3.1 Refined Problem on Crisp White -->
         <section class="bg-white py-16 sm:py-20 px-6 sm:px-10">
-          <div class="max-w-[860px] mx-auto editorial-body space-y-10">
+          <div class="max-w-[820px] mx-auto editorial-body space-y-10">
 
-            <div class="reveal pb-3 border-b border-[#E7E5E4]">
+            <div class="reveal pb-4 border-b border-[#E5E3DE]">
               <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26] mb-1.5">Part Three</div>
-              <h2 class="font-serif-editorial text-2xl sm:text-[26px] font-bold text-[#1F2937]">
+              <h2 class="font-serif-editorial text-2xl sm:text-[26px] font-bold text-[#1A202C]">
                 <span class="section-num">3.</span>Problem description and design criteria
               </h2>
             </div>
 
-            <div class="reveal space-y-4">
-              <h3 class="font-serif-editorial text-lg font-bold text-[#1F2937]">
+            <div id="sec-3-1" class="reveal scroll-mt-24 space-y-4">
+              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]">
                 <span class="section-num">3.1</span>Refined problem
               </h3>
-              <p class="drop-cap">
+              <p>
                 Hanoi has made substantial progress toward integrated electronic ticketing. The design problem addressed by H-Transit Pay is narrower: some passengers may value an additional payment-authentication option that reduces the need to present a physical card or phone at each journey. The challenge is to introduce this option without weakening the existing system’s inclusiveness, reliability, privacy or fare accuracy. The ideal situation is a passenger-controlled, optional service that works across participating bus and metro services and allows passengers to switch to an established payment method whenever necessary.
               </p>
             </div>
@@ -949,26 +1012,26 @@
         </section>
 
         <!-- 3.2 Design Criteria Table on Warm Alabaster -->
-        <section class="bg-[#F8F7F4] border-t border-[#E7E5E4] py-16 sm:py-20 px-6 sm:px-10">
-          <div class="max-w-[860px] mx-auto editorial-body space-y-6">
+        <section id="sec-3-2" class="scroll-mt-20 bg-[#F8F7F4] border-t border-[#E5E3DE] py-16 sm:py-20 px-6 sm:px-10">
+          <div class="max-w-[820px] mx-auto editorial-body space-y-6">
 
-            <h3 class="reveal font-serif-editorial text-lg font-bold text-[#1F2937]">
+            <h3 class="reveal font-serif-editorial text-[19px] font-bold text-[#1A202C]">
               <span class="section-num">3.2</span>Design criteria
             </h3>
 
-            <div class="reveal overflow-x-auto bg-white border border-[#E7E5E4] rounded-[6px] shadow-[0_6px_24px_rgba(0,0,0,0.03)]">
-              <table class="academic-table w-full text-left border-collapse text-[15px]">
+            <div class="reveal overflow-x-auto bg-white border border-[#E5E3DE] rounded-[6px] shadow-[0_6px_24px_rgba(0,0,0,0.03)]">
+              <table class="academic-table w-full text-left border-collapse text-[15.5px]">
                 <thead>
-                  <tr class="bg-[#F5F4F0] border-b border-[#E7E5E4] text-[#1F2937] font-serif-editorial text-sm">
-                    <th class="font-bold w-[31%]">Criterion</th>
+                  <tr class="bg-[#F3F2EE] border-b border-[#E5E3DE] text-[#1A202C] font-serif-editorial text-sm">
+                    <th class="font-bold w-[30%]">Criterion</th>
                     <th class="font-bold">Definition and justification</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-[#E7E5E4]">
+                <tbody class="divide-y divide-[#E5E3DE]">
                   ${criteria.map(([name, desc]) => `
-                    <tr class="reveal hover:bg-[#F8F7F4] transition duration-200">
-                      <td class="align-top font-semibold text-[#1F2937]">${name}</td>
-                      <td class="align-top text-[#374151] leading-[1.7]">${desc}</td>
+                    <tr class="reveal hover:bg-[#FAF9F6] transition duration-200">
+                      <td class="align-top font-semibold text-[#1A202C]">${name}</td>
+                      <td class="align-top text-[#2D3748] leading-[1.75]">${desc}</td>
                     </tr>
                   `).join('')}
                 </tbody>
@@ -986,11 +1049,11 @@
         ${renderSubPageBanner(pageObj, 'Contact & Help')}
 
         <article class="bg-white py-16 sm:py-20 px-6 sm:px-10">
-          <div class="max-w-[860px] mx-auto editorial-body space-y-10">
+          <div class="max-w-[820px] mx-auto editorial-body space-y-10">
 
             <div class="reveal space-y-3">
               <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26]">Inquiries</div>
-              <h2 class="font-serif-editorial text-2xl font-bold text-[#1F2937]">Get in Touch</h2>
+              <h2 class="font-serif-editorial text-2xl font-bold text-[#1A202C]">Get in Touch</h2>
               <p>
                 If you have any questions or you want to know more information, feel free to contact with us through:
               </p>
@@ -999,27 +1062,27 @@
               </p>
             </div>
 
-            <div class="reveal bg-[#F8F7F4] border border-[#E7E5E4] rounded-[6px] divide-y divide-[#E7E5E4] text-[15px]">
-              <div class="px-6 py-4 grid sm:grid-cols-3 gap-2 hover:bg-white transition">
-                <div class="font-serif-editorial font-semibold text-[#1F2937]">Our email</div>
+            <div class="reveal bg-[#F8F7F4] border border-[#E5E3DE] rounded-[6px] divide-y divide-[#E5E3DE] text-[15.5px]">
+              <div class="px-6 py-5 grid sm:grid-cols-3 gap-2 hover:bg-white transition">
+                <div class="font-serif-editorial font-bold text-[#1A202C]">Our email</div>
                 <div class="sm:col-span-2">
-                  <a href="mailto:Linh.D.Phan@student.uts.edu.au" class="text-[#9A6B26] underline underline-offset-4 hover:opacity-75">
+                  <a href="mailto:Linh.D.Phan@student.uts.edu.au" class="text-[#9A6B26] font-medium underline underline-offset-4 hover:opacity-75">
                     Linh.D.Phan@student.uts.edu.au
                   </a>
                 </div>
               </div>
-              <div class="px-6 py-4 grid sm:grid-cols-3 gap-2 hover:bg-white transition">
-                <div class="font-serif-editorial font-semibold text-[#1F2937]">Our phone number</div>
+              <div class="px-6 py-5 grid sm:grid-cols-3 gap-2 hover:bg-white transition">
+                <div class="font-serif-editorial font-bold text-[#1A202C]">Our phone number</div>
                 <div class="sm:col-span-2">
-                  <a href="tel:+84964842071" class="text-[#1F2937] hover:text-[#9A6B26] hover:underline underline-offset-4 transition">
+                  <a href="tel:+84964842071" class="text-[#1A202C] font-medium hover:text-[#9A6B26] hover:underline underline-offset-4 transition">
                     +84 964 842 071
                   </a>
                 </div>
               </div>
-              <div class="px-6 py-4 grid sm:grid-cols-3 gap-2 hover:bg-white transition">
-                <div class="font-serif-editorial font-semibold text-[#1F2937]">Our adress</div>
+              <div class="px-6 py-5 grid sm:grid-cols-3 gap-2 hover:bg-white transition">
+                <div class="font-serif-editorial font-bold text-[#1A202C]">Our adress</div>
                 <div class="sm:col-span-2">
-                  <a href="https://maps.app.goo.gl/HTWVvxjwbpAS2Qcg8" target="_blank" rel="noopener" class="text-[#9A6B26] underline underline-offset-4 break-all hover:opacity-75">
+                  <a href="https://maps.app.goo.gl/HTWVvxjwbpAS2Qcg8" target="_blank" rel="noopener" class="text-[#9A6B26] font-medium underline underline-offset-4 break-all hover:opacity-75">
                     https://maps.app.goo.gl/HTWVvxjwbpAS2Qcg8
                   </a>
                 </div>
@@ -1037,12 +1100,12 @@
         ${renderSubPageBanner(pageObj, pageObj.title)}
 
         <article class="bg-white py-16 sm:py-20 px-6 sm:px-10">
-          <div class="max-w-[860px] mx-auto editorial-body">
-            <div class="reveal bg-[#F8F7F4] border border-[#E7E5E4] rounded-[6px] p-8 space-y-2.5">
+          <div class="max-w-[820px] mx-auto editorial-body">
+            <div class="reveal bg-[#F8F7F4] border border-[#E5E3DE] rounded-[6px] p-8 space-y-2.5">
               <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26]">Chapter in Progress</div>
-              <h2 class="font-serif-editorial text-xl font-bold text-[#1F2937]">${pageObj.title}</h2>
-              <p class="text-stone-500 text-[15px]">
-                Content for this chapter will be published as project milestones are completed, following the same editorial typography, drop-cap styling, and academic table structure.
+              <h2 class="font-serif-editorial text-xl font-bold text-[#1A202C]">${pageObj.title}</h2>
+              <p class="text-stone-600 text-[15.5px] !mb-0">
+                Content for this chapter will be published as project milestones are completed, following the same editorial typography and academic table structure.
               </p>
             </div>
             ${renderPrevNext(pageObj.id)}
@@ -1078,7 +1141,6 @@
         return;
       }
 
-      // Smooth 250ms crossfade between pages
       root.classList.add('page-fading-out');
       navTransitionTimer = setTimeout(() => {
         renderActivePage(pageId);
