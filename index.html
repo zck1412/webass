@@ -169,15 +169,13 @@
     .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
     .process-index-card {
-      border: 1px solid var(--editorial-border);
-      border-top: 2px solid var(--editorial-rule);
-      transition: border-top-color 280ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease;
+      border-top: 1.5px solid var(--editorial-rule);
+      transition: border-top-color 280ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .process-index-card:hover {
       border-top-color: var(--editorial-gold);
       transform: translateY(-4px);
-      box-shadow: 0 12px 28px rgba(18, 16, 14, 0.06);
     }
 
     .process-index-card .process-arrow { display: inline-block; transition: transform 250ms ease, color 250ms ease; }
@@ -621,46 +619,44 @@
           </div>
         </section>
 
-        <!-- Explore This Website (6-Card Symmetric Grid matching the Navigation Guide) -->
+        <!-- Minimal 4-Column Architectural Index: Explore the Design Process -->
         <section class="bg-[#F8F7F4] border-t border-[#E5E3DE] py-20 px-6 sm:px-10">
           <div class="max-w-[1040px] mx-auto">
             <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
               <div>
-                <div class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9A6B26] mb-2">Navigation Guide</div>
-                <h2 class="font-serif-editorial text-2xl sm:text-[28px] font-bold text-[#1A202C]">Explore This Website</h2>
+                <div class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9A6B26] mb-2">Design Exhibition Index</div>
+                <h2 class="font-serif-editorial text-2xl sm:text-[28px] font-bold text-[#1A202C]">Explore the Design Process</h2>
               </div>
-              <p class="text-sm text-stone-600 max-w-md leading-relaxed">
-                Navigate directly to each chapter of our research, design selection, interactive prototype, and pilot roadmap.
+              <p class="text-sm text-stone-500 max-w-sm leading-relaxed">
+                Navigate directly to each stage of our engineering methodology and system specification.
               </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
               ${[
-                { num: '01', id: 'project-details', title: 'Context & Stakeholders', desc: 'Background on Hanoi’s 2026 e-ticketing rollout, passenger pain points, and an 8-group stakeholder analysis.' },
-                { num: '02', id: 'design-options', title: 'Problem & Design Selection', desc: 'Refined needs statement, seven design criteria, comparison of three payment options, and the selection matrix.' },
-                { num: '03', id: 'detailed-design', title: 'Detailed Design', desc: 'System architecture, four-stage boarding flow, hardware concept, risk mitigation, and public engagement strategy.' },
-                { num: '04', id: 'prototyping', title: 'Prototyping & Testing', desc: 'Interactive web prototype, walkthrough video, functional/usability testing outcomes, and design refinements.' },
-                { num: '05', id: 'implementation-costs', title: 'Implementation & Cost Analysis', desc: 'Five-stage pilot roadmap, KPIs, 20-terminal Bill of Materials (BOM), funding model, passenger journey map, and recommendations.' },
-                { num: '06', id: 'references', title: 'References & Appendices', desc: 'APA 7th reference list, Group Charter, full testing evidence, meeting minutes, and AI prompt log.' }
+                { num: '01', id: 'problem-criteria', title: 'Problem & Design Criteria', desc: 'Identifying commuter friction & evaluation benchmarks' },
+                { num: '02', id: 'design-options', title: 'Solution Options', desc: 'Comparing ticketing & authentication architectures' },
+                { num: '03', id: 'detailed-design', title: 'Detailed Design & Prototyping', desc: 'Hanoi FacePay system flow & hardware/UX prototype' },
+                { num: '04', id: 'implementation-costs', title: 'Implementation & Cost Analysis', desc: 'Rollout roadmap, feasibility & financial model' }
               ].map(item => `
-                <button onclick="navigate('${item.id}')" class="reveal process-index-card h-full bg-white rounded-[4px] p-7 text-left flex flex-col justify-between cursor-pointer group">
+                <button onclick="navigate('${item.id}')" class="reveal process-index-card text-left pt-5 pb-2 flex flex-col justify-between cursor-pointer group">
                   <div>
-                    <div class="font-serif-editorial text-xs font-bold tracking-[0.16em] text-[#9A6B26] mb-3">SECTION ${item.num}</div>
-                    <h3 class="font-serif-editorial text-[18px] font-bold text-[#1A202C] group-hover:text-[#9A6B26] transition leading-snug mb-2.5">${item.title}</h3>
-                    <p class="text-[14.5px] text-[#4A5568] leading-[1.7] mb-5">${item.desc}</p>
+                    <div class="font-serif-editorial text-xs font-bold tracking-[0.16em] text-[#9A6B26] mb-3">${item.num}</div>
+                    <h3 class="font-serif-editorial text-[17px] font-bold text-[#1A202C] group-hover:text-[#9A6B26] transition leading-snug mb-2.5">${item.title}</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed mb-6">${item.desc}</p>
                   </div>
-                  <div class="pt-3.5 border-t border-[#F0EFEA] text-xs font-semibold uppercase tracking-[0.14em] text-[#1A202C] group-hover:text-[#9A6B26] transition">
-                    Open Section <span class="process-arrow ml-1">→</span>
+                  <div class="text-xs font-semibold uppercase tracking-[0.14em] text-[#1A202C] group-hover:text-[#9A6B26] transition">
+                    Explore <span class="process-arrow ml-1">→</span>
                   </div>
                 </button>
               `).join('')}
             </div>
 
             <!-- Group Declaration -->
-            <div class="reveal mt-12 bg-white border border-[#E5E3DE] rounded-[6px] p-7">
-              <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26] mb-2">Team Declaration</div>
-              <h3 class="font-serif-editorial text-lg font-bold text-[#1A202C] mb-2">Group Declaration &amp; Contributions</h3>
-              <p class="text-[15px] text-[#4A5568] leading-[1.75]">
+            <div class="reveal mt-16 pt-8 border-t border-[#E5E3DE]">
+              <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26] mb-1.5">Team Declaration</div>
+              <h3 class="font-serif-editorial text-base font-bold text-[#1A202C] mb-1.5">Group Declaration &amp; Contributions</h3>
+              <p class="text-sm text-stone-600 leading-relaxed max-w-3xl">
                 The team confirms that this website reflects the work completed by the members of Group Raumania across research, design, prototyping, testing, writing, editing, and project coordination.
               </p>
             </div>
