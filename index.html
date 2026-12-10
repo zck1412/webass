@@ -233,6 +233,20 @@
       padding-left: 2rem;
       text-indent: -2rem;
     }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .jump-chip {
+      transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+    }
+
+    .jump-chip:hover,
+    .jump-chip.is-current {
+      background-color: #F8F7F4;
+      border-color: #D6D3D1;
+      color: #1A202C;
+    }
   </style>
 </head>
 <body class="bg-white text-[#2D3748] antialiased">
@@ -481,17 +495,33 @@
 
     function renderSectionJumpBar(items) {
       return `
-        <div class="bg-[#F8F7F4] border-b border-[#E5E3DE] px-6 sm:px-10 py-3.5">
-          <div class="max-w-[880px] mx-auto flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px]">
-            <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-500">On this page:</span>
-            ${items.map(item => `
-              <button onclick="scrollToEl('${item.id}')" class="text-stone-700 hover:text-[#9A6B26] font-medium transition cursor-pointer">
-                ${item.label}
-              </button>
-            `).join('')}
+        <div class="bg-white border-b border-[#E5E3DE] px-6 sm:px-10">
+          <div class="max-w-[1040px] mx-auto flex items-center gap-3 py-3 overflow-x-auto no-scrollbar">
+            <span class="shrink-0 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26] pr-3 border-r border-[#E5E3DE]">
+              Contents
+            </span>
+            <div class="flex items-center gap-1.5 flex-nowrap">
+              ${items.map((item, idx) => {
+                const match = item.label.match(/^(\d+(?:\.\d+)?\.?)\s+(.+)$/);
+                const numPart = match ? match[1] : '';
+                const textPart = match ? match[2] : item.label;
+                return `
+                  <button onclick="jumpToSection(this, '${item.id}')" class="jump-chip shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-transparent text-[12.5px] font-medium text-stone-600 cursor-pointer whitespace-nowrap ${idx === 0 ? 'is-current' : ''}">
+                    ${numPart ? `<span class="font-serif-editorial text-[11px] font-bold text-[#9A6B26]">${numPart}</span>` : ''}
+                    <span>${textPart}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
           </div>
         </div>
       `;
+    }
+
+    function jumpToSection(btn, elId) {
+      document.querySelectorAll('.jump-chip').forEach(el => el.classList.remove('is-current'));
+      if (btn) btn.classList.add('is-current');
+      scrollToEl(elId);
     }
 
     function renderPrevNext(pageId) {
