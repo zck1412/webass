@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Raumania — Hanoi Integrated Payment System on Public Transport</title>
+  <title>Hanoi FacePay — Team The Raumania | UTS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -34,13 +34,12 @@
       font-family: "Merriweather", Georgia, "Times New Roman", serif;
     }
 
-    /* Sticky Navbar Scroll Morph */
     #site-navbar {
       transition: background-color 300ms ease, color 300ms ease, box-shadow 300ms ease, border-color 300ms ease, backdrop-filter 300ms ease;
     }
 
     #site-navbar.nav-transparent {
-      background: linear-gradient(180deg, rgba(18, 16, 14, 0.62) 0%, rgba(18, 16, 14, 0.22) 72%, rgba(18, 16, 14, 0) 100%);
+      background: linear-gradient(180deg, rgba(18, 16, 14, 0.65) 0%, rgba(18, 16, 14, 0.24) 72%, rgba(18, 16, 14, 0) 100%);
       color: #FFFFFF;
       border-bottom: 1px solid transparent;
     }
@@ -54,7 +53,6 @@
       box-shadow: 0 4px 20px rgba(18, 16, 14, 0.06);
     }
 
-    /* Official UTS Vector Logo Auto-Contrast */
     .uts-logo-img {
       height: 28px;
       width: auto;
@@ -62,23 +60,11 @@
       transition: filter 300ms ease;
     }
 
-    #site-navbar.nav-transparent .uts-logo-img {
-      filter: brightness(0) invert(1);
-    }
+    #site-navbar.nav-transparent .uts-logo-img { filter: brightness(0) invert(1); }
+    #site-navbar.nav-scrolled .uts-logo-img { filter: none; }
+    #site-navbar.nav-transparent .brand-divider { background-color: rgba(255, 255, 255, 0.35); }
+    #site-navbar.nav-scrolled .brand-divider { background-color: #D6D3D1; }
 
-    #site-navbar.nav-scrolled .uts-logo-img {
-      filter: none;
-    }
-
-    #site-navbar.nav-transparent .brand-divider {
-      background-color: rgba(255, 255, 255, 0.35);
-    }
-
-    #site-navbar.nav-scrolled .brand-divider {
-      background-color: #D6D3D1;
-    }
-
-    /* Center-out animated underline on nav links */
     .nav-link {
       position: relative;
       padding-bottom: 4px;
@@ -88,9 +74,7 @@
     .nav-link::after {
       content: "";
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      left: 0; right: 0; bottom: 0;
       height: 1.5px;
       background-color: currentColor;
       transform: scaleX(0);
@@ -99,19 +83,11 @@
     }
 
     .nav-link:hover::after,
-    .nav-link.is-active::after {
-      transform: scaleX(1);
-    }
+    .nav-link.is-active::after { transform: scaleX(1); }
 
-    #site-navbar.nav-scrolled .nav-link.is-active {
-      color: var(--editorial-gold);
-    }
+    #site-navbar.nav-scrolled .nav-link.is-active { color: var(--editorial-gold); }
+    #site-navbar.nav-scrolled .nav-link.is-active::after { background-color: var(--editorial-gold); }
 
-    #site-navbar.nav-scrolled .nav-link.is-active::after {
-      background-color: var(--editorial-gold);
-    }
-
-    /* Smooth fade-down dropdown menus */
     .dropdown-panel {
       opacity: 0;
       visibility: hidden;
@@ -128,11 +104,9 @@
       pointer-events: auto;
     }
 
-    /* Ultra-thin 2px Reading Progress Indicator */
     #reading-progress {
       position: absolute;
-      left: 0;
-      bottom: 0;
+      left: 0; bottom: 0;
       height: 2px;
       width: 0%;
       background: linear-gradient(90deg, #9A6B26 0%, #B45309 100%);
@@ -140,24 +114,13 @@
       pointer-events: none;
     }
 
-    /* Hero Sizing & Ambient Slow Zoom */
-    .hero-home-height {
-      height: 68vh;
-      min-height: 520px;
-      max-height: 760px;
-    }
-
-    .hero-sub-height {
-      height: 38vh;
-      min-height: 280px;
-      max-height: 390px;
-    }
+    .hero-home-height { height: 68vh; min-height: 520px; max-height: 760px; }
+    .hero-sub-height { height: 38vh; min-height: 270px; max-height: 380px; }
 
     .hero-bg-layer {
       position: absolute;
       inset: -6% 0;
-      width: 100%;
-      height: 112%;
+      width: 100%; height: 112%;
       object-fit: cover;
       object-position: center 45%;
       will-change: transform;
@@ -170,70 +133,41 @@
     }
 
     .hero-amber-overlay {
-      background: linear-gradient(180deg, rgba(18, 16, 14, 0.56) 0%, rgba(18, 16, 14, 0.36) 50%, rgba(18, 16, 14, 0.66) 100%);
+      background: linear-gradient(180deg, rgba(18, 16, 14, 0.56) 0%, rgba(18, 16, 14, 0.36) 50%, rgba(18, 16, 14, 0.68) 100%);
     }
 
-    /* Hero Entrance Animations */
     .hero-frame-enter {
-      opacity: 0;
-      transform: scale(0.975);
+      opacity: 0; transform: scale(0.975);
       animation: frameReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .hero-title-enter {
-      opacity: 0;
-      transform: translateY(16px);
+      opacity: 0; transform: translateY(16px);
       animation: riseFade 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
     }
 
     .hero-subtitle-enter {
-      opacity: 0;
-      transform: translateY(14px);
+      opacity: 0; transform: translateY(14px);
       animation: riseFade 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.36s forwards;
     }
 
-    .scroll-cue-float {
-      animation: gentleFloat 2.4s ease-in-out infinite;
-    }
+    .scroll-cue-float { animation: gentleFloat 2.4s ease-in-out infinite; }
 
-    @keyframes frameReveal {
-      from { opacity: 0; transform: scale(0.975); }
-      to { opacity: 1; transform: scale(1); }
-    }
+    @keyframes frameReveal { from { opacity: 0; transform: scale(0.975); } to { opacity: 1; transform: scale(1); } }
+    @keyframes riseFade { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes gentleFloat { 0%, 100% { transform: translateY(0); opacity: 0.84; } 50% { transform: translateY(5px); opacity: 1; } }
 
-    @keyframes riseFade {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    #page-root { transition: opacity 240ms ease; opacity: 1; }
+    #page-root.page-fading-out { opacity: 0; }
 
-    @keyframes gentleFloat {
-      0%, 100% { transform: translateY(0); opacity: 0.84; }
-      50% { transform: translateY(5px); opacity: 1; }
-    }
-
-    /* Smooth 250ms Crossfade Page Transition */
-    #page-root {
-      transition: opacity 250ms ease;
-      opacity: 1;
-    }
-
-    #page-root.page-fading-out {
-      opacity: 0;
-    }
-
-    /* Staggered Scroll-Reveal Elements */
     .reveal {
       opacity: 0;
       transform: translateY(18px);
       transition: opacity 550ms ease-out, transform 550ms ease-out;
     }
 
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
-    /* Balanced Architectural Process Card (2x2 Grid) */
     .process-index-card {
       border: 1px solid var(--editorial-border);
       border-top: 2px solid var(--editorial-rule);
@@ -246,17 +180,9 @@
       box-shadow: 0 12px 28px rgba(18, 16, 14, 0.06);
     }
 
-    .process-index-card .process-arrow {
-      display: inline-block;
-      transition: transform 250ms ease, color 250ms ease;
-    }
+    .process-index-card .process-arrow { display: inline-block; transition: transform 250ms ease, color 250ms ease; }
+    .process-index-card:hover .process-arrow { transform: translateX(4px); color: var(--editorial-gold); }
 
-    .process-index-card:hover .process-arrow {
-      transform: translateX(4px);
-      color: var(--editorial-gold);
-    }
-
-    /* Editorial Image Frame, Lightbox Trigger & Hover Zoom */
     .editorial-photo-wrap {
       border-radius: 6px;
       overflow: hidden;
@@ -265,82 +191,49 @@
       cursor: zoom-in;
     }
 
-    .editorial-photo-wrap img {
-      transition: transform 400ms ease;
-    }
+    .editorial-photo-wrap img { transition: transform 400ms ease; }
+    .editorial-photo-wrap:hover img { transform: scale(1.02); }
+    .photo-zoom-hint { opacity: 0; transition: opacity 250ms ease; }
+    .editorial-photo-wrap:hover .photo-zoom-hint { opacity: 1; }
 
-    .editorial-photo-wrap:hover img {
-      transform: scale(1.02);
-    }
-
-    .photo-zoom-hint {
-      opacity: 0;
-      transition: opacity 250ms ease;
-    }
-
-    .editorial-photo-wrap:hover .photo-zoom-hint {
-      opacity: 1;
-    }
-
-    /* Interactive Image Lightbox Modal */
     #image-lightbox {
-      opacity: 0;
-      visibility: hidden;
+      opacity: 0; visibility: hidden;
       transition: opacity 240ms ease, visibility 240ms ease;
     }
+    #image-lightbox.is-open { opacity: 1; visibility: visible; }
+    #image-lightbox .lightbox-inner { transform: scale(0.96); transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1); }
+    #image-lightbox.is-open .lightbox-inner { transform: scale(1); }
 
-    #image-lightbox.is-open {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    #image-lightbox .lightbox-inner {
-      transform: scale(0.96);
-      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    #image-lightbox.is-open .lightbox-inner {
-      transform: scale(1);
-    }
-
-    /* Arrow Micro-Interactions */
     .nav-prev-btn .arrow-prev,
     .nav-next-btn .arrow-next,
     .cta-text-link .arrow-next,
-    .back-top-btn .arrow-up {
-      display: inline-block;
-      transition: transform 250ms ease;
-    }
-
+    .back-top-btn .arrow-up { display: inline-block; transition: transform 250ms ease; }
     .nav-prev-btn:hover .arrow-prev { transform: translateX(-4px); }
     .nav-next-btn:hover .arrow-next,
     .cta-text-link:hover .arrow-next { transform: translateX(4px); }
     .back-top-btn:hover .arrow-up { transform: translateY(-3px); }
 
-    /* High-Readability Academic Body Copy */
     .editorial-body {
-      font-size: 16.5px;
-      line-height: 1.82;
+      font-size: 16px;
+      line-height: 1.8;
       color: var(--editorial-body);
     }
 
-    .editorial-body p {
-      margin-bottom: 1.15rem;
-    }
-
-    .editorial-body p:last-child {
-      margin-bottom: 0;
-    }
+    .editorial-body p { margin-bottom: 1.1rem; }
+    .editorial-body p:last-child { margin-bottom: 0; }
 
     .academic-table th,
-    .academic-table td {
-      padding: 18px 22px;
-    }
+    .academic-table td { padding: 14px 18px; }
 
     .section-num {
       color: var(--editorial-gold);
       margin-right: 8px;
       font-weight: 700;
+    }
+
+    .apa-ref {
+      padding-left: 2rem;
+      text-indent: -2rem;
     }
   </style>
 </head>
@@ -352,19 +245,13 @@
 
       <!-- Left: Official UTS University Logo + The Raumania Title -->
       <button onclick="navigate('home')" class="flex items-center gap-3.5 cursor-pointer shrink-0 text-left group">
-        <img
-          src="./assets/images/uts-logo.svg"
-          alt="University of Technology Sydney (UTS)"
-          class="uts-logo-img"
-        />
+        <img src="./assets/images/uts-logo.svg" alt="University of Technology Sydney (UTS)" class="uts-logo-img" />
         <span class="brand-divider h-5 w-px hidden sm:inline-block transition duration-300"></span>
-        <span class="font-serif-editorial text-[16px] sm:text-[17px] font-normal tracking-tight">
-          The Raumania
-        </span>
+        <span class="font-serif-editorial text-[16px] sm:text-[17px] font-normal tracking-tight">The Raumania</span>
       </button>
 
       <!-- Right: Horizontal Navigation Links -->
-      <nav id="desktop-nav" class="hidden lg:flex items-center gap-6 text-[13.5px] font-medium"></nav>
+      <nav id="desktop-nav" class="hidden lg:flex items-center gap-5 xl:gap-6 text-[13.5px] font-medium"></nav>
 
       <!-- Mobile Toggle -->
       <button onclick="toggleMobileMenu()" class="lg:hidden p-2 -mr-2 rounded cursor-pointer hover:bg-black/10" aria-label="Toggle menu">
@@ -374,7 +261,6 @@
       </button>
     </div>
 
-    <!-- Ultra-thin 2px Reading Progress Indicator -->
     <div id="reading-progress"></div>
 
     <!-- Mobile Menu Panel -->
@@ -386,15 +272,15 @@
   <!-- Main Page Stage -->
   <main id="page-root"></main>
 
-  <!-- Understated Academic Footer + Back to Top -->
+  <!-- Academic Footer + Back to Top -->
   <footer class="bg-[#F8F7F4] border-t border-[#E5E3DE] px-6 sm:px-10 py-10">
     <div class="max-w-[1040px] mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-stone-600">
       <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 leading-relaxed">
-        <span class="font-serif-editorial font-bold text-[#1A202C]">Team The Raumania</span>
-        <span class="text-stone-300">•</span>
+        <span class="font-serif-editorial font-bold text-[#1A202C]">Hanoi FacePay — Raumania</span>
+        <span class="text-stone-300">·</span>
+        <span>Communication for IT Professionals (31265)</span>
+        <span class="text-stone-300">·</span>
         <span>University of Technology Sydney (UTS)</span>
-        <span class="text-stone-300">•</span>
-        <span>Hanoi Integrated Public Transport Payment System</span>
       </div>
       <button onclick="scrollToTop()" class="back-top-btn shrink-0 inline-flex items-center gap-1.5 font-semibold text-[#1A202C] hover:text-[#9A6B26] transition cursor-pointer">
         <span>Back to Top</span>
@@ -403,7 +289,7 @@
     </div>
   </footer>
 
-  <!-- Minimal Full-Screen Interactive Image Lightbox -->
+  <!-- Full-Screen Interactive Image Lightbox -->
   <div id="image-lightbox" onclick="closeLightbox()" class="fixed inset-0 z-[100] bg-stone-950/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-8">
     <button onclick="closeLightbox()" class="absolute top-5 right-6 text-white/80 hover:text-white text-sm tracking-widest uppercase px-3 py-1.5 rounded border border-white/20 hover:border-white/50 transition cursor-pointer">
       Close ✕
@@ -421,58 +307,44 @@
     const ALL_PAGES = [
       { id: 'home', title: 'Home' },
       { id: 'project-details', title: 'Project Details & Background' },
-      { id: 'problem-description', title: 'Problem Description' },
-      { id: 'design-criteria', title: 'Design Criteria', parent: 'Problem Description', parentId: 'problem-description' },
-      { id: 'design-options', title: 'Design Solution Options' },
-      { id: 'design-option-1', title: 'Design option 1', parent: 'Design Solution Options', parentId: 'design-options' },
-      { id: 'design-selection', title: 'Design Selection' },
-      { id: 'detailed-design', title: 'Detailed Design', parent: 'Design Selection', parentId: 'design-selection' },
-      { id: 'implementation-plan', title: 'Implementation Plan', parent: 'Design Selection', parentId: 'design-selection' },
-      { id: 'prototyping', title: 'Prototyping', parent: 'Design Selection', parentId: 'design-selection' },
-      { id: 'cost-analysis', title: 'Cost Analysis', parent: 'Design Selection', parentId: 'design-selection' },
-      { id: 'other-considerations', title: 'Other considerations' },
-      { id: 'recommendations', title: 'Recommendations', parent: 'Other considerations', parentId: 'other-considerations' },
+      { id: 'problem-criteria', title: 'Problem & Design Criteria' },
+      { id: 'design-options', title: 'Design Solution Options & Selection' },
+      { id: 'detailed-design', title: 'Detailed Design', parent: 'Design Solution Options & Selection', parentId: 'design-options' },
+      { id: 'prototyping', title: 'Prototyping', parent: 'Design Solution Options & Selection', parentId: 'design-options' },
+      { id: 'implementation-costs', title: 'Implementation & Costs' },
+      { id: 'other-recommendations', title: 'Other Considerations & Recommendations' },
       { id: 'references', title: 'References' },
+      { id: 'appendices', title: 'Appendices' },
+      { id: 'appendix-1', title: 'Appendix 1: Meeting Minutes', parent: 'Appendices', parentId: 'appendices' },
+      { id: 'appendix-2', title: 'Appendix 2: Prototype', parent: 'Appendices', parentId: 'appendices' },
+      { id: 'appendix-3', title: 'Appendix 3: Prompt Log', parent: 'Appendices', parentId: 'appendices' },
       { id: 'contact', title: 'Contact & Help' }
     ];
 
     const TOP_MENU = [
       { id: 'home', label: 'Home' },
-      { id: 'project-details', label: 'Project Details & Background' },
-      {
-        id: 'problem-description',
-        label: 'Problem Description',
-        items: [
-          { id: 'problem-description', label: 'Problem Description' },
-          { id: 'design-criteria', label: 'Design Criteria' }
-        ]
-      },
+      { id: 'project-details', label: 'Project Details' },
+      { id: 'problem-criteria', label: 'Problem & Criteria' },
       {
         id: 'design-options',
-        label: 'Design Solution Options',
+        label: 'Design & Prototyping',
         items: [
-          { id: 'design-options', label: 'Design Solution Options' },
-          { id: 'design-option-1', label: 'Design option 1' }
-        ]
-      },
-      {
-        id: 'design-selection',
-        label: 'Design Selection',
-        items: [
-          { id: 'design-selection', label: 'Design Selection' },
+          { id: 'design-options', label: 'Solution Options & Selection' },
           { id: 'detailed-design', label: 'Detailed Design' },
-          { id: 'implementation-plan', label: 'Implementation Plan' },
-          { id: 'prototyping', label: 'Prototyping' },
-          { id: 'cost-analysis', label: 'Cost Analysis' }
+          { id: 'prototyping', label: 'Prototyping & Demo' }
         ]
       },
+      { id: 'implementation-costs', label: 'Implementation & Costs' },
       {
         id: 'more',
         label: 'More',
         items: [
-          { id: 'other-considerations', label: 'Other considerations' },
-          { id: 'recommendations', label: 'Recommendations' },
-          { id: 'references', label: 'References' },
+          { id: 'other-recommendations', label: 'Other Considerations & Recommendations' },
+          { id: 'references', label: 'References (APA 7th)' },
+          { id: 'appendices', label: 'Appendices' },
+          { id: 'appendix-1', label: '— Appendix 1: Meeting Minutes' },
+          { id: 'appendix-2', label: '— Appendix 2: Prototype' },
+          { id: 'appendix-3', label: '— Appendix 3: Prompt Log' },
           { id: 'contact', label: 'Contact & Help' }
         ]
       }
@@ -482,10 +354,7 @@
     let revealObserver = null;
     let navTransitionTimer = null;
 
-    function scrollToTop() {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
+    function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
     function scrollToEl(elId) {
       const target = document.getElementById(elId);
       if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -504,14 +373,11 @@
       document.body.style.overflow = '';
     }
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeLightbox();
-    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
 
     function handleScroll() {
       const scrollY = window.scrollY || document.documentElement.scrollTop;
       const nav = document.getElementById('site-navbar');
-
       if (scrollY > 56) {
         nav.classList.remove('nav-transparent');
         nav.classList.add('nav-scrolled');
@@ -539,34 +405,25 @@
         targets.forEach(el => el.classList.add('is-visible'));
         return;
       }
-
       revealObserver = new IntersectionObserver((entries) => {
         const visibleBatch = entries.filter(e => e.isIntersecting);
-        visibleBatch.forEach((entry, batchIdx) => {
-          const delay = Math.min(batchIdx * 75, 420);
-          entry.target.style.transitionDelay = delay + 'ms';
+        visibleBatch.forEach((entry, idx) => {
+          entry.target.style.transitionDelay = Math.min(idx * 70, 380) + 'ms';
           entry.target.classList.add('is-visible');
           revealObserver.unobserve(entry.target);
         });
-      }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
-
+      }, { threshold: 0.04, rootMargin: '0px 0px -16px 0px' });
       targets.forEach(el => revealObserver.observe(el));
     }
 
-    function toggleMobileMenu() {
-      document.getElementById('mobile-menu').classList.toggle('hidden');
-    }
+    function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
 
     function renderNavigation() {
       const desktop = document.getElementById('desktop-nav');
       desktop.innerHTML = TOP_MENU.map(m => {
         const isActive = m.id === currentPageId || (m.items && m.items.some(i => i.id === currentPageId));
         if (!m.items) {
-          return `
-            <button onclick="navigate('${m.id}')" class="nav-link whitespace-nowrap cursor-pointer ${isActive ? 'is-active' : ''}">
-              ${m.label}
-            </button>
-          `;
+          return `<button onclick="navigate('${m.id}')" class="nav-link whitespace-nowrap cursor-pointer ${isActive ? 'is-active' : ''}">${m.label}</button>`;
         }
         return `
           <div class="dropdown-group relative py-2">
@@ -575,7 +432,7 @@
               <span class="text-[10px] opacity-80">▾</span>
             </button>
             <div class="dropdown-panel absolute ${m.id === 'more' ? 'right-0' : 'left-0'} top-full pt-2 z-50">
-              <div class="bg-white text-[#1A202C] border border-[#E5E3DE] rounded-[6px] shadow-lg py-1.5 min-w-[220px]">
+              <div class="bg-white text-[#1A202C] border border-[#E5E3DE] rounded-[6px] shadow-lg py-1.5 min-w-[260px]">
                 ${m.items.map(sub => `
                   <button onclick="navigate('${sub.id}')" class="w-full text-left px-4 py-2 text-[13.5px] hover:bg-[#F8F7F4] hover:text-[#9A6B26] transition cursor-pointer ${currentPageId === sub.id ? 'font-semibold text-[#9A6B26] bg-[#F8F7F4]' : 'text-stone-700'}">
                     ${sub.label}
@@ -596,9 +453,7 @@
     }
 
     function renderSubPageBanner(pageObj, displayTitle) {
-      const crumbs = [
-        `<button onclick="navigate('home')" class="hover:text-white transition cursor-pointer">Home</button>`
-      ];
+      const crumbs = [`<button onclick="navigate('home')" class="hover:text-white transition cursor-pointer">Home</button>`];
       if (pageObj.parent && pageObj.parentId) {
         crumbs.push(`<span class="opacity-50 mx-2">/</span>`);
         crumbs.push(`<button onclick="navigate('${pageObj.parentId}')" class="hover:text-white transition cursor-pointer">${pageObj.parent}</button>`);
@@ -612,14 +467,12 @@
             <img src="${HERO_PHOTO}" alt="Hanoi Old Quarter street" class="hero-bg-layer" />
           </div>
           <div class="hero-amber-overlay absolute inset-0 pointer-events-none"></div>
-
-          <div class="relative z-10 max-w-[820px] w-full flex flex-col items-center">
+          <div class="relative z-10 max-w-[840px] w-full flex flex-col items-center">
             <nav aria-label="Breadcrumb" class="hero-title-enter mb-4 text-[11px] sm:text-xs uppercase tracking-[0.15em] text-white/80 font-medium">
               ${crumbs.join('')}
             </nav>
-
             <div class="hero-frame-enter border-[3px] border-white px-7 sm:px-12 py-4 sm:py-6 w-full">
-              <h1 class="hero-title-enter font-serif-editorial text-2xl sm:text-4xl font-bold uppercase tracking-[0.04em] text-white leading-snug break-normal">
+              <h1 class="hero-title-enter font-serif-editorial text-xl sm:text-3xl md:text-4xl font-bold uppercase tracking-[0.04em] text-white leading-snug break-normal">
                 ${displayTitle || pageObj.title}
               </h1>
             </div>
@@ -631,7 +484,7 @@
     function renderSectionJumpBar(items) {
       return `
         <div class="bg-[#F8F7F4] border-b border-[#E5E3DE] px-6 sm:px-10 py-3.5">
-          <div class="max-w-[820px] mx-auto flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px]">
+          <div class="max-w-[880px] mx-auto flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px]">
             <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-500">On this page:</span>
             ${items.map(item => `
               <button onclick="scrollToEl('${item.id}')" class="text-stone-700 hover:text-[#9A6B26] font-medium transition cursor-pointer">
@@ -673,8 +526,9 @@
       `;
     }
 
+    /* ======================== 1. HOME ======================== */
     function viewHome() {
-      const commuterCaption = "Contactless fare validation on Hanoi public transport — H-Transit Pay extends the city’s 2026 integrated ticketing platform with an optional hands-free layer.";
+      const commuterCaption = "Contactless fare validation on Hanoi public transport — Hanoi FacePay extends the city’s 2026 integrated ticketing platform with an optional hands-free layer.";
 
       return `
         <!-- Grand 68vh Home Hero Banner -->
@@ -684,7 +538,7 @@
           </div>
           <div class="hero-amber-overlay absolute inset-0 pointer-events-none"></div>
 
-          <div class="relative z-10 max-w-[820px] w-full flex flex-col items-center">
+          <div class="relative z-10 max-w-[840px] w-full flex flex-col items-center">
             <div class="hero-frame-enter border-[3px] border-white px-7 sm:px-14 py-8 sm:py-11 w-full">
               <h1 class="hero-title-enter font-serif-editorial text-3xl sm:text-[46px] font-bold uppercase tracking-[0.04em] text-white leading-[1.22]">
                 HANOI INTEGRATED PAYMENT SYSTEM
@@ -695,272 +549,253 @@
             </p>
           </div>
 
-          <!-- Scroll-Down Indicator -->
-          <button onclick="scrollToEl('home-overview')" class="scroll-cue-float absolute bottom-6 left-1/2 -translate-x-1/2 z-10 text-white/85 hover:text-white text-[11px] uppercase tracking-[0.2em] font-medium flex flex-col items-center gap-1 cursor-pointer">
+          <button onclick="scrollToEl('home-summary')" class="scroll-cue-float absolute bottom-6 left-1/2 -translate-x-1/2 z-10 text-white/85 hover:text-white text-[11px] uppercase tracking-[0.2em] font-medium flex flex-col items-center gap-1 cursor-pointer">
             <span>Scroll to explore</span>
             <span class="text-sm leading-none">↓</span>
           </button>
         </section>
 
-        <!-- Balanced 2-Column Editorial Overview (Vietnam Transit Photo + Project Background & Purpose) -->
-        <section id="home-overview" class="bg-white py-20 sm:py-24 px-6 sm:px-10">
-          <div class="max-w-[1040px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-center">
-
-            <!-- Left Column (5/12): Authentic Vietnam Public Bus Validator Photo -->
-            <figure class="reveal md:col-span-5 m-0">
-              <div onclick="openLightbox(COMMUTER_PHOTO, '${commuterCaption.replace(/'/g, "\\'")}')" class="editorial-photo-wrap" title="Click to inspect full image">
-                <img
-                  src="${COMMUTER_PHOTO}"
-                  alt="Vietnamese commuter tapping a smartphone and transit card on an orange validator aboard a Hanoi public bus"
-                  class="w-full h-auto aspect-[4/3] object-cover block"
-                />
-                <span class="photo-zoom-hint absolute bottom-3 right-3 bg-stone-900/75 text-white text-[11px] tracking-wider uppercase px-2.5 py-1 rounded backdrop-blur-xs">
-                  Inspect ⤢
-                </span>
-              </div>
-              <figcaption class="mt-3 text-[12.5px] italic text-stone-500 leading-relaxed">
-                ${commuterCaption}
-              </figcaption>
-            </figure>
-
-            <!-- Right Column (7/12): Clean, Easy-to-Read Project Background & Purpose -->
-            <div class="reveal md:col-span-7 space-y-5">
-              <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26]">
-                University of Technology Sydney • Team The Raumania
-              </div>
-              <h2 class="font-serif-editorial text-2xl sm:text-[30px] font-bold text-[#1A202C] leading-snug">
-                Project Background &amp; Purpose
-              </h2>
-              <div class="editorial-body">
-                <p>
-                  This project examines how to elevate the everyday passenger payment experience across Hanoi’s bus and urban rail network. Following Hanoi’s introduction of an integrated electronic ticketing system in June 2026 across 128 bus routes and two metro lines, commuters can already travel using transport cards, bank cards, QR codes, and concession arrangements.
-                </p>
-                <p>
-                  <strong class="text-[#1A202C]">H-Transit Pay</strong> is proposed as an optional, inclusive biometric and tap-to-pay authentication layer built to interoperate with this existing platform—offering faster, hands-free boarding for passengers who choose to enrol, while keeping traditional payment methods, privacy safeguards, and accessibility at the centre of the system.
+        <!-- Hanoi FacePay Project Identity Strip -->
+        <section id="home-summary" class="bg-[#F8F7F4] border-b border-[#E5E3DE] py-14 px-6 sm:px-10">
+          <div class="max-w-[1040px] mx-auto space-y-8">
+            <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#E5E3DE]">
+              <div>
+                <div class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9A6B26] mb-1.5">
+                  Communication for IT Professionals (31265) • Group Raumania
+                </div>
+                <h2 class="font-serif-editorial text-2xl sm:text-[32px] font-bold text-[#1A202C]">
+                  HANOI FACEPAY
+                </h2>
+                <p class="text-[15.5px] text-[#4A5568] mt-1">
+                  An optional facial-recognition payment layer for Hanoi’s integrated public transport system
                 </p>
               </div>
-              <div class="pt-2">
-                <button onclick="navigate('project-details')" class="cta-text-link font-serif-editorial text-[15px] font-bold text-[#1A202C] hover:text-[#9A6B26] border-b-2 border-[#9A6B26] pb-1 transition cursor-pointer">
-                  Read Project Details <span class="arrow-next ml-1">→</span>
-                </button>
+              <div class="text-xs text-stone-600 space-y-1 md:text-right">
+                <div><strong class="text-[#1A202C]">Design Area:</strong> Integrated Payment System (Design Brief Topic 3, supporting Topic 2)</div>
+                <div><strong class="text-[#1A202C]">Assessment:</strong> Website Report • University of Technology Sydney (UTS)</div>
               </div>
             </div>
 
+            <blockquote class="reveal bg-white border border-[#E5E3DE] border-l-[3.5px] border-l-[#9A6B26] rounded-r-[6px] px-6 sm:px-8 py-6">
+              <div class="text-[11px] uppercase tracking-[0.16em] font-semibold text-[#9A6B26] mb-2">How Might We</div>
+              <p class="font-serif-editorial text-[17px] sm:text-[18.5px] text-[#1A202C] leading-[1.65]">
+                How might we make Hanoi public transport payments faster and more convenient for a wider range of commuters, while keeping the system inclusive, secure and reliable?
+              </p>
+            </blockquote>
           </div>
         </section>
 
-        <!-- Symmetric 2x2 Architectural Index Grid: Explore the Design Process -->
+        <!-- Executive Summary (2-Column Split: Vietnam Bus Photo + Executive Summary) -->
+        <section class="bg-white py-20 px-6 sm:px-10">
+          <div class="max-w-[1040px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-center">
+            <figure class="reveal md:col-span-5 m-0">
+              <div onclick="openLightbox(COMMUTER_PHOTO, '${commuterCaption.replace(/'/g, "\\'")}')" class="editorial-photo-wrap" title="Click to inspect full image">
+                <img src="${COMMUTER_PHOTO}" alt="Vietnamese commuter tapping smartphone and transit card on Hanoi bus validator" class="w-full h-auto aspect-[4/3] object-cover block" />
+                <span class="photo-zoom-hint absolute bottom-3 right-3 bg-stone-900/75 text-white text-[11px] tracking-wider uppercase px-2.5 py-1 rounded backdrop-blur-xs">Inspect ⤢</span>
+              </div>
+              <figcaption class="mt-3 text-[12.5px] italic text-stone-500 leading-relaxed">${commuterCaption}</figcaption>
+            </figure>
+
+            <div class="reveal md:col-span-7 space-y-5">
+              <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26]">Executive Summary</div>
+              <h2 class="font-serif-editorial text-2xl sm:text-[28px] font-bold text-[#1A202C] leading-snug">
+                Project Overview
+              </h2>
+              <div class="editorial-body">
+                <p>
+                  In June 2026, Hanoi introduced an integrated electronic ticketing system across 128 bus routes and two metro lines, connecting transport cards, bank cards, QR codes, and digital tickets (DTiNews, 2026; Nhân Dân, 2026). While this significantly reduced earlier fragmentation, every current payment option still requires commuters to carry and present a physical card or smartphone at the door—creating boarding delays, failed-scan friction, and exclusion risks for older or less digitally confident passengers.
+                </p>
+                <p>
+                  <strong class="text-[#1A202C]">Hanoi FacePay</strong> proposes an optional, opt-in facial-recognition authentication layer integrated directly into Hanoi’s existing ticketing platform. Rather than replacing cards, QR codes, or cashless passes, FacePay allows voluntarily enrolled passengers to complete fare verification hands-free in four stages: one-time consent-based enrolment, live image capture with liveness verification, account matching and fare processing, and immediate fallback to existing payment methods if a scan fails or a passenger opts out.
+                </p>
+              </div>
+              <div class="pt-1 flex flex-wrap items-center gap-6">
+                <button onclick="navigate('project-details')" class="cta-text-link font-serif-editorial text-[15px] font-bold text-[#1A202C] hover:text-[#9A6B26] border-b-2 border-[#9A6B26] pb-1 transition cursor-pointer">
+                  Read Project Details <span class="arrow-next ml-1">→</span>
+                </button>
+                <button onclick="navigate('prototyping')" class="cta-text-link text-sm font-semibold text-stone-600 hover:text-[#9A6B26] transition cursor-pointer">
+                  Try Interactive Prototype <span class="arrow-next ml-1">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Explore This Website (6-Card Symmetric Grid matching the Navigation Guide) -->
         <section class="bg-[#F8F7F4] border-t border-[#E5E3DE] py-20 px-6 sm:px-10">
           <div class="max-w-[1040px] mx-auto">
             <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
               <div>
-                <div class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9A6B26] mb-2">
-                  Design Exhibition Index
-                </div>
-                <h2 class="font-serif-editorial text-2xl sm:text-[28px] font-bold text-[#1A202C]">
-                  Explore the Design Process
-                </h2>
+                <div class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9A6B26] mb-2">Navigation Guide</div>
+                <h2 class="font-serif-editorial text-2xl sm:text-[28px] font-bold text-[#1A202C]">Explore This Website</h2>
               </div>
               <p class="text-sm text-stone-600 max-w-md leading-relaxed">
-                Navigate directly to each core chapter of our engineering methodology and system specification.
+                Navigate directly to each chapter of our research, design selection, interactive prototype, and pilot roadmap.
               </p>
             </div>
 
-            <!-- Even, Spacious 2x2 Grid (Equal heights, clean readability) -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               ${[
-                {
-                  num: '01',
-                  id: 'design-criteria',
-                  title: 'Problem & Design Criteria',
-                  desc: 'Identifying commuter boarding friction across Hanoi’s bus and metro network and defining seven core evaluation benchmarks.'
-                },
-                {
-                  num: '02',
-                  id: 'design-options',
-                  title: 'Solution Options',
-                  desc: 'Comparing ticketing, contactless, and optional biometric authentication architectures for safe interoperability.'
-                },
-                {
-                  num: '03',
-                  id: 'detailed-design',
-                  title: 'Detailed Design & Prototyping',
-                  desc: 'H-Transit Pay end-to-end passenger journey, system architecture, fallback flows, and hardware/UX prototype.'
-                },
-                {
-                  num: '04',
-                  id: 'implementation-plan',
-                  title: 'Implementation & Cost Analysis',
-                  desc: 'Phased rollout roadmap, operator integration feasibility, maintainability, and lifecycle financial model.'
-                }
+                { num: '01', id: 'project-details', title: 'Context & Stakeholders', desc: 'Background on Hanoi’s 2026 e-ticketing rollout, passenger pain points, and an 8-group stakeholder analysis.' },
+                { num: '02', id: 'design-options', title: 'Problem & Design Selection', desc: 'Refined needs statement, seven design criteria, comparison of three payment options, and the selection matrix.' },
+                { num: '03', id: 'detailed-design', title: 'Detailed Design', desc: 'System architecture, four-stage boarding flow, hardware concept, risk mitigation, and public engagement strategy.' },
+                { num: '04', id: 'prototyping', title: 'Prototyping & Testing', desc: 'Interactive web prototype, walkthrough video, functional/usability testing outcomes, and design refinements.' },
+                { num: '05', id: 'implementation-costs', title: 'Implementation & Cost Analysis', desc: 'Five-stage pilot roadmap, KPIs, 20-terminal Bill of Materials (BOM), funding model, passenger journey map, and recommendations.' },
+                { num: '06', id: 'references', title: 'References & Appendices', desc: 'APA 7th reference list, Group Charter, full testing evidence, meeting minutes, and AI prompt log.' }
               ].map(item => `
-                <button onclick="navigate('${item.id}')" class="reveal process-index-card h-full bg-white rounded-[4px] p-7 sm:p-8 text-left flex flex-col justify-between cursor-pointer group">
+                <button onclick="navigate('${item.id}')" class="reveal process-index-card h-full bg-white rounded-[4px] p-7 text-left flex flex-col justify-between cursor-pointer group">
                   <div>
-                    <div class="font-serif-editorial text-xs font-bold tracking-[0.16em] text-[#9A6B26] mb-3">CHAPTER ${item.num}</div>
-                    <h3 class="font-serif-editorial text-[20px] font-bold text-[#1A202C] group-hover:text-[#9A6B26] transition leading-snug mb-3">
-                      ${item.title}
-                    </h3>
-                    <p class="text-[15px] text-[#4A5568] leading-[1.7] mb-6">
-                      ${item.desc}
-                    </p>
+                    <div class="font-serif-editorial text-xs font-bold tracking-[0.16em] text-[#9A6B26] mb-3">SECTION ${item.num}</div>
+                    <h3 class="font-serif-editorial text-[18px] font-bold text-[#1A202C] group-hover:text-[#9A6B26] transition leading-snug mb-2.5">${item.title}</h3>
+                    <p class="text-[14.5px] text-[#4A5568] leading-[1.7] mb-5">${item.desc}</p>
                   </div>
-                  <div class="pt-4 border-t border-[#F0EFEA] text-xs font-semibold uppercase tracking-[0.14em] text-[#1A202C] group-hover:text-[#9A6B26] transition">
-                    Open Chapter <span class="process-arrow ml-1">→</span>
+                  <div class="pt-3.5 border-t border-[#F0EFEA] text-xs font-semibold uppercase tracking-[0.14em] text-[#1A202C] group-hover:text-[#9A6B26] transition">
+                    Open Section <span class="process-arrow ml-1">→</span>
                   </div>
                 </button>
               `).join('')}
+            </div>
+
+            <!-- Group Declaration -->
+            <div class="reveal mt-12 bg-white border border-[#E5E3DE] rounded-[6px] p-7">
+              <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26] mb-2">Team Declaration</div>
+              <h3 class="font-serif-editorial text-lg font-bold text-[#1A202C] mb-2">Group Declaration &amp; Contributions</h3>
+              <p class="text-[15px] text-[#4A5568] leading-[1.75]">
+                The team confirms that this website reflects the work completed by the members of Group Raumania across research, design, prototyping, testing, writing, editing, and project coordination.
+              </p>
             </div>
           </div>
         </section>
       `;
     }
 
+    /* ======================== 2. PROJECT DETAILS & BACKGROUND ======================== */
     function viewProjectDetails(pageObj) {
       return `
         ${renderSubPageBanner(pageObj, 'Project Details & Background')}
-
         ${renderSectionJumpBar([
           { id: 'sec-1-1', label: '1.1 Context' },
           { id: 'sec-1-2', label: '1.2 Needs Statement' },
-          { id: 'sec-1-3', label: '1.3 Project Scope' },
           { id: 'sec-2-1', label: '2.1 Transport Context' },
-          { id: 'sec-2-2', label: '2.2 Face-Based Option' },
-          { id: 'sec-2-3', label: '2.3 Stakeholders' }
+          { id: 'sec-2-2', label: '2.2 Payment Friction' },
+          { id: 'sec-2-3', label: '2.3 Existing Gaps' },
+          { id: 'sec-2-4', label: '2.4 Face-Based Option' },
+          { id: 'sec-2-5', label: '2.5 Stakeholders' },
+          { id: 'sec-2-6', label: '2.6 Project Goals' }
         ])}
 
-        <!-- Part 1 on Crisp White -->
         <section class="bg-white py-16 sm:py-20 px-6 sm:px-10">
-          <div class="max-w-[820px] mx-auto editorial-body space-y-12">
-
+          <div class="max-w-[840px] mx-auto editorial-body space-y-11">
             <div class="reveal pb-4 border-b border-[#E5E3DE]">
               <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26] mb-1.5">Part One</div>
-              <h2 class="font-serif-editorial text-2xl sm:text-[26px] font-bold text-[#1A202C]">
-                <span class="section-num">1.</span>Project details
-              </h2>
+              <h2 class="font-serif-editorial text-2xl sm:text-[26px] font-bold text-[#1A202C]"><span class="section-num">1.</span>Project details</h2>
             </div>
 
             <div id="sec-1-1" class="reveal scroll-mt-24 space-y-4">
-              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]">
-                <span class="section-num">1.1</span>Context and project selection
-              </h3>
-              <p>
-                The project focuses on the passenger payment experience across Hanoi’s public transport network, particularly buses and urban rail. Public transport is an important part of a more accessible and lower-emission urban mobility system. However, a payment method only improves the passenger experience if it is quick, understandable, dependable and available to people with different levels of digital access.
-              </p>
-              <p>
-                Hanoi’s electronic ticketing environment has developed since the project was first scoped. The city introduced an integrated electronic ticketing system in June 2026, supporting multiple payment channels across public transport. Passengers can use transport cards, bank cards, QR codes and digital payment options; age-based and other concession arrangements are also supported (DTiNews, 2026; Kim Anh, 2026). H-Transit Pay is designed as a proposed additional layer within this developing ecosystem, not as a claim that Hanoi currently has no integrated ticketing.
-              </p>
+              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]"><span class="section-num">1.1</span>Context and project selection</h3>
+              <p>Our group, Raumania, selected Design Brief Topic 3, an integrated payment system for public transport, from the Challenge brief for Hanoi, in support of Topic 2, increasing the use of public transport.</p>
+              <p>The project focuses on the passenger payment experience across Hanoi’s public transport network, particularly buses and urban rail. Public transport is an important part of a more accessible and lower-emission urban mobility system. However, a payment method only improves the passenger experience if it is quick, understandable, dependable and available to people with different levels of digital access.</p>
+              <p>Hanoi’s electronic ticketing environment has developed since the project was first scoped. The city introduced an integrated electronic ticketing system in June 2026, supporting multiple payment channels across public transport. Passengers can use transport cards, bank cards, QR codes and digital payment options; age-based and other concession arrangements are also supported (DTiNews, 2026; Kim Anh, 2026).</p>
             </div>
 
             <hr class="border-[#EFECE6]" />
 
-            <div id="sec-1-2" class="reveal scroll-mt-24 space-y-5">
-              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]">
-                <span class="section-num">1.2</span>Needs statement
-              </h3>
-              <blockquote class="bg-[#F8F7F4] border-l-[3px] border-[#9A6B26] px-6 sm:px-8 py-6 rounded-r-[4px]">
-                <div class="text-[11px] uppercase tracking-[0.16em] font-semibold text-[#9A6B26] mb-2">How Might We</div>
-                <p class="font-serif-editorial text-[17.5px] sm:text-[18.5px] text-[#1A202C] leading-[1.65] !mb-0">
-                  How might Hanoi make public transport payments faster and more convenient for a wider range of commuters, while keeping the system inclusive, secure and reliable?
+            <div id="sec-1-2" class="reveal scroll-mt-24 space-y-4">
+              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]"><span class="section-num">1.2</span>Needs statement</h3>
+              <blockquote class="bg-[#F8F7F4] border-l-[3.5px] border-[#9A6B26] px-6 sm:px-8 py-6 rounded-r-[4px]">
+                <div class="text-[11px] uppercase tracking-[0.16em] font-semibold text-[#9A6B26] mb-2">User Needs Statement</div>
+                <p class="font-serif-editorial text-[16.5px] sm:text-[17.5px] text-[#1A202C] leading-[1.7] !mb-0">
+                  Hanoi public transport passengers, including older, cash-reliant and less digitally confident riders, need a quick, simple and dependable way to pay when boarding that does not depend on finding a card or unlocking a phone, because slow or confusing payment at the door delays boarding, excludes some passengers and makes public transport less attractive than private vehicles.
                 </p>
               </blockquote>
-              <p>
-                The statement places everyday commuters at the centre of the design. The intended benefit is not limited to older passengers or people who use smartphones frequently. It considers regular commuters, occasional passengers, visitors, people with disabilities, cash-reliant users and people who prefer not to use biometric technology.
-              </p>
             </div>
-
-            <hr class="border-[#EFECE6]" />
-
-            <div id="sec-1-3" class="reveal scroll-mt-24 space-y-5">
-              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]">
-                <span class="section-num">1.3</span>Project scope
-              </h3>
-              <div class="border border-[#E5E3DE] rounded-[6px] divide-y divide-[#E5E3DE] bg-white">
-                <div class="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6">
-                  <div class="sm:col-span-3 font-serif-editorial text-[14.5px] font-bold text-[#1A202C]">In scope</div>
-                  <div class="sm:col-span-9 text-[15.5px] leading-[1.75] text-[#2D3748]">
-                    An optional face-authentication journey; one-time user enrolment; connection to an existing passenger account and fare system; bus and metro use cases; fallback payment methods; privacy, accessibility and operational considerations.
-                  </div>
-                </div>
-                <div class="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 bg-[#FCFCFB]">
-                  <div class="sm:col-span-3 font-serif-editorial text-[14.5px] font-bold text-[#1A202C]">Out of scope</div>
-                  <div class="sm:col-span-9 text-[15.5px] leading-[1.75] text-[#2D3748]">
-                    Replacing Hanoi’s integrated ticketing platform; replacing all existing cards, QR codes or bank payments; designing a city-wide biometric database; determining government concession policy; and claiming city-wide deployment costs without procurement data.
-                  </div>
-                </div>
-                <div class="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6">
-                  <div class="sm:col-span-3 font-serif-editorial text-[14.5px] font-bold text-[#9A6B26]">Assumption to validate</div>
-                  <div class="sm:col-span-9 text-[15.5px] leading-[1.75] text-[#2D3748]">
-                    The existing ticketing operator and transport authorities would permit a secure interface for a third-party or supplementary authentication method. This requires technical, legal and commercial approval.
-                  </div>
-                </div>
-              </div>
-            </div>
-
           </div>
         </section>
 
-        <!-- Part 2 on Warm Alabaster (#F8F7F4) -->
         <section class="bg-[#F8F7F4] border-t border-[#E5E3DE] py-16 sm:py-20 px-6 sm:px-10">
-          <div class="max-w-[820px] mx-auto editorial-body space-y-12">
-
+          <div class="max-w-[840px] mx-auto editorial-body space-y-11">
             <div class="reveal pb-4 border-b border-[#E5E3DE]">
               <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26] mb-1.5">Part Two</div>
-              <h2 class="font-serif-editorial text-2xl sm:text-[26px] font-bold text-[#1A202C]">
-                <span class="section-num">2.</span>Background and stakeholder empathy
-              </h2>
+              <h2 class="font-serif-editorial text-2xl sm:text-[26px] font-bold text-[#1A202C]"><span class="section-num">2.</span>Background and stakeholder empathy</h2>
             </div>
 
             <div id="sec-2-1" class="reveal scroll-mt-24 space-y-4">
-              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]">
-                <span class="section-num">2.1</span>Transport and payment context
-              </h3>
-              <p>
-                The transition to integrated electronic ticketing provides a foundation for H-Transit Pay. In June 2026, Hanoi’s integrated ticket system was reported to support transport cards, bank cards, QR codes and digital cards across the public transport network (DTiNews, 2026). A July 2026 report stated that the system covered 128 bus routes and the city’s two metro lines, allowing passengers to travel across modes using a shared ticketing environment (Nhân Dân, 2026). This progress should be recognised: H-Transit Pay is an extension proposal that would need to interoperate with this environment.
-              </p>
-              <p>
-                Research on mobility-as-a-service adoption in Hanoi identifies the importance of practical utility, payment habits, trust and operational reliability. Hoang (2026), based on a survey of 372 university students, reports that willingness to adopt integrated mobility services varies by travel behaviour and that system design must address cash, digital trust and congestion-related conditions. The study is useful background, but its student sample should not be treated as representative of every Hanoi commuter.
-              </p>
+              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]"><span class="section-num">2.1</span>Transport and payment context</h3>
+              <p>The transition to integrated electronic ticketing provides a foundation for Hanoi FacePay. In June 2026, Hanoi’s integrated ticket system was reported to support transport cards, bank cards, QR codes and digital cards across the public transport network (DTiNews, 2026). A July 2026 report stated that the system covered 128 bus routes and the city’s two metro lines, allowing passengers to travel across modes using a shared ticketing environment (Nhân Dân, 2026). This progress should be recognised: Hanoi FacePay is an extension proposal that would need to interoperate with this environment.</p>
             </div>
 
             <hr class="border-[#E5E3DE]" />
 
             <div id="sec-2-2" class="reveal scroll-mt-24 space-y-4">
-              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]">
-                <span class="section-num">2.2</span>Why consider an additional face-based option?
-              </h3>
-              <p>
-                A card or phone must be presented at the point of travel. Facial recognition could offer a hands-free alternative for a passenger who has voluntarily enrolled and linked a face template to a valid transport account. The potential value is convenience, not the removal of every other payment method. It may be useful for passengers carrying bags, people who regularly forget or misplace cards, or commuters who prefer not to open an app for each journey. These benefits are hypotheses to test, not proven outcomes.
-              </p>
-              <p>
-                The technology also creates risks. A passenger may not consent to biometric processing, a camera may fail in poor lighting, face matching may be inaccurate for some users, and a network interruption may prevent account verification. A face image or template is sensitive personal data. For these reasons, facial recognition should be opt-in, proportionate, securely governed and supported by non-biometric alternatives.
-              </p>
+              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]"><span class="section-num">2.2</span>Why payment friction matters to passengers and stakeholders</h3>
+              <p>Payment is the first and last interaction a passenger has with every trip, so small difficulties repeat daily. Access to concession travel has long involved paperwork and queues: when free bus passes were introduced in 2019, hundreds of residents aged 60 to 80 queued outside Thuy Loi University to apply (DTiNews, 2019). In 2026, eligible passengers apply for the new chip cards online by uploading photos of both sides of their national ID card and a portrait (DTiNews, 2026). Cash-reliant passengers have also had to adapt, as monthly passes can now only be bought or renewed with cashless payment (Kim Anh, 2026). When a credential cannot be read, the passenger bears the cost: on 1 July 2026, a passenger holding a valid monthly e-ticket could not tap on route 27 because the reader was broken, and was made to buy a 10,000 VND single ticket (Minh Tuệ, 2026). For operators and the transport authority, these moments mean slower boarding, more complaints and lower trust in the new system.</p>
             </div>
 
             <hr class="border-[#E5E3DE]" />
 
-            <div id="sec-2-3" class="reveal scroll-mt-24 space-y-5">
-              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]">
-                <span class="section-num">2.3</span>Stakeholders and their needs
-              </h3>
+            <div id="sec-2-3" class="reveal scroll-mt-24 space-y-4">
+              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]"><span class="section-num">2.3</span>Why existing solutions are not yet enough</h3>
+              <p>The integrated e-ticket system has removed much of the earlier fragmentation, but every current option still depends on something the passenger must carry and present: a physical card that can be lost, forgotten or still waiting to be issued, or a smartphone that needs the app, battery and, for some functions, a connection. Distance-based fares also add steps, because passengers must tap on and off; a passenger who boards outside Ring Road 1 without a known destination is first charged to the end of the route and refunded later (Minh Tuệ, 2026). This does not mean the current system has failed. It means there is still no option for a passenger who arrives at the door with nothing in hand, and when a credential cannot be read, the result can be paying twice.</p>
+            </div>
+
+            <hr class="border-[#E5E3DE]" />
+
+            <div id="sec-2-4" class="reveal scroll-mt-24 space-y-4">
+              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]"><span class="section-num">2.4</span>Why consider an additional face-based option?</h3>
+              <p>A card or phone must be presented at the point of travel. Facial recognition could offer a hands-free alternative for a passenger who has voluntarily enrolled and linked a face template to a valid transport account. The potential value is convenience, not the removal of every other payment method. It may be useful for passengers carrying bags, people who regularly forget or misplace cards, or commuters who prefer not to open an app for each journey.</p>
+              <p>The technology also creates risks. A passenger may not consent to biometric processing, a camera may fail in poor lighting, face matching may be inaccurate for some users, and a network interruption may prevent account verification. A face image or template is sensitive personal data. For these reasons, facial recognition should be opt-in, proportionate, securely governed and supported by non-biometric alternatives.</p>
+            </div>
+
+            <hr class="border-[#E5E3DE]" />
+
+            <div id="sec-2-5" class="reveal scroll-mt-24 space-y-5">
+              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]"><span class="section-num">2.5</span>Stakeholders and their needs</h3>
               <div class="overflow-x-auto bg-white border border-[#E5E3DE] rounded-[6px]">
-                <table class="academic-table w-full text-left border-collapse text-[15px]">
+                <table class="academic-table w-full text-left border-collapse text-[14.5px]">
                   <thead>
                     <tr class="bg-[#F3F2EE] border-b border-[#E5E3DE] text-[#1A202C] font-serif-editorial text-sm">
-                      <th class="font-bold">Stakeholder</th>
-                      <th class="font-bold">Needs / concerns</th>
-                      <th class="font-bold">Design implications</th>
+                      <th class="font-bold w-[26%]">Stakeholder</th>
+                      <th class="font-bold w-[37%]">Needs / concerns</th>
+                      <th class="font-bold w-[37%]">Design implications</th>
                     </tr>
                   </thead>
-                  <tbody>
-                    <tr class="text-sm text-stone-500">
-                      <td colspan="3">Stakeholder matrix entries pending restoration from the team’s source document.</td>
+                  <tbody class="divide-y divide-[#E5E3DE]">
+                    <tr class="hover:bg-[#FAF9F6]">
+                      <td class="font-semibold text-[#1A202C] align-top">Regular commuters &amp; students</td>
+                      <td class="align-top">Fast, hands-free boarding during peak hours without searching for cards or unlocking phones.</td>
+                      <td class="align-top">Optional 1-step biometric scan linked to existing e-ticket/monthly pass accounts with clear confirmation.</td>
+                    </tr>
+                    <tr class="hover:bg-[#FAF9F6]">
+                      <td class="font-semibold text-[#1A202C] align-top">Older, cash-reliant &amp; less digitally confident riders</td>
+                      <td class="align-top">Simple payment options, concession access without complex digital barriers, and zero risk of exclusion.</td>
+                      <td class="align-top">Retain physical cards, QR, bank cards, and staff assistance; never make FacePay mandatory.</td>
+                    </tr>
+                    <tr class="hover:bg-[#FAF9F6]">
+                      <td class="font-semibold text-[#1A202C] align-top">Privacy-conscious passengers</td>
+                      <td class="align-top">Protection of sensitive facial biometric data, informed consent, and clear opt-out/deletion rights.</td>
+                      <td class="align-top">Voluntary opt-in enrolment, encrypted biometric templates, retention limits, and transparent consent controls.</td>
+                    </tr>
+                    <tr class="hover:bg-[#FAF9F6]">
+                      <td class="font-semibold text-[#1A202C] align-top">Bus drivers &amp; station staff</td>
+                      <td class="align-top">Minimal boarding delays, clear error feedback when scans fail, and straightforward fallback procedures.</td>
+                      <td class="align-top">Clear visual/audio prompts, instant fallback to card/QR readers, and brief practical staff training.</td>
+                    </tr>
+                    <tr class="hover:bg-[#FAF9F6]">
+                      <td class="font-semibold text-[#1A202C] align-top">Hanoi transport authority / ticketing operator</td>
+                      <td class="align-top">Fare accuracy, interoperability, accountability, cybersecurity and operational continuity.</td>
+                      <td class="align-top">Use approved interfaces, audit logs, controlled pilot and clear service-level responsibilities.</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
-              <p>
-                Stakeholder engagement should continue throughout the design process. The team should interview or survey different passenger groups, not rely only on student opinions. Particular attention should be paid to people who may be excluded by a digital-only or biometric-only system.
-              </p>
+              <p>Stakeholder engagement should continue throughout the design process. The team should interview or survey different passenger groups, not rely only on student opinions. Particular attention should be paid to people who may be excluded by a digital-only or biometric-only system.</p>
+            </div>
+
+            <hr class="border-[#E5E3DE]" />
+
+            <div id="sec-2-6" class="reveal scroll-mt-24 space-y-4">
+              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]"><span class="section-num">2.6</span>What we want to achieve</h3>
+              <p>Our group aims to design an optional, opt-in layer that lets an enrolled passenger board and pay without presenting a card or phone, while keeping every existing payment method available, protecting biometric data and working within Hanoi’s integrated ticketing system. The design will only be considered successful if it shortens the boarding interaction for passengers who choose it and leaves no passenger worse off than today.</p>
             </div>
 
             ${renderPrevNext('project-details')}
@@ -969,7 +804,8 @@
       `;
     }
 
-    function viewDesignCriteria(pageObj) {
+    /* ======================== 3. PROBLEM & DESIGN CRITERIA ======================== */
+    function viewProblemCriteria(pageObj) {
       const criteria = [
         ['Convenience', 'The passenger should complete authentication quickly with minimal steps. This matters because delays at boarding points affect both individual journeys and service flow.'],
         ['Inclusiveness', 'The service must not exclude people who cannot or do not want to use face recognition. Existing accepted payment methods and staff assistance must remain available.'],
@@ -981,46 +817,37 @@
       ];
 
       return `
-        ${renderSubPageBanner(pageObj, 'Design Criteria')}
-
+        ${renderSubPageBanner(pageObj, 'Problem Description & Design Criteria')}
         ${renderSectionJumpBar([
           { id: 'sec-3-1', label: '3.1 Refined Problem' },
           { id: 'sec-3-2', label: '3.2 Design Criteria' }
         ])}
 
-        <!-- 3.1 Refined Problem on Crisp White -->
         <section class="bg-white py-16 sm:py-20 px-6 sm:px-10">
-          <div class="max-w-[820px] mx-auto editorial-body space-y-10">
-
+          <div class="max-w-[840px] mx-auto editorial-body space-y-10">
             <div class="reveal pb-4 border-b border-[#E5E3DE]">
               <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26] mb-1.5">Part Three</div>
-              <h2 class="font-serif-editorial text-2xl sm:text-[26px] font-bold text-[#1A202C]">
-                <span class="section-num">3.</span>Problem description and design criteria
-              </h2>
+              <h2 class="font-serif-editorial text-2xl sm:text-[26px] font-bold text-[#1A202C]"><span class="section-num">3.</span>Problem description and design criteria</h2>
             </div>
 
-            <div id="sec-3-1" class="reveal scroll-mt-24 space-y-4">
-              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]">
-                <span class="section-num">3.1</span>Refined problem
-              </h3>
-              <p>
-                Hanoi has made substantial progress toward integrated electronic ticketing. The design problem addressed by H-Transit Pay is narrower: some passengers may value an additional payment-authentication option that reduces the need to present a physical card or phone at each journey. The challenge is to introduce this option without weakening the existing system’s inclusiveness, reliability, privacy or fare accuracy. The ideal situation is a passenger-controlled, optional service that works across participating bus and metro services and allows passengers to switch to an established payment method whenever necessary.
-              </p>
+            <div id="sec-3-1" class="reveal scroll-mt-24 space-y-5">
+              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]"><span class="section-num">3.1</span>User needs statement and refined problem</h3>
+              <blockquote class="bg-[#F8F7F4] border-l-[3.5px] border-[#9A6B26] px-6 sm:px-8 py-5 rounded-r-[4px]">
+                <div class="text-[11px] uppercase tracking-[0.16em] font-semibold text-[#9A6B26] mb-2">How Might We</div>
+                <p class="font-serif-editorial text-[17px] text-[#1A202C] leading-[1.65] !mb-0">
+                  How might we make Hanoi public transport payments faster and more convenient for a wider range of commuters, while keeping the system inclusive, secure and reliable?
+                </p>
+              </blockquote>
+              <p>Hanoi has made substantial progress toward integrated electronic ticketing. The design problem addressed by Hanoi FacePay is narrower: some passengers may value an additional payment-authentication option that reduces the need to present a physical card or phone at each journey. The challenge is to introduce this option without weakening the existing system’s inclusiveness, reliability, privacy or fare accuracy. The ideal situation is a passenger-controlled, optional service that works across participating bus and metro services and allows passengers to switch to an established payment method whenever necessary.</p>
             </div>
-
           </div>
         </section>
 
-        <!-- 3.2 Design Criteria Table on Warm Alabaster -->
         <section id="sec-3-2" class="scroll-mt-20 bg-[#F8F7F4] border-t border-[#E5E3DE] py-16 sm:py-20 px-6 sm:px-10">
-          <div class="max-w-[820px] mx-auto editorial-body space-y-6">
-
-            <h3 class="reveal font-serif-editorial text-[19px] font-bold text-[#1A202C]">
-              <span class="section-num">3.2</span>Design criteria
-            </h3>
-
+          <div class="max-w-[840px] mx-auto editorial-body space-y-6">
+            <h3 class="reveal font-serif-editorial text-[19px] font-bold text-[#1A202C]"><span class="section-num">3.2</span>Design criteria</h3>
             <div class="reveal overflow-x-auto bg-white border border-[#E5E3DE] rounded-[6px] shadow-[0_6px_24px_rgba(0,0,0,0.03)]">
-              <table class="academic-table w-full text-left border-collapse text-[15.5px]">
+              <table class="academic-table w-full text-left border-collapse text-[15px]">
                 <thead>
                   <tr class="bg-[#F3F2EE] border-b border-[#E5E3DE] text-[#1A202C] font-serif-editorial text-sm">
                     <th class="font-bold w-[30%]">Criterion</th>
@@ -1028,87 +855,745 @@
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-[#E5E3DE]">
-                  ${criteria.map(([name, desc]) => `
-                    <tr class="reveal hover:bg-[#FAF9F6] transition duration-200">
-                      <td class="align-top font-semibold text-[#1A202C]">${name}</td>
+                  ${criteria.map(([name, desc], i) => `
+                    <tr class="reveal hover:bg-[#FAF9F6] transition">
+                      <td class="align-top font-semibold text-[#1A202C]"><span class="text-[#9A6B26] font-serif-editorial text-xs mr-2">0${i + 1}</span>${name}</td>
                       <td class="align-top text-[#2D3748] leading-[1.75]">${desc}</td>
                     </tr>
                   `).join('')}
                 </tbody>
               </table>
             </div>
-
-            ${renderPrevNext('design-criteria')}
+            ${renderPrevNext('problem-criteria')}
           </div>
         </section>
       `;
     }
 
+    /* ======================== 4. DESIGN SOLUTION OPTIONS & SELECTION ======================== */
+    function viewDesignOptions(pageObj) {
+      const matrix = [
+        ['Convenience', '40%', 3, 3, 5],
+        ['Inclusiveness', '10%', 5, 3, 3],
+        ['Security and Privacy', '10%', 4, 4, 3],
+        ['Reliability', '10%', 5, 3, 3],
+        ['Interoperability', '15%', 4, 4, 4],
+        ['Lifecycle Cost', '10%', 4, 4, 2],
+        ['Transparency', '5%', 4, 4, 3]
+      ];
+
+      return `
+        ${renderSubPageBanner(pageObj, 'Design Solution Options & Selection')}
+        ${renderSectionJumpBar([
+          { id: 'sec-4-1', label: '4.1 Option 1: Bank Card' },
+          { id: 'sec-4-2', label: '4.2 Option 2: Mobile QR' },
+          { id: 'sec-4-3', label: '4.3 Option 3: FacePay' },
+          { id: 'sec-4-4', label: '4.4 Decision Matrix & Conclusion' }
+        ])}
+
+        <section class="bg-white py-16 sm:py-20 px-6 sm:px-10">
+          <div class="max-w-[840px] mx-auto editorial-body space-y-10">
+            <div class="reveal pb-4 border-b border-[#E5E3DE]">
+              <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26] mb-1.5">Part Four</div>
+              <h2 class="font-serif-editorial text-2xl sm:text-[26px] font-bold text-[#1A202C]"><span class="section-num">4.</span>Design solution options and selection</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div id="sec-4-1" class="reveal scroll-mt-24 bg-[#F8F7F4] border border-[#E5E3DE] rounded-[6px] p-6 space-y-3">
+                <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9A6B26]">Option 1</div>
+                <h3 class="font-serif-editorial text-[17px] font-bold text-[#1A202C]">Physical contactless transit card</h3>
+                <p class="text-[14.5px] leading-[1.7] !mb-0">Passengers tap a contactless bank card (e.g., NAPAS) on the vehicle’s reader to pay directly through the existing ticketing platform, eliminating separate transit cards and manual top-ups. This has been successfully deployed for bus and metro fares in Hanoi and Ho Chi Minh City (Maritime Bank [MSB], 2026). However, it still requires passengers to carry a physical card.</p>
+              </div>
+
+              <div id="sec-4-2" class="reveal scroll-mt-24 bg-[#F8F7F4] border border-[#E5E3DE] rounded-[6px] p-6 space-y-3">
+                <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9A6B26]">Option 2</div>
+                <h3 class="font-serif-editorial text-[17px] font-bold text-[#1A202C]">Mobile QR / app-based ticket</h3>
+                <p class="text-[14.5px] leading-[1.7] !mb-0">Passengers scan a digital QR ticket via a transport app or e-wallet on the vehicle’s reader, integrating seamlessly with the existing ticketing system. Its local feasibility is demonstrated by Hanoi’s integrated e-ticketing system (Government News, 2026). However, this method relies heavily on smartphone availability, battery life, and smooth scanning.</p>
+              </div>
+
+              <div id="sec-4-3" class="reveal scroll-mt-24 bg-[#F8F7F4] border-2 border-[#9A6B26] rounded-[6px] p-6 space-y-3">
+                <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9A6B26]">Option 3 • Selected</div>
+                <h3 class="font-serif-editorial text-[17px] font-bold text-[#1A202C]">Optional facial-recognition payment</h3>
+                <p class="text-[14.5px] leading-[1.7] !mb-0">Registered passengers board hands-free as an onboard camera verifies their linked facial data to process fares via the ticketing platform. A proven example is the Moscow Metro’s Face Pay system (Moscow Transport, 2021). Despite its convenience, this approach requires strict privacy protection, high recognition accuracy, and backup payment methods.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="sec-4-4" class="scroll-mt-20 bg-[#F8F7F4] border-t border-[#E5E3DE] py-16 sm:py-20 px-6 sm:px-10">
+          <div class="max-w-[840px] mx-auto editorial-body space-y-8">
+            <div class="reveal space-y-2">
+              <h3 class="font-serif-editorial text-[20px] font-bold text-[#1A202C]"><span class="section-num">4.4</span>Design selection</h3>
+              <p class="!mb-0">This decision matrix was created by our group discussion throughout the meeting. <span class="text-sm text-stone-500">(Scoring scale: 1 = Very Poor, 2 = Poor, 3 = Moderate, 4 = Good, 5 = Excellent)</span></p>
+            </div>
+
+            <div class="reveal overflow-x-auto bg-white border border-[#E5E3DE] rounded-[6px] shadow-[0_6px_24px_rgba(0,0,0,0.03)]">
+              <table class="academic-table w-full text-left border-collapse text-[15px]">
+                <thead>
+                  <tr class="bg-[#F3F2EE] border-b border-[#E5E3DE] text-[#1A202C] font-serif-editorial text-sm">
+                    <th class="font-bold">Criterion</th>
+                    <th class="font-bold text-right">Weight</th>
+                    <th class="font-bold text-right">Bank card</th>
+                    <th class="font-bold text-right">Mobile QR</th>
+                    <th class="font-bold text-right text-[#9A6B26]">FacePay</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#E5E3DE]">
+                  ${matrix.map(([c, w, b, q, f]) => `
+                    <tr class="hover:bg-[#FAF9F6] transition">
+                      <td class="font-medium text-[#1A202C]">${c}</td>
+                      <td class="text-right text-stone-600">${w}</td>
+                      <td class="text-right ${b >= q && b >= f ? 'font-bold text-[#1A202C]' : 'text-stone-600'}">${b}</td>
+                      <td class="text-right ${q >= b && q >= f ? 'font-bold text-[#1A202C]' : 'text-stone-600'}">${q}</td>
+                      <td class="text-right bg-[#FAF7F2] ${f >= b && f >= q ? 'font-bold text-[#9A6B26]' : 'text-stone-700'}">${f}</td>
+                    </tr>
+                  `).join('')}
+                  <tr class="bg-[#F3F2EE] font-bold text-[#1A202C] border-t-2 border-[#D6D3D1]">
+                    <td class="font-serif-editorial">Weighted total</td>
+                    <td class="text-right">100%</td>
+                    <td class="text-right">76</td>
+                    <td class="text-right">68</td>
+                    <td class="text-right text-[#9A6B26] text-base">77 ★</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="reveal bg-white border border-[#E5E3DE] rounded-[6px] p-6 sm:p-8 space-y-5">
+              <h4 class="font-serif-editorial text-[17px] font-bold text-[#1A202C]">Comparative Analysis of Results</h4>
+              <ul class="space-y-3 list-disc pl-5 text-[15px]">
+                <li><strong class="text-[#1A202C]">Option 1 – Contactless Bank Card (Score: 76):</strong> Excelled in Inclusiveness and Reliability (5/5) supported by established local infrastructure (MSB/NAPAS), yet was limited by requiring passengers to retrieve and tap a physical card (Convenience: 3/5).</li>
+                <li><strong class="text-[#1A202C]">Option 2 – Mobile QR Ticket (Score: 68):</strong> Performed well in Lifecycle Cost and Interoperability (4/5), but ranked lowest due to its reliance on smartphone availability, battery life, and optical scanning speed (Convenience, Inclusiveness, and Reliability: 3/5).</li>
+                <li><strong class="text-[#1A202C]">Option 3 – Facial Recognition Payment / FacePay (Score: 77):</strong> Achieved the highest overall score by leading in rapid, hands-free Convenience (5/5), though constrained by higher hardware Lifecycle Cost (2/5) and moderate Security and Privacy and Reliability (3/5).</li>
+              </ul>
+
+              <div class="pt-4 border-t border-[#E5E3DE]">
+                <h4 class="font-serif-editorial text-[17px] font-bold text-[#9A6B26] mb-2">Trade-off Consideration and Conclusion</h4>
+                <p class="text-[15.5px] !mb-0">Although FacePay leads Contactless Bank Card by a narrow margin (77 vs. 76), its lower scores in privacy, reliability, and inclusiveness represent manageable engineering trade-offs rather than fundamental barriers. Through strict opt-in consent, encrypted biometric data, and existing card/QR readers retained as backup payment methods, these limitations can be effectively mitigated without sacrificing boarding speed. Consequently, <strong class="text-[#1A202C]">Design Option 3 – Facial Recognition Payment (FacePay)</strong> is selected as the final solution that our group will develop in detail for the remainder of the semester.</p>
+              </div>
+            </div>
+
+            ${renderPrevNext('design-options')}
+          </div>
+        </section>
+      `;
+    }
+
+    /* ======================== 5. DETAILED DESIGN ======================== */
+    function viewDetailedDesign(pageObj) {
+      const risks = [
+        ['Biometric privacy', 'Make registration voluntary, obtain informed consent, encrypt biometric templates, restrict data access and establish retention and deletion policies.'],
+        ['Accessibility and exclusion', 'Retain contactless cards, QR tickets, cash or other accepted payment methods, together with staff assistance.'],
+        ['Recognition errors', 'Test the system under different lighting conditions and across diverse passenger groups. Provide alternative payment methods when recognition fails.'],
+        ['System failures', 'Establish fallback procedures for camera faults, network interruptions and payment errors. Prevent duplicate or unauthorised deductions.'],
+        ['User trust', 'Clearly explain data collection, usage and opt-out procedures. Provide understandable error messages and transaction records.'],
+        ['Operational costs', 'Introduce the system through a limited pilot and evaluate equipment, maintenance and integration costs before expansion.']
+      ];
+
+      return `
+        ${renderSubPageBanner(pageObj, 'Detailed Design Solution')}
+        ${renderSectionJumpBar([
+          { id: 'sec-5-1', label: '5.1 Overview' },
+          { id: 'sec-5-2', label: '5.2 System Flow' },
+          { id: 'sec-5-3', label: '5.3 Hardware Concept' },
+          { id: 'sec-5-4', label: '5.4 Risk Mitigation' },
+          { id: 'sec-5-5', label: '5.5 Public Engagement' }
+        ])}
+
+        <section class="bg-white py-16 sm:py-20 px-6 sm:px-10">
+          <div class="max-w-[840px] mx-auto editorial-body space-y-12">
+            <div class="reveal pb-4 border-b border-[#E5E3DE]">
+              <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26] mb-1.5">Part Five</div>
+              <h2 class="font-serif-editorial text-2xl sm:text-[26px] font-bold text-[#1A202C]"><span class="section-num">5.</span>Detailed design</h2>
+            </div>
+
+            <div id="sec-5-1" class="reveal scroll-mt-24 space-y-4">
+              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]"><span class="section-num">5.1</span>Proposed Solution Overview</h3>
+              <p>Hanoi FacePay is an optional facial authentication system integrated with Hanoi’s existing electronic ticketing platform. It allows registered passengers to authenticate their identity using facial recognition instead of presenting a physical card or QR ticket when boarding public transport.</p>
+              <p>Passengers enrol once, provide informed consent and link their facial template to an existing transport account. During each journey, the system verifies their identity and requests fare validation from the existing ticketing platform. Other accepted payment methods remain available for passengers who cannot or do not wish to use facial recognition.</p>
+            </div>
+
+            <hr class="border-[#EFECE6]" />
+
+            <div id="sec-5-2" class="reveal scroll-mt-24 space-y-6">
+              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]"><span class="section-num">5.2</span>High-level system flow</h3>
+              <p>The passenger journey includes four stages:</p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                ${[
+                  ['Stage 1', 'Passenger Registration and Consent', 'Before traveling, passengers voluntarily register their facial data, provide explicit consent for biometric data processing, and link their profile to a transport payment account.'],
+                  ['Stage 2', 'Live Image Capture and Liveness Verification', 'During boarding, the onboard camera captures a live image of the passenger and conducts liveness verification to prevent spoofing before running facial authentication.'],
+                  ['Stage 3', 'Successful Authentication and Fare Processing', 'If facial authentication is successful, the system performs account matching to identify the linked profile, proceeds with fare validation, and issues a transaction confirmation to allow seamless boarding.'],
+                  ['Stage 4', 'Alternative Payment and Failure Handling', 'If facial authentication fails, the passenger is prompted to complete the trip using an alternative integrated payment method (e.g., contactless bank card or VNeID QR) to manage the exception without causing boarding delays.']
+                ].map(([st, t, d]) => `
+                  <div class="bg-[#F8F7F4] border border-[#E5E3DE] rounded-[6px] p-5">
+                    <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#9A6B26] mb-1">${st}</div>
+                    <div class="font-serif-editorial text-[15px] font-bold text-[#1A202C] mb-2">${t}</div>
+                    <p class="text-[14px] leading-[1.65] !mb-0">${d}</p>
+                  </div>
+                `).join('')}
+              </div>
+
+              <!-- Clean Visual System Flowchart -->
+              <div class="bg-[#F8F7F4] border border-[#E5E3DE] rounded-[6px] p-6 sm:p-8">
+                <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26] mb-4 text-center">Figure 5.1 — High-Level Boarding &amp; Fallback Decision Flow</div>
+                <div class="flex flex-col items-center gap-3 text-xs sm:text-[13px] max-w-xl mx-auto">
+                  <div class="w-full bg-white border border-[#D6D3D1] rounded-[6px] px-4 py-3 text-center font-medium text-[#1A202C]">
+                    1. Passenger boards public transport and approaches FacePay camera
+                  </div>
+                  <div class="text-[#9A6B26] font-bold">↓</div>
+                  <div class="w-full bg-white border-2 border-[#9A6B26] rounded-[6px] px-4 py-3 text-center font-semibold text-[#1A202C]">
+                    2. Camera captures live face &amp; runs liveness check (Real person?)
+                    <div class="text-[11.5px] font-normal text-stone-500 mt-1">If No → Prompt passenger to scan again or switch to card / QR</div>
+                  </div>
+                  <div class="text-[#9A6B26] font-bold">↓ Yes</div>
+                  <div class="w-full bg-white border border-[#D6D3D1] rounded-[6px] px-4 py-3 text-center font-medium text-[#1A202C]">
+                    3. Match encrypted template against linked transport profile &amp; check fare balance
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full mt-1">
+                    <div class="bg-emerald-50/70 border border-emerald-200 rounded-[6px] p-4 text-center space-y-1.5">
+                      <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">Payment Accepted</div>
+                      <div class="text-emerald-950 font-medium">Deduct fare, record transaction &amp; display green confirmation tick</div>
+                      <div class="text-emerald-700 font-semibold pt-1">→ Passenger boards smoothly</div>
+                    </div>
+                    <div class="bg-amber-50/70 border border-amber-200 rounded-[6px] p-4 text-center space-y-1.5">
+                      <div class="text-[11px] font-bold uppercase tracking-wider text-amber-800">Payment Denied / Scan Failed</div>
+                      <div class="text-amber-950 font-medium">Instant fallback: contactless bank card, transit card, VNeID QR, or cash</div>
+                      <div class="text-amber-800 font-semibold pt-1">→ Board upon fallback confirmation</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <p>The existing integrated ticketing platform remains responsible for fare rules, account balances, concession eligibility and transaction records. Hanoi FacePay is an authentication pathway that requests a fare action; it should not independently invent fares or maintain a competing passenger balance.</p>
+            </div>
+
+            <hr class="border-[#EFECE6]" />
+
+            <div id="sec-5-3" class="reveal scroll-mt-24 space-y-4">
+              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]"><span class="section-num">5.3</span>Hardware and installation concept</h3>
+              <p>The proposed pilot uses facial recognition camera-reader units installed at selected bus entrances or metro gates. Each unit connects to the facial authentication service and existing ticketing platform through a secure network.</p>
+              <p>Installation must consider camera height, lighting, weather exposure, passenger movement and accessibility. Equipment should be positioned without obstructing boarding areas or accessible pathways. A pilot should be conducted at selected locations before expanding to the wider transport network.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-[#F8F7F4] border-t border-[#E5E3DE] py-16 sm:py-20 px-6 sm:px-10">
+          <div class="max-w-[840px] mx-auto editorial-body space-y-12">
+            <div id="sec-5-4" class="reveal scroll-mt-24 space-y-5">
+              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]"><span class="section-num">5.4</span>Community concerns and risks mitigation</h3>
+              <div class="overflow-x-auto bg-white border border-[#E5E3DE] rounded-[6px]">
+                <table class="academic-table w-full text-left border-collapse text-[15px]">
+                  <thead>
+                    <tr class="bg-[#F3F2EE] border-b border-[#E5E3DE] text-[#1A202C] font-serif-editorial text-sm">
+                      <th class="font-bold w-[28%]">Community concern</th>
+                      <th class="font-bold">Proposed mitigation</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[#E5E3DE]">
+                    ${risks.map(([c, m]) => `
+                      <tr class="hover:bg-[#FAF9F6] transition">
+                        <td class="font-semibold text-[#1A202C] align-top">${c}</td>
+                        <td class="align-top leading-[1.7]">${m}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <hr class="border-[#E5E3DE]" />
+
+            <div id="sec-5-5" class="reveal scroll-mt-24 space-y-6">
+              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]"><span class="section-num">5.5</span>Promotion and Public Engagement</h3>
+              <p>The success of Hanoi FacePay depends not only on its technology but also on whether passengers understand, trust and choose to use it. Promotion should therefore focus on explaining its benefits, addressing privacy concerns and making enrolment straightforward. Participation should remain voluntary.</p>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-white border border-[#E5E3DE] rounded-[6px] p-5 space-y-2.5">
+                  <div class="text-xs font-bold uppercase tracking-wider text-[#9A6B26]">1. Raise public awareness</div>
+                  <ul class="space-y-2 text-[14px] list-disc pl-4 leading-relaxed">
+                    <li><strong>VNeID and SMS:</strong> Official announcements, enrolment info, and privacy explanations.</li>
+                    <li><strong>Bus &amp; metro announcements:</strong> Station speakers and onboard announcements.</li>
+                    <li><strong>Traditional media:</strong> Local radio, newspapers, and television.</li>
+                    <li><strong>On-site information:</strong> Posters, signs, and simple instructions at stops and stations.</li>
+                  </ul>
+                </div>
+
+                <div class="bg-white border border-[#E5E3DE] rounded-[6px] p-5 space-y-2.5">
+                  <div class="text-xs font-bold uppercase tracking-wider text-[#9A6B26]">2. Demonstrate practical benefits</div>
+                  <ul class="space-y-2 text-[14px] list-disc pl-4 leading-relaxed">
+                    <li><strong>Working adults:</strong> Reduce the need to search for cash, cards, or phones when boarding.</li>
+                    <li><strong>Middle-aged passengers:</strong> Highlight potential savings on fuel, parking, and maintenance while easing congestion.</li>
+                    <li><strong>Older passengers:</strong> Offer staff assistance and clear explanations while retaining existing methods.</li>
+                    <li><strong>Children &amp; tourists:</strong> Simple instructions and alternative options where unsuitable.</li>
+                  </ul>
+                </div>
+
+                <div class="bg-white border border-[#E5E3DE] rounded-[6px] p-5 space-y-2.5">
+                  <div class="text-xs font-bold uppercase tracking-wider text-[#9A6B26]">3. Build trust through transparency</div>
+                  <ul class="space-y-2 text-[14px] list-disc pl-4 leading-relaxed">
+                    <li>What facial data is collected and why.</li>
+                    <li>How the data is protected and who can access it.</li>
+                    <li>How long the data is retained.</li>
+                    <li>How passengers withdraw consent or request data deletion.</li>
+                    <li>What alternative payment methods remain available.</li>
+                  </ul>
+                </div>
+              </div>
+              <p>Passengers should be able to ask questions and receive assistance before deciding whether to enroll.</p>
+            </div>
+
+            ${renderPrevNext('detailed-design')}
+          </div>
+        </section>
+      `;
+    }
+
+    /* ======================== 6. PROTOTYPING ======================== */
+    function viewPrototyping(pageObj) {
+      return `
+        ${renderSubPageBanner(pageObj, 'Prototyping & Concept Demonstration')}
+        ${renderSectionJumpBar([
+          { id: 'sec-6-1', label: '6.1 Prototype & Video Demo' },
+          { id: 'sec-6-2', label: '6.2 Test Plan & Measures' }
+        ])}
+
+        <section class="bg-white py-16 sm:py-20 px-6 sm:px-10">
+          <div class="max-w-[840px] mx-auto editorial-body space-y-10">
+            <div class="reveal pb-4 border-b border-[#E5E3DE]">
+              <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26] mb-1.5">Part Six</div>
+              <h2 class="font-serif-editorial text-2xl sm:text-[26px] font-bold text-[#1A202C]"><span class="section-num">6.</span>Prototyping and Concept demonstration</h2>
+            </div>
+
+            <div id="sec-6-1" class="reveal scroll-mt-24 space-y-6">
+              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]"><span class="section-num">6.1</span>Prototype construction</h3>
+              <p>The prototype was developed around the main stages of the Hanoi FacePay passenger journey.</p>
+              <p>The prototype was built as a lightweight, browser-based web application hosted on GitHub Pages using HTML, CSS, and JavaScript. It utilizes standard device webcam access to simulate live camera capture and employs client-side state logic to mimic account matching, fare deduction, and error handling—allowing participants to walk through the complete proposed passenger journey.</p>
+
+              <!-- Interactive Prototype Launch Card -->
+              <div class="bg-[#F8F7F4] border border-[#E5E3DE] rounded-[6px] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9A6B26] mb-1">Interactive Web Prototype</div>
+                  <div class="font-serif-editorial font-bold text-[#1A202C]">Hanoi FacePay Live Browser Demo</div>
+                  <div class="text-xs text-stone-500 mt-1 break-all">https://hovtrung20052008-bot.github.io/faceid-raumanian-demo/</div>
+                </div>
+                <a href="https://hovtrung20052008-bot.github.io/faceid-raumanian-demo/" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] bg-[#9A6B26] hover:bg-[#B45309] text-white text-sm font-semibold transition">
+                  Launch Prototype ↗
+                </a>
+              </div>
+
+              <!-- Embedded Google Drive Walkthrough Video -->
+              <div class="space-y-3">
+                <div class="text-xs font-semibold uppercase tracking-[0.14em] text-[#9A6B26]">Walkthrough Demonstration Video</div>
+                <div class="w-full aspect-video rounded-[6px] overflow-hidden border border-[#E5E3DE] bg-stone-900 shadow-sm">
+                  <iframe
+                    src="https://drive.google.com/file/d/1gEzs3LudKfh3yzNv9LpZkgfraUkqhTzO/preview"
+                    class="w-full h-full border-0"
+                    allow="autoplay; fullscreen"
+                    allowfullscreen
+                    title="Hanoi FacePay Prototype Walkthrough Video">
+                  </iframe>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="sec-6-2" class="scroll-mt-20 bg-[#F8F7F4] border-t border-[#E5E3DE] py-16 sm:py-20 px-6 sm:px-10">
+          <div class="max-w-[840px] mx-auto editorial-body space-y-6">
+            <h3 class="reveal font-serif-editorial text-[19px] font-bold text-[#1A202C]"><span class="section-num">6.2</span>Test plan and proposed measures</h3>
+            <div class="reveal overflow-x-auto bg-white border border-[#E5E3DE] rounded-[6px]">
+              <table class="academic-table w-full text-left border-collapse text-[14.5px]">
+                <thead>
+                  <tr class="bg-[#F3F2EE] border-b border-[#E5E3DE] text-[#1A202C] font-serif-editorial text-sm">
+                    <th class="font-bold w-[24%]">Test area</th>
+                    <th class="font-bold w-[40%]">Method</th>
+                    <th class="font-bold w-[36%]">Success measure</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#E5E3DE]">
+                  <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C]">Enrolment usability</td><td>Walk participants through consent and one-time face enrolment without prior coaching.</td><td>Completion rate without needing staff help and clarity of privacy prompts.</td></tr>
+                  <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C]">Boarding speed</td><td>Measure time from approaching the simulated camera to fare confirmation.</td><td>Median authentication and transaction confirmation time compared with card/QR tap.</td></tr>
+                  <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C]">Recognition &amp; fallback</td><td>Simulate poor lighting, face coverings, or mismatched profiles to trigger fallback flow.</td><td>Low false-rejection rate, zero wrong-account charges, and smooth switch to card/QR.</td></tr>
+                  <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C]">Spoof resistance</td><td>Test safe simulated photo/video attacks in a controlled environment.</td><td>Whether the prototype rejects each attempted spoof.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            ${renderPrevNext('prototyping')}
+          </div>
+        </section>
+      `;
+    }
+
+    /* ======================== 7. IMPLEMENTATION & COSTS ======================== */
+    function viewImplementationCosts(pageObj) {
+      return `
+        ${renderSubPageBanner(pageObj, 'Implementation Plan & Cost Analysis')}
+        ${renderSectionJumpBar([
+          { id: 'sec-7', label: '7. Pilot Roadmap' },
+          { id: 'sec-7-1', label: '7.1 Training' },
+          { id: 'sec-7-2', label: '7.2 Indicators' },
+          { id: 'sec-7-3', label: '7.3 Ownership' },
+          { id: 'sec-8', label: '8. Cost Analysis' },
+          { id: 'sec-8-1', label: '8.1 Funding' },
+          { id: 'sec-8-2', label: '8.2 Cost Risks' }
+        ])}
+
+        <section id="sec-7" class="scroll-mt-20 bg-white py-16 sm:py-20 px-6 sm:px-10">
+          <div class="max-w-[840px] mx-auto editorial-body space-y-11">
+            <div class="reveal pb-4 border-b border-[#E5E3DE]">
+              <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26] mb-1.5">Part Seven</div>
+              <h2 class="font-serif-editorial text-2xl sm:text-[26px] font-bold text-[#1A202C]"><span class="section-num">7.</span>Implementation plan</h2>
+            </div>
+
+            <div class="reveal space-y-5">
+              <p>A staged pilot is recommended. It reduces financial and operational risk and allows the authority, operators and passengers to assess the service before deciding whether it should be expanded.</p>
+
+              <div class="overflow-x-auto bg-white border border-[#E5E3DE] rounded-[6px]">
+                <table class="academic-table w-full text-left border-collapse text-[14.5px]">
+                  <thead>
+                    <tr class="bg-[#F3F2EE] border-b border-[#E5E3DE] text-[#1A202C] font-serif-editorial text-sm">
+                      <th class="font-bold w-[16%]">Stage</th>
+                      <th class="font-bold w-[24%]">Phase</th>
+                      <th class="font-bold w-[34%]">Key activities</th>
+                      <th class="font-bold w-[26%]">Decision gate</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[#E5E3DE]">
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#9A6B26]">Stage 1</td><td class="font-semibold text-[#1A202C]">Feasibility &amp; Governance</td><td>Confirm API interface with Hanoi transport authority; complete privacy &amp; cybersecurity impact assessment.</td><td>Proceed only if legal, privacy and technical governance are approved.</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#9A6B26]">Stage 2</td><td class="font-semibold text-[#1A202C]">Procurement &amp; Lab Validation</td><td>Define transport-grade hardware specs, test accuracy across lighting levels, and obtain competitive quotations.</td><td>Verify performance levels; obtain competitive quotations.</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#9A6B26]">Stage 3</td><td class="font-semibold text-[#1A202C]">Integration &amp; Staff Training</td><td>Integrate backend with ticketing platform, install 20 pilot terminals, and train frontline bus/metro staff.</td><td>Confirm end-to-end fare accuracy and fallback readiness.</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#9A6B26]">Stage 4</td><td class="font-semibold text-[#1A202C]">Controlled Opt-In Pilot</td><td>Launch voluntary pilot on selected bus routes and metro gates while monitoring KPIs and passenger feedback.</td><td>Meet target boarding speed, uptime and zero-exclusion benchmarks.</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#9A6B26]">Stage 5</td><td class="font-semibold text-[#1A202C]">Evaluation &amp; Scale Decision</td><td>Audit lifecycle cost, adoption, and equity outcomes to decide whether to expand or refine.</td><td>Approve revised design, governance and full cost plan.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <hr class="border-[#EFECE6]" />
+
+            <div id="sec-7-1" class="reveal scroll-mt-24 space-y-4">
+              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]"><span class="section-num">7.1</span>Training and ongoing management</h3>
+              <p>Frontline staff should receive short practical training on how to explain enrolment, assist a passenger whose scan fails, direct a passenger to another payment method, report a fault and escalate suspected misuse. Passengers should receive clear signs at participating locations, an accessible explanation of the opt-in process and a contact channel for questions or complaints.</p>
+            </div>
+
+            <hr class="border-[#EFECE6]" />
+
+            <div id="sec-7-2" class="reveal scroll-mt-24 space-y-4">
+              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]"><span class="section-num">7.2</span>Evaluation indicators</h3>
+              <p>The pilot should be evaluated using measurable indicators to determine whether FacePay is practical, reliable and beneficial to passengers:</p>
+              <ul class="space-y-2.5 list-disc pl-6">
+                <li><strong class="text-[#1A202C]">Processing time:</strong> Median authentication and fare-confirmation time compared with existing payment methods.</li>
+                <li><strong class="text-[#1A202C]">Transaction accuracy:</strong> Successful transaction rate, false rejection rate and incorrect-charge rate.</li>
+                <li><strong class="text-[#1A202C]">System reliability:</strong> Uptime, network-related failures and average repair time.</li>
+                <li><strong class="text-[#1A202C]">User adoption:</strong> Proportion of passengers who enrol, continue using FacePay or withdraw their consent.</li>
+                <li><strong class="text-[#1A202C]">User experience:</strong> Passenger satisfaction and trust, with feedback from different user groups where appropriate.</li>
+                <li><strong class="text-[#1A202C]">Accessibility:</strong> Accessibility-related complaints, use of alternative payment methods and evidence of passenger exclusion.</li>
+                <li><strong class="text-[#1A202C]">Cost efficiency:</strong> Cost per successful transaction and total cost of ownership.</li>
+              </ul>
+              <p class="text-sm text-stone-600">These indicators should be measured against targets established before the pilot. They are proposed evaluation measures, not results that have already been achieved.</p>
+            </div>
+
+            <hr class="border-[#EFECE6]" />
+
+            <div id="sec-7-3" class="reveal scroll-mt-24 space-y-4">
+              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]"><span class="section-num">7.3</span>Ownership and repair</h3>
+              <p>The transport authority and ticketing operator should retain ownership of fare policy, passenger-account governance and service oversight. The technology supplier should be contractually responsible for equipment warranty, software updates, security patches and defined response times. Operators should have a documented process to isolate faulty devices, switch off face payment at a location and continue service through existing payment channels.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="sec-8" class="scroll-mt-20 bg-[#F8F7F4] border-t border-[#E5E3DE] py-16 sm:py-20 px-6 sm:px-10">
+          <div class="max-w-[840px] mx-auto editorial-body space-y-11">
+            <div class="reveal pb-4 border-b border-[#E5E3DE]">
+              <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26] mb-1.5">Part Eight</div>
+              <h2 class="font-serif-editorial text-2xl sm:text-[26px] font-bold text-[#1A202C]"><span class="section-num">8.</span>Cost analysis</h2>
+            </div>
+
+            <div class="reveal space-y-5">
+              <p>A complete city-wide cost cannot be responsibly calculated until the authority confirms the number and type of boarding points, required transport-grade specifications, interface charges, data-centre requirements and procurement model. The figures below are reference prices for related face-recognition/access-control equipment in Vietnam. They are indicative market references, not quotations for certified public-transport equipment.</p>
+
+              <div class="overflow-x-auto bg-white border border-[#E5E3DE] rounded-[6px]">
+                <table class="academic-table w-full text-left border-collapse text-[14.5px]">
+                  <thead>
+                    <tr class="bg-[#F3F2EE] border-b border-[#E5E3DE] text-[#1A202C] font-serif-editorial text-sm">
+                      <th class="font-bold w-[30%]">Cost component (20-terminal pilot)</th>
+                      <th class="font-bold">Scope / Description</th>
+                      <th class="font-bold text-right w-[22%]">Indicative cost (USD)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[#E5E3DE]">
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C]">Facial-recognition terminals (20 units)</td><td>Indicative reference hardware for pilot bus doors and metro gates (Tân Phát, n.d.).</td><td class="text-right font-semibold text-[#1A202C]">$8,000</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C]">Installation, mounting &amp; signage</td><td>Onboard/station mounting hardware, wiring, connectivity setup, and passenger signage.</td><td class="text-right font-semibold text-[#1A202C]">$3,000</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C]">Backend development and integration</td><td>• Receive facial-recognition results from the terminals.<br>• Verify the passenger’s identity through an authorized identity-verification process.</td><td class="text-right font-semibold text-[#1A202C]">$25,000</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <hr class="border-[#E5E3DE]" />
+
+            <div id="sec-8-1" class="reveal scroll-mt-24 space-y-4">
+              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]"><span class="section-num">8.1</span>Funding and affordability</h3>
+              <p>Hanoi FacePay should primarily be funded through the local government’s public transport development budget, as it is proposed as an improvement to the city’s transport payment infrastructure. Public funding would cover the initial pilot, including equipment procurement, system integration, installation, security assessment and staff training.</p>
+              <p>The transport authority and participating operators should coordinate the project, oversee its implementation and determine how ongoing operating and maintenance costs are managed. Technology suppliers would provide the required equipment, technical services, maintenance and software support under agreed contracts.</p>
+              <p>Additional funding could be explored through government digital-transformation programmes or partnerships with technology companies, provided that public oversight, passenger privacy and data ownership remain protected.</p>
+              <p>Importantly, passengers should not be required to pay an additional fee to use FacePay. Existing payment options, such as transport cards, QR codes and other approved methods, should remain available. This prevents financial barriers and ensures that passengers who do not wish to use facial recognition can continue travelling normally.</p>
+
+              <div class="bg-white border border-[#E5E3DE] rounded-[6px] p-6 space-y-3">
+                <div class="font-serif-editorial text-sm font-bold text-[#1A202C]">Proposed funding responsibilities:</div>
+                <ul class="space-y-2 list-disc pl-5 text-[15px]">
+                  <li><strong class="text-[#1A202C]">Local government:</strong> Provide initial public funding and approve the pilot budget.</li>
+                  <li><strong class="text-[#1A202C]">Transport authority:</strong> Manage the project budget, procurement and overall supervision.</li>
+                  <li><strong class="text-[#1A202C]">Transport operators:</strong> Support installation, daily operations and coordination with existing ticketing systems.</li>
+                  <li><strong class="text-[#1A202C]">Technology suppliers:</strong> Supply equipment, integration services, technical support and maintenance under contract.</li>
+                </ul>
+              </div>
+
+              <p>The exact funding allocation should be confirmed after a feasibility assessment and competitive supplier quotations. These are proposed responsibilities, not confirmed funding commitments.</p>
+              <p>Potential funding routes include a municipal transport-modernisation allocation, an approved pilot budget from the transport authority, or a procurement partnership with the existing ticketing-system integrator. The team should not assume that a new passenger fee or an increase in fares is required. The pilot should be evaluated on public value, operating savings, passenger experience and total lifecycle cost before a funding decision is made.</p>
+            </div>
+
+            <hr class="border-[#E5E3DE]" />
+
+            <div id="sec-8-2" class="reveal scroll-mt-24 space-y-4">
+              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]"><span class="section-num">8.2</span>Cost risks</h3>
+              <ul class="space-y-2.5 list-disc pl-6">
+                <li>The cost of integration may exceed the cost of the reader hardware; this is likely to be a major budget driver.</li>
+                <li>Low-cost attendance devices may not meet public-transport requirements for speed, durability, passenger throughput, accessibility or cybersecurity.</li>
+                <li>Biometric software, data protection, security monitoring and ongoing updates create recurring costs.</li>
+                <li>A city-wide rollout would require a separate asset survey and procurement plan; pilot costs should not be extrapolated without evidence.</li>
+              </ul>
+            </div>
+
+            ${renderPrevNext('implementation-costs')}
+          </div>
+        </section>
+      `;
+    }
+
+    /* ======================== 8. OTHER CONSIDERATIONS & RECOMMENDATIONS ======================== */
+    function viewOtherRecommendations(pageObj) {
+      const journey = [
+        { stage: 'Stage 1 — Enrolment', emotion: 'Curious but cautious', mood: 'neutral', event: 'Sees information about optional face payment.', breakthrough: 'Understands that FacePay is optional and has potential convenience benefits.', pain: 'Does not understand why facial data is needed.' },
+        { stage: 'Stage 1 — Enrolment', emotion: 'Concerned about privacy', mood: 'unsatisfied', event: 'Chooses to participate and links a transport account.', breakthrough: 'Receives clear information and assistance to complete enrolment.', pain: 'Worries about privacy, data security or a complicated process.' },
+        { stage: 'Stage 2 — Boarding & Auth', emotion: 'Unsure what to do', mood: 'neutral', event: 'Approaches a marked FacePay reader at a bus or metro entrance.', breakthrough: 'Easily identifies the reader and understands where to stand.', pain: 'Cannot identify the camera position or causes a queue delay.' },
+        { stage: 'Stage 2 — Boarding & Auth', emotion: 'Anxious if recognition fails', mood: 'unsatisfied', event: 'Camera checks the passenger’s face and matches it to their account.', breakthrough: 'Successfully authenticates without needing to take out a card or phone.', pain: 'Poor lighting, face coverings or recognition errors cause rejection.' },
+        { stage: 'Stage 3 — Confirmation & Control', emotion: 'Relieved when payment succeeds', mood: 'satisfied', event: 'Receives fare and payment confirmation.', breakthrough: 'Sees clear confirmation that the correct fare has been charged.', pain: 'Unclear fare information or concern about duplicate charges.' },
+        { stage: 'Stage 3 — Confirmation & Control', emotion: 'Reassured and in control', mood: 'satisfied', event: 'Reviews journey records and manages account settings.', breakthrough: 'Can easily manage consent and personal information.', pain: 'Does not know how to withdraw consent or request data deletion.' }
+      ];
+
+      const moodBadge = (m) => {
+        if (m === 'satisfied') return 'bg-emerald-50 text-emerald-800 border-emerald-200';
+        if (m === 'unsatisfied') return 'bg-rose-50 text-rose-800 border-rose-200';
+        return 'bg-amber-50 text-amber-800 border-amber-200';
+      };
+
+      return `
+        ${renderSubPageBanner(pageObj, 'Other Considerations & Recommendations')}
+        ${renderSectionJumpBar([
+          { id: 'sec-9-1', label: '9.1 Passenger Journey Map' },
+          { id: 'sec-9-2', label: '9.2 Environmental & Social' },
+          { id: 'sec-10', label: '10. Recommendations' }
+        ])}
+
+        <section class="bg-white py-16 sm:py-20 px-6 sm:px-10">
+          <div class="max-w-[960px] mx-auto editorial-body space-y-12">
+            <div class="reveal pb-4 border-b border-[#E5E3DE]">
+              <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26] mb-1.5">Part Nine</div>
+              <h2 class="font-serif-editorial text-2xl sm:text-[26px] font-bold text-[#1A202C]"><span class="section-num">9.</span>Other considerations and user journey</h2>
+            </div>
+
+            <div id="sec-9-1" class="reveal scroll-mt-24 space-y-5">
+              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]"><span class="section-num">9.1</span>Passenger journey map</h3>
+              <div class="overflow-x-auto bg-white border border-[#E5E3DE] rounded-[6px] shadow-[0_6px_24px_rgba(0,0,0,0.03)]">
+                <table class="academic-table w-full text-left border-collapse text-[14px]">
+                  <thead>
+                    <tr class="bg-[#F3F2EE] border-b border-[#E5E3DE] text-[#1A202C] font-serif-editorial text-xs uppercase tracking-wider">
+                      <th class="font-bold">Stage</th>
+                      <th class="font-bold">Emotional Experience</th>
+                      <th class="font-bold">Event</th>
+                      <th class="font-bold">Breakthrough</th>
+                      <th class="font-bold">Pain Point</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[#E5E3DE]">
+                    ${journey.map(j => `
+                      <tr class="hover:bg-[#FAF9F6] transition">
+                        <td class="font-semibold text-[#9A6B26] align-top whitespace-nowrap">${j.stage}</td>
+                        <td class="align-top"><span class="inline-block px-2.5 py-1 rounded-full text-xs font-medium border ${moodBadge(j.mood)}">${j.emotion}</span></td>
+                        <td class="align-top">${j.event}</td>
+                        <td class="align-top text-emerald-900">${j.breakthrough}</td>
+                        <td class="align-top text-stone-600">${j.pain}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <hr class="border-[#EFECE6]" />
+
+            <div id="sec-9-2" class="reveal scroll-mt-24 max-w-[840px] space-y-4">
+              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]"><span class="section-num">9.2</span>Environmental and social considerations</h3>
+              <p>Hanoi FacePay does not directly reduce vehicle emissions. Its possible contribution is indirect: if a more convenient public transport experience supports greater public transport use, it may complement wider policies that reduce reliance on private vehicles. Hanoi’s air-quality challenge is significant: the 2025 World Air Quality Report recorded an annual average PM2.5 concentration of 45.9 μg/m³ for Hanoi (IQAir, 2026). The project should therefore be positioned as a small service-design improvement within a much broader sustainable-mobility strategy, not as a standalone air-pollution solution.</p>
+              <p>Social acceptance is equally important. Some commuters may welcome hands-free payment; others may reject biometric processing or lack confidence in automated recognition. The design must preserve meaningful choice and avoid creating a two-tier service in which people who opt out experience slower or less dignified access.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="sec-10" class="scroll-mt-20 bg-[#F8F7F4] border-t border-[#E5E3DE] py-16 sm:py-20 px-6 sm:px-10">
+          <div class="max-w-[840px] mx-auto editorial-body space-y-8">
+            <div class="reveal pb-4 border-b border-[#E5E3DE]">
+              <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26] mb-1.5">Part Ten</div>
+              <h2 class="font-serif-editorial text-2xl sm:text-[26px] font-bold text-[#1A202C]"><span class="section-num">10.</span>Recommendations</h2>
+            </div>
+
+            <ol class="reveal space-y-3.5 list-decimal pl-6">
+              <li>Conduct passenger research with a broader sample, including older adults, people with disabilities, occasional travellers, cash-reliant passengers and people who do not use smartphones regularly.</li>
+              <li>Meet the Hanoi transport authority and existing ticketing-system operator to confirm whether a secure face-authentication interface is technically and contractually possible.</li>
+              <li>Complete a privacy and cybersecurity impact assessment before any collection of real biometric data.</li>
+              <li>Build and test a non-production prototype using simulated identities and test accounts before requesting live-system access.</li>
+              <li>Obtain formal quotations for transport-grade devices, integration, software, installation, connectivity, security testing and lifecycle maintenance.</li>
+              <li>Run a small opt-in pilot only after the authority, operator and relevant specialists approve the design.</li>
+              <li>Keep all current payment channels available and monitor whether face payment creates measurable benefits without increasing exclusion, errors or operating cost.</li>
+            </ol>
+
+            <div class="reveal bg-white border border-[#E5E3DE] rounded-[6px] p-6">
+              <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9A6B26] mb-2">Further Research</div>
+              <p class="!mb-0 text-[15.5px]">Further research is needed on the technical accuracy of suitable devices in real bus and metro conditions, passenger willingness to enrol, the legal requirements for biometric processing, integration costs and the impact on boarding time.</p>
+            </div>
+
+            ${renderPrevNext('other-recommendations')}
+          </div>
+        </section>
+      `;
+    }
+
+    /* ======================== 9. REFERENCES ======================== */
+    function viewReferences(pageObj) {
+      const refs = [
+        { text: 'Alessandro Mascellino. (2022, November 3). Moscow Metro biometric payment system marks usage milestones, anniversary.', url: 'https://www.biometricupdate.com/202211/moscow-metro-biometric-payment-system-marks-usage-milestones-anniversary' },
+        { text: 'Báo Điện tử Chính phủ. (2026, June 25). Hà Nội chính thức vận hành hệ thống vé điện tử liên thông giao thông công cộng [Hanoi officially operates the integrated e-ticket system for public transport].', url: 'https://thanglong.baochinhphu.vn/ha-noi-chinh-thuc-van-hanh-he-thong-ve-dien-tu-lien-thong-giao-thong-cong-cong-103260625094945069.htm' },
+        { text: 'DTiNews. (2019, August 27). Hundreds of old people queue to get free bus pass.', url: 'https://dtinews.dantri.com.vn/vietnam-today/hundreds-of-old-people-queue-to-get-free-bus-pass-20190827082609500.htm' },
+        { text: 'DTiNews. (2026, July 5). Hanoi issues chip-enabled transport cards for free bus users.', url: 'https://dtinews.dantri.com.vn/vietnam-today/hanoi-issues-chip-enabled-transport-cards-for-free-bus-users-20260705171322861.htm' },
+        { text: 'DTiNews. (2026b, June 24). Hanoi launches an integrated e-ticket system for public transport.', url: 'https://dtinews.dantri.com.vn/vietnam-today/hanoi-launches-integrated-e-ticket-system-for-public-transport-20260624150234875.htm' },
+        { text: 'Hoang, V. C. (2026). Cash, code, and congestion: A case study on MaaS adoption barriers and policy implications in Hanoi. Case Studies on Transport Policy, 23, Article 101643.', url: 'https://doi.org/10.1016/j.cstp.2025.101643' },
+        { text: 'IQAir. (2026). 2025 world air quality report.', url: 'https://www.iqair.com/world-air-quality-report' },
+        { text: 'Kim Anh. (2026, July 2). Ha Noi ends paper monthly bus passes from July 1. Viet Nam Government Portal.', url: 'https://hanoicapital.chinhphu.vn/english/ha-noi-ends-paper-monthly-bus-passes-from-july-1-110260702094724856.htm' },
+        { text: 'Maritime Bank. (2026, April 29). Pay for public transport fares with your MSB NAPAS card.', url: 'https://www.msb.com.vn/en/about-us/news-events/msb-news/pay-for-public-transport-fares-with-your-msb-napas-card/' },
+        { text: 'Minh Tuệ. (2026, July 1). Ngày đầu miễn phí xe buýt trong vành đai 1, hành khách phản ánh vẫn bị trừ tiền [On the first day of free buses within Ring Road 1, passengers say they were still charged]. VTC News.', url: 'https://vtcnews.vn/ngay-dau-mien-phi-xe-buyt-trong-vanh-dai-1-hanh-khach-phan-anh-van-bi-tru-tien-ar1026726.html' },
+        { text: 'Nhân Dân. (2026, July 14). Ha Noi marks a new step in building a smart transport ecosystem.', url: 'https://en.nhandan.vn/ha-noi-marks-new-step-in-building-a-smart-transport-ecosystem-post164353.html' },
+        { text: 'Tân Phát. (n.d.). Máy chấm công nhận dạng khuôn mặt [Facial recognition time-attendance devices].', url: 'https://tanphat.com.vn/cham-cong-nhan-dang-khuon-mat.html' }
+      ];
+
+      return `
+        ${renderSubPageBanner(pageObj, 'References (APA 7th)')}
+
+        <article class="bg-white py-16 sm:py-20 px-6 sm:px-10">
+          <div class="max-w-[840px] mx-auto editorial-body space-y-8">
+            <div class="reveal pb-4 border-b border-[#E5E3DE]">
+              <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26] mb-1.5">Bibliography</div>
+              <h2 class="font-serif-editorial text-2xl font-bold text-[#1A202C]">References (APA 7th Edition)</h2>
+            </div>
+
+            <div class="space-y-5 text-[15px] leading-[1.75]">
+              ${refs.map(r => `
+                <p class="reveal apa-ref">
+                  ${r.text}
+                  <a href="${r.url}" target="_blank" rel="noopener" class="text-[#9A6B26] underline underline-offset-3 break-all hover:opacity-75">${r.url}</a>
+                </p>
+              `).join('')}
+            </div>
+
+            ${renderPrevNext('references')}
+          </div>
+        </article>
+      `;
+    }
+
+    /* ======================== 10. APPENDICES ======================== */
+    function viewAppendices(pageObj) {
+      if (pageObj.id === 'appendices') {
+        return `
+          ${renderSubPageBanner(pageObj, 'Appendices')}
+          <article class="bg-white py-16 sm:py-20 px-6 sm:px-10">
+            <div class="max-w-[840px] mx-auto editorial-body space-y-8">
+              <div class="reveal grid grid-cols-1 md:grid-cols-3 gap-6">
+                ${[
+                  { id: 'appendix-1', num: 'Appendix 1', title: 'Meeting Minutes', desc: 'Group Raumania weekly meeting records, decisions, and task tracking.' },
+                  { id: 'appendix-2', num: 'Appendix 2', title: 'Prototype', desc: 'Supplementary prototype documentation, screenshots, and test evidence.' },
+                  { id: 'appendix-3', num: 'Appendix 3', title: 'Prompt Log', desc: 'AI assistance log and prompt documentation supporting project work.' }
+                ].map(a => `
+                  <button onclick="navigate('${a.id}')" class="process-index-card bg-[#F8F7F4] rounded-[4px] p-6 text-left flex flex-col justify-between cursor-pointer group">
+                    <div>
+                      <div class="text-xs font-bold uppercase tracking-wider text-[#9A6B26] mb-2">${a.num}</div>
+                      <h3 class="font-serif-editorial text-lg font-bold text-[#1A202C] group-hover:text-[#9A6B26] transition mb-2">${a.title}</h3>
+                      <p class="text-sm text-stone-600 leading-relaxed !mb-4">${a.desc}</p>
+                    </div>
+                    <div class="text-xs font-semibold uppercase tracking-wider text-[#1A202C] group-hover:text-[#9A6B26]">View <span class="process-arrow ml-1">→</span></div>
+                  </button>
+                `).join('')}
+              </div>
+              ${renderPrevNext('appendices')}
+            </div>
+          </article>
+        `;
+      }
+
+      return `
+        ${renderSubPageBanner(pageObj, pageObj.title)}
+        <article class="bg-white py-16 sm:py-20 px-6 sm:px-10">
+          <div class="max-w-[840px] mx-auto editorial-body">
+            <div class="reveal bg-[#F8F7F4] border border-[#E5E3DE] rounded-[6px] p-8 space-y-2.5">
+              <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26]">Appendix Document</div>
+              <h2 class="font-serif-editorial text-xl font-bold text-[#1A202C]">${pageObj.title}</h2>
+              <p class="text-stone-600 text-[15.5px] !mb-0">
+                Supporting appendix materials for Group Raumania will be attached here as finalised.
+              </p>
+            </div>
+            ${renderPrevNext(pageObj.id)}
+          </div>
+        </article>
+      `;
+    }
+
+    /* ======================== 11. CONTACT & HELP ======================== */
     function viewContact(pageObj) {
       return `
         ${renderSubPageBanner(pageObj, 'Contact & Help')}
 
         <article class="bg-white py-16 sm:py-20 px-6 sm:px-10">
-          <div class="max-w-[820px] mx-auto editorial-body space-y-10">
-
+          <div class="max-w-[840px] mx-auto editorial-body space-y-10">
             <div class="reveal space-y-3">
               <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26]">Inquiries</div>
               <h2 class="font-serif-editorial text-2xl font-bold text-[#1A202C]">Get in Touch</h2>
-              <p>
-                If you have any questions or you want to know more information, feel free to contact with us through:
-              </p>
-              <p>
-                We always here to help you and explain your question. Therefore, donnot be shy.🥰
-              </p>
+              <p>If you have any questions or you want to know more information, feel free to contact with us through our email, our phone number or our address.</p>
+              <p>We always here to help you and give you more information about our topic. Therefore, donnot be shy.🥰</p>
             </div>
 
             <div class="reveal bg-[#F8F7F4] border border-[#E5E3DE] rounded-[6px] divide-y divide-[#E5E3DE] text-[15.5px]">
               <div class="px-6 py-5 grid sm:grid-cols-3 gap-2 hover:bg-white transition">
                 <div class="font-serif-editorial font-bold text-[#1A202C]">Our email</div>
                 <div class="sm:col-span-2">
-                  <a href="mailto:Linh.D.Phan@student.uts.edu.au" class="text-[#9A6B26] font-medium underline underline-offset-4 hover:opacity-75">
-                    Linh.D.Phan@student.uts.edu.au
-                  </a>
+                  <a href="mailto:Linh.D.Phan@student.uts.edu.au" class="text-[#9A6B26] font-medium underline underline-offset-4 hover:opacity-75">Linh.D.Phan@student.uts.edu.au</a>
                 </div>
               </div>
               <div class="px-6 py-5 grid sm:grid-cols-3 gap-2 hover:bg-white transition">
                 <div class="font-serif-editorial font-bold text-[#1A202C]">Our phone number</div>
                 <div class="sm:col-span-2">
-                  <a href="tel:+84964842071" class="text-[#1A202C] font-medium hover:text-[#9A6B26] hover:underline underline-offset-4 transition">
-                    +84 964 842 071
-                  </a>
+                  <a href="tel:+84964842071" class="text-[#1A202C] font-medium hover:text-[#9A6B26] hover:underline underline-offset-4 transition">+84 964 842 071</a>
                 </div>
               </div>
               <div class="px-6 py-5 grid sm:grid-cols-3 gap-2 hover:bg-white transition">
-                <div class="font-serif-editorial font-bold text-[#1A202C]">Our adress</div>
+                <div class="font-serif-editorial font-bold text-[#1A202C]">Our address</div>
                 <div class="sm:col-span-2">
-                  <a href="https://maps.app.goo.gl/HTWVvxjwbpAS2Qcg8" target="_blank" rel="noopener" class="text-[#9A6B26] font-medium underline underline-offset-4 break-all hover:opacity-75">
-                    https://maps.app.goo.gl/HTWVvxjwbpAS2Qcg8
-                  </a>
+                  <a href="https://maps.app.goo.gl/HTWVvxjwbpAS2Qcg8" target="_blank" rel="noopener" class="text-[#9A6B26] font-medium underline underline-offset-4 break-all hover:opacity-75">https://maps.app.goo.gl/HTWVvxjwbpAS2Qcg8</a>
                 </div>
               </div>
             </div>
 
             ${renderPrevNext('contact')}
-          </div>
-        </article>
-      `;
-    }
-
-    function viewStandardSubPage(pageObj) {
-      return `
-        ${renderSubPageBanner(pageObj, pageObj.title)}
-
-        <article class="bg-white py-16 sm:py-20 px-6 sm:px-10">
-          <div class="max-w-[820px] mx-auto editorial-body">
-            <div class="reveal bg-[#F8F7F4] border border-[#E5E3DE] rounded-[6px] p-8 space-y-2.5">
-              <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26]">Chapter in Progress</div>
-              <h2 class="font-serif-editorial text-xl font-bold text-[#1A202C]">${pageObj.title}</h2>
-              <p class="text-stone-600 text-[15.5px] !mb-0">
-                Content for this chapter will be published as project milestones are completed, following the same editorial typography and academic table structure.
-              </p>
-            </div>
-            ${renderPrevNext(pageObj.id)}
           </div>
         </article>
       `;
@@ -1120,9 +1605,15 @@
 
       if (pageId === 'home') root.innerHTML = viewHome();
       else if (pageId === 'project-details') root.innerHTML = viewProjectDetails(pageObj);
-      else if (pageId === 'design-criteria') root.innerHTML = viewDesignCriteria(pageObj);
+      else if (pageId === 'problem-criteria') root.innerHTML = viewProblemCriteria(pageObj);
+      else if (pageId === 'design-options') root.innerHTML = viewDesignOptions(pageObj);
+      else if (pageId === 'detailed-design') root.innerHTML = viewDetailedDesign(pageObj);
+      else if (pageId === 'prototyping') root.innerHTML = viewPrototyping(pageObj);
+      else if (pageId === 'implementation-costs') root.innerHTML = viewImplementationCosts(pageObj);
+      else if (pageId === 'other-recommendations') root.innerHTML = viewOtherRecommendations(pageObj);
+      else if (pageId === 'references') root.innerHTML = viewReferences(pageObj);
       else if (pageId === 'contact') root.innerHTML = viewContact(pageObj);
-      else root.innerHTML = viewStandardSubPage(pageObj);
+      else root.innerHTML = viewAppendices(pageObj);
 
       window.scrollTo({ top: 0, behavior: 'instant' });
       handleScroll();
@@ -1145,7 +1636,7 @@
       navTransitionTimer = setTimeout(() => {
         renderActivePage(pageId);
         requestAnimationFrame(() => root.classList.remove('page-fading-out'));
-      }, 220);
+      }, 210);
     }
 
     navigate('home', true);
