@@ -327,9 +327,10 @@
       { id: 'other-recommendations', title: 'Other Considerations & Recommendations' },
       { id: 'references', title: 'References' },
       { id: 'appendices', title: 'Appendices' },
-      { id: 'appendix-1', title: 'Appendix 1: Meeting Minutes', parent: 'Appendices', parentId: 'appendices' },
+      { id: 'appendix-1', title: 'Appendix 1: Group Charter', parent: 'Appendices', parentId: 'appendices' },
       { id: 'appendix-2', title: 'Appendix 2: Prototype', parent: 'Appendices', parentId: 'appendices' },
-      { id: 'appendix-3', title: 'Appendix 3: Prompt Log', parent: 'Appendices', parentId: 'appendices' },
+      { id: 'appendix-3', title: 'Appendix 3: Meeting Minutes', parent: 'Appendices', parentId: 'appendices' },
+      { id: 'appendix-4', title: 'Appendix 4: AI Use Statement & Prompt Log', parent: 'Appendices', parentId: 'appendices' },
       { id: 'contact', title: 'Contact & Help' }
     ];
 
@@ -354,9 +355,10 @@
           { id: 'other-recommendations', label: 'Other Considerations & Recommendations' },
           { id: 'references', label: 'References (APA 7th)' },
           { id: 'appendices', label: 'Appendices' },
-          { id: 'appendix-1', label: '— Appendix 1: Meeting Minutes' },
+          { id: 'appendix-1', label: '— Appendix 1: Group Charter' },
           { id: 'appendix-2', label: '— Appendix 2: Prototype' },
-          { id: 'appendix-3', label: '— Appendix 3: Prompt Log' },
+          { id: 'appendix-3', label: '— Appendix 3: Meeting Minutes' },
+          { id: 'appendix-4', label: '— Appendix 4: AI Use & Prompt Log' },
           { id: 'contact', label: 'Contact & Help' }
         ]
       }
@@ -603,15 +605,15 @@
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-5 border-t border-[#E5E3DE] text-[13px]">
                 <div>
                   <div class="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#9A6B26] mb-1">Subject &amp; Group</div>
-                  <div class="text-[#1A202C] font-medium">Communication for IT Professionals (31265) • Group Raumania</div>
+                  <div class="text-[#1A202C] font-medium">CITP (31265) • Group: The Raumania</div>
                 </div>
                 <div>
                   <div class="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#9A6B26] mb-1">Design Area</div>
-                  <div class="text-[#1A202C] font-medium">Integrated Payment System (Design Brief Topic 3, supporting Topic 2)</div>
+                  <div class="text-[#1A202C] font-medium">Integrated Payment System (Topic 3, supporting Topic 2)</div>
                 </div>
                 <div>
                   <div class="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#9A6B26] mb-1">Assessment</div>
-                  <div class="text-[#1A202C] font-medium">Website Report • University of Technology Sydney (UTS)</div>
+                  <div class="text-[#1A202C] font-medium">Assessment Task 5: Website Report • UTS</div>
                 </div>
               </div>
             </div>
@@ -643,10 +645,13 @@
               </h2>
               <div class="editorial-body">
                 <p>
-                  In June 2026, Hanoi introduced an integrated electronic ticketing system across 128 bus routes and two metro lines, connecting transport cards, bank cards, QR codes, and digital tickets (DTiNews, 2026; Nhân Dân, 2026). While this significantly reduced earlier fragmentation, every current payment option still requires commuters to carry and present a physical card or smartphone at the door—creating boarding delays, failed-scan friction, and exclusion risks for older or less digitally confident passengers.
+                  <strong class="text-[#1A202C]">Hanoi FacePay</strong> proposes an optional facial-recognition payment method that connects to Hanoi’s existing integrated public transport ticketing environment. It is not a replacement for the city’s transport card, QR code, bank-card or e-wallet options. Instead, it explores whether a registered passenger could choose face-based authentication for selected journeys, allowing payment to be verified without presenting a card or phone at every boarding point.
                 </p>
                 <p>
-                  <strong class="text-[#1A202C]">Hanoi FacePay</strong> proposes an optional, opt-in facial-recognition authentication layer integrated directly into Hanoi’s existing ticketing platform. Rather than replacing cards, QR codes, or cashless passes, FacePay allows voluntarily enrolled passengers to complete fare verification hands-free in four stages: one-time consent-based enrolment, live image capture with liveness verification, account matching and fare processing, and immediate fallback to existing payment methods if a scan fails or a passenger opts out.
+                  The project responds to the need for a convenient, inclusive and reliable passenger experience as Hanoi continues to modernise its transport network. This context has changed quickly: in June 2026, Hanoi introduced an integrated electronic ticketing system across its public transport network, with transport cards, bank cards, QR codes and digital options; reporting in July 2026 described coverage across 128 bus routes and two metro lines (DTiNews, 2026; Nhân Dân, 2026). Therefore, the design opportunity is no longer simply to connect separate payment systems. It is to investigate whether an additional, optional authentication method can improve convenience while respecting existing infrastructure, user choice, privacy and accessibility.
+                </p>
+                <p>
+                  The proposed service uses one-time enrolment, consent-based face-template registration, liveness checking, account matching and fare processing. Passengers who do not want facial recognition, cannot use it, or experience a failed scan can continue using existing payment methods.
                 </p>
               </div>
               <div class="pt-1 flex flex-wrap items-center gap-6">
@@ -694,13 +699,34 @@
               `).join('')}
             </div>
 
-            <!-- Group Declaration -->
-            <div class="reveal mt-16 pt-8 border-t border-[#E5E3DE]">
-              <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26] mb-1.5">Team Declaration</div>
-              <h3 class="font-serif-editorial text-base font-bold text-[#1A202C] mb-1.5">Group Declaration &amp; Contributions</h3>
-              <p class="text-sm text-stone-600 leading-relaxed max-w-3xl">
-                The team confirms that this website reflects the work completed by the members of Group Raumania across research, design, prototyping, testing, writing, editing, and project coordination.
-              </p>
+            <!-- Group Declaration & Contributions Table -->
+            <div class="reveal mt-16 pt-10 border-t border-[#E5E3DE] space-y-5">
+              <div>
+                <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26] mb-1.5">Team Declaration</div>
+                <h3 class="font-serif-editorial text-xl font-bold text-[#1A202C] mb-1.5">Group Declaration &amp; Contributions</h3>
+                <p class="text-sm text-stone-600 leading-relaxed max-w-3xl">
+                  The team confirms that the report reflects the work completed by the members listed below.
+                </p>
+              </div>
+              <div class="overflow-x-auto bg-white border border-[#E5E3DE] rounded-[6px]">
+                <table class="academic-table w-full text-left border-collapse text-[14px]">
+                  <thead>
+                    <tr class="bg-[#F3F2EE] border-b border-[#E5E3DE] text-[#1A202C] font-serif-editorial text-xs uppercase tracking-wider">
+                      <th class="font-bold">Group member</th>
+                      <th class="font-bold">Student ID</th>
+                      <th class="font-bold">Project contributions</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[#E5E3DE]">
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C]">Vi Kien Quach (Leader)</td><td class="font-mono text-xs text-stone-600">26688212</td><td>research, prototype, testing, coordination</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C]">Linh Dan Phan</td><td class="font-mono text-xs text-stone-600">26711008</td><td>Discover the content of detailed design and prototype part</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C]">Ngoc Diep Nguyen</td><td class="font-mono text-xs text-stone-600">26710133</td><td>Research design options, passenger journey map and developing prototype</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C]">Van Trung Ho</td><td class="font-mono text-xs text-stone-600">26698249</td><td>Researching background and stakeholder empathy, designing website</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C]">Huynh Nhat Vu Hoang</td><td class="font-mono text-xs text-stone-600">26707430</td><td>Website Content Creator</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C]">Nguyen Duong Quoc Tri</td><td class="font-mono text-xs text-stone-600">26689113</td><td>Editing, Website design</td></tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         </section>
@@ -793,36 +819,19 @@
                   <thead>
                     <tr class="bg-[#F3F2EE] border-b border-[#E5E3DE] text-[#1A202C] font-serif-editorial text-sm">
                       <th class="font-bold w-[26%]">Stakeholder</th>
-                      <th class="font-bold w-[37%]">Needs / concerns</th>
-                      <th class="font-bold w-[37%]">Design implications</th>
+                      <th class="font-bold w-[36%]">Needs / concerns</th>
+                      <th class="font-bold w-[38%]">Design response</th>
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-[#E5E3DE]">
-                    <tr class="hover:bg-[#FAF9F6]">
-                      <td class="font-semibold text-[#1A202C] align-top">Regular commuters &amp; students</td>
-                      <td class="align-top">Fast, hands-free boarding during peak hours without searching for cards or unlocking phones.</td>
-                      <td class="align-top">Optional 1-step biometric scan linked to existing e-ticket/monthly pass accounts with clear confirmation.</td>
-                    </tr>
-                    <tr class="hover:bg-[#FAF9F6]">
-                      <td class="font-semibold text-[#1A202C] align-top">Older, cash-reliant &amp; less digitally confident riders</td>
-                      <td class="align-top">Simple payment options, concession access without complex digital barriers, and zero risk of exclusion.</td>
-                      <td class="align-top">Retain physical cards, QR, bank cards, and staff assistance; never make FacePay mandatory.</td>
-                    </tr>
-                    <tr class="hover:bg-[#FAF9F6]">
-                      <td class="font-semibold text-[#1A202C] align-top">Privacy-conscious passengers</td>
-                      <td class="align-top">Protection of sensitive facial biometric data, informed consent, and clear opt-out/deletion rights.</td>
-                      <td class="align-top">Voluntary opt-in enrolment, encrypted biometric templates, retention limits, and transparent consent controls.</td>
-                    </tr>
-                    <tr class="hover:bg-[#FAF9F6]">
-                      <td class="font-semibold text-[#1A202C] align-top">Bus drivers &amp; station staff</td>
-                      <td class="align-top">Minimal boarding delays, clear error feedback when scans fail, and straightforward fallback procedures.</td>
-                      <td class="align-top">Clear visual/audio prompts, instant fallback to card/QR readers, and brief practical staff training.</td>
-                    </tr>
-                    <tr class="hover:bg-[#FAF9F6]">
-                      <td class="font-semibold text-[#1A202C] align-top">Hanoi transport authority / ticketing operator</td>
-                      <td class="align-top">Fare accuracy, interoperability, accountability, cybersecurity and operational continuity.</td>
-                      <td class="align-top">Use approved interfaces, audit logs, controlled pilot and clear service-level responsibilities.</td>
-                    </tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Passengers / commuters</td><td class="align-top">Fast boarding, clear fares, choice, reliability and accessible alternatives.</td><td class="align-top">Optional face payment; retain card, QR, bank-card and other accepted methods; clear error messages.</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Older passengers and concession users</td><td class="align-top">Simple access to eligible concessions without repeated document checks.</td><td class="align-top">Verify eligibility at enrolment using the authorised process; link concession status to the account; do not require Identity Card/ phone at every trip.</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Passengers with disabilities</td><td class="align-top">Accessible camera placement, adequate time, staff assistance and non-biometric options.</td><td class="align-top">Accessible installation and testing with users; never make face recognition the only route.</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Hanoi transport authority / ticketing operator</td><td class="align-top">Fare accuracy, interoperability, accountability, cybersecurity and operational continuity.</td><td class="align-top">Use approved interfaces, audit logs, controlled pilot and clear service-level responsibilities.</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Bus and metro operators / frontline staff</td><td class="align-top">Short boarding times, easy fault handling, manageable training and minimal disruption.</td><td class="align-top">Simple staff dashboard, fallback procedure, maintenance plan and escalation contacts.</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Banks / e-wallet and payment partners</td><td class="align-top">Accurate settlement, fraud prevention and secure data exchange.</td><td class="align-top">Tokenised account references and payment confirmation through approved systems.</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Technology supplier / system integrator</td><td class="align-top">Clear specifications, support obligations and safe integration.</td><td class="align-top">Procurement requirements, testing criteria, warranty and documented APIs.</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Community and civil-society representatives</td><td class="align-top">Fair access, privacy, transparency and trust.</td><td class="align-top">Public consultation, plain-language notices, opt-in consent and independent review.</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -946,13 +955,13 @@
               <div id="sec-4-2" class="reveal scroll-mt-24 bg-[#F8F7F4] border border-[#E5E3DE] rounded-[6px] p-6 space-y-3">
                 <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9A6B26]">Option 2</div>
                 <h3 class="font-serif-editorial text-[17px] font-bold text-[#1A202C]">Mobile QR / app-based ticket</h3>
-                <p class="text-[14.5px] leading-[1.7] !mb-0">Passengers scan a digital QR ticket via a transport app or e-wallet on the vehicle’s reader, integrating seamlessly with the existing ticketing system. Its local feasibility is demonstrated by Hanoi’s integrated e-ticketing system (Government News, 2026). However, this method relies heavily on smartphone availability, battery life, and smooth scanning.</p>
+                <p class="text-[14.5px] leading-[1.7] !mb-0">Passengers scan a digital QR ticket via a transport app or e-wallet on the vehicle’s reader, integrating seamlessly with the existing ticketing system. Its local feasibility is demonstrated by Hanoi’s integrated e-ticketing system (Báo điện tử chính phủ, 2026). However, this method relies heavily on smartphone availability, battery life, and smooth scanning.</p>
               </div>
 
               <div id="sec-4-3" class="reveal scroll-mt-24 bg-[#F8F7F4] border-2 border-[#9A6B26] rounded-[6px] p-6 space-y-3">
                 <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9A6B26]">Option 3 • Selected</div>
                 <h3 class="font-serif-editorial text-[17px] font-bold text-[#1A202C]">Optional facial-recognition payment</h3>
-                <p class="text-[14.5px] leading-[1.7] !mb-0">Registered passengers board hands-free as an onboard camera verifies their linked facial data to process fares via the ticketing platform. A proven example is the Moscow Metro’s Face Pay system (Moscow Transport, 2021). Despite its convenience, this approach requires strict privacy protection, high recognition accuracy, and backup payment methods.</p>
+                <p class="text-[14.5px] leading-[1.7] !mb-0">Registered passengers board hands-free as an onboard camera verifies their linked facial data to process fares via the ticketing platform. A proven example is the Moscow Metro’s Face Pay system (Mascellino, 2022). Despite its convenience, this approach requires strict privacy protection, high recognition accuracy, and backup payment methods.</p>
               </div>
             </div>
           </div>
@@ -1245,15 +1254,18 @@
                 <thead>
                   <tr class="bg-[#F3F2EE] border-b border-[#E5E3DE] text-[#1A202C] font-serif-editorial text-sm">
                     <th class="font-bold w-[24%]">Test area</th>
-                    <th class="font-bold w-[40%]">Method</th>
-                    <th class="font-bold w-[36%]">Success measure</th>
+                    <th class="font-bold w-[38%]">Method</th>
+                    <th class="font-bold w-[38%]">Measure / evidence</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-[#E5E3DE]">
-                  <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C]">Enrolment usability</td><td>Walk participants through consent and one-time face enrolment without prior coaching.</td><td>Completion rate without needing staff help and clarity of privacy prompts.</td></tr>
-                  <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C]">Boarding speed</td><td>Measure time from approaching the simulated camera to fare confirmation.</td><td>Median authentication and transaction confirmation time compared with card/QR tap.</td></tr>
-                  <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C]">Recognition &amp; fallback</td><td>Simulate poor lighting, face coverings, or mismatched profiles to trigger fallback flow.</td><td>Low false-rejection rate, zero wrong-account charges, and smooth switch to card/QR.</td></tr>
-                  <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C]">Spoof resistance</td><td>Test safe simulated photo/video attacks in a controlled environment.</td><td>Whether the prototype rejects each attempted spoof.</td></tr>
+                  <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Task completion</td><td class="align-top">Ask participants to complete enrolment and a simulated journey.</td><td class="align-top">Completion rate; steps requiring help; participant comments.</td></tr>
+                  <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Speed</td><td class="align-top">Time the scan-to-confirmation interaction in repeated trials.</td><td class="align-top">Median and range of completion time.</td></tr>
+                  <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Recognition / matching</td><td class="align-top">Use a controlled test set with consent and safe test data.</td><td class="align-top">Correct-match rate and false-rejection rate; do not claim production accuracy from a small demo.</td></tr>
+                  <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Spoof resistance</td><td class="align-top">Test safe simulated photo/video attacks in a controlled environment.</td><td class="align-top">Whether the prototype rejects each attempted spoof.</td></tr>
+                  <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Payment logic</td><td class="align-top">Test valid balance, insufficient balance, expired account and concession cases.</td><td class="align-top">Correct approval/rejection and correct fare calculation.</td></tr>
+                  <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Failure recovery</td><td class="align-top">Disable network or simulate camera failure.</td><td class="align-top">Whether the user receives a clear error and can switch to an existing payment method.</td></tr>
+                  <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Accessibility and trust</td><td class="align-top">Seek feedback from different passenger profiles.</td><td class="align-top">Understanding, comfort, perceived fairness and willingness to opt in.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1291,18 +1303,18 @@
                 <table class="academic-table w-full text-left border-collapse text-[14.5px]">
                   <thead>
                     <tr class="bg-[#F3F2EE] border-b border-[#E5E3DE] text-[#1A202C] font-serif-editorial text-sm">
-                      <th class="font-bold w-[16%]">Stage</th>
-                      <th class="font-bold w-[24%]">Phase</th>
-                      <th class="font-bold w-[34%]">Key activities</th>
-                      <th class="font-bold w-[26%]">Decision gate</th>
+                      <th class="font-bold w-[22%]">Stage</th>
+                      <th class="font-bold w-[28%]">Activities</th>
+                      <th class="font-bold w-[27%]">Community / stakeholder involvement</th>
+                      <th class="font-bold w-[23%]">Decision gate</th>
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-[#E5E3DE]">
-                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#9A6B26]">Stage 1</td><td class="font-semibold text-[#1A202C]">Feasibility &amp; Governance</td><td>Confirm API interface with Hanoi transport authority; complete privacy &amp; cybersecurity impact assessment.</td><td>Proceed only if legal, privacy and technical governance are approved.</td></tr>
-                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#9A6B26]">Stage 2</td><td class="font-semibold text-[#1A202C]">Procurement &amp; Lab Validation</td><td>Define transport-grade hardware specs, test accuracy across lighting levels, and obtain competitive quotations.</td><td>Verify performance levels; obtain competitive quotations.</td></tr>
-                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#9A6B26]">Stage 3</td><td class="font-semibold text-[#1A202C]">Integration &amp; Staff Training</td><td>Integrate backend with ticketing platform, install 20 pilot terminals, and train frontline bus/metro staff.</td><td>Confirm end-to-end fare accuracy and fallback readiness.</td></tr>
-                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#9A6B26]">Stage 4</td><td class="font-semibold text-[#1A202C]">Controlled Opt-In Pilot</td><td>Launch voluntary pilot on selected bus routes and metro gates while monitoring KPIs and passenger feedback.</td><td>Meet target boarding speed, uptime and zero-exclusion benchmarks.</td></tr>
-                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#9A6B26]">Stage 5</td><td class="font-semibold text-[#1A202C]">Evaluation &amp; Scale Decision</td><td>Audit lifecycle cost, adoption, and equity outcomes to decide whether to expand or refine.</td><td>Approve revised design, governance and full cost plan.</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#9A6B26] align-top">1. Feasibility and approval</td><td class="align-top">Confirm legal basis, privacy impact, system interface, procurement route and operator responsibilities.</td><td class="align-top">Consult passenger groups, authority, ticketing operators and privacy specialists.</td><td class="align-top">Proceed only if integration and governance are approved.</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#9A6B26] align-top">2. Co-design and procurement</td><td class="align-top">Specify transport-grade equipment, accessibility, security, support and service levels; obtain competitive quotations.</td><td class="align-top">Test reader placement and information materials with passengers and frontline staff.</td><td class="align-top">Approve design, supplier and full cost plan.</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#9A6B26] align-top">3. Controlled pilot</td><td class="align-top">Install a small number of readers at selected bus and metro locations; use test accounts before live use.</td><td class="align-top">Invite opt-in volunteers; provide staff support and alternative payment routes.</td><td class="align-top">Review safety, speed, accuracy, trust and reliability.</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#9A6B26] align-top">4. Evaluation and refinement</td><td class="align-top">Analyse transaction logs, complaints, failures, maintenance and user feedback.</td><td class="align-top">Publish a plain-language pilot summary and gather community feedback.</td><td class="align-top">Modify, pause or stop based on evidence.</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#9A6B26] align-top">5. Scale-up decision</td><td class="align-top">Expand only if the pilot meets agreed performance, privacy, accessibility and cost thresholds.</td><td class="align-top">Consult affected operators and communities before expansion.</td><td class="align-top">Approve a separately cost deployment plan.</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -1349,21 +1361,24 @@
             </div>
 
             <div class="reveal space-y-5">
-              <p>A complete city-wide cost cannot be responsibly calculated until the authority confirms the number and type of boarding points, required transport-grade specifications, interface charges, data-centre requirements and procurement model. The figures below are reference prices for related face-recognition/access-control equipment in Vietnam. They are indicative market references, not quotations for certified public-transport equipment.</p>
+              <p>A complete city-wide cost cannot be responsibly calculated until the authority confirms the number and type of boarding points, required transport-grade specifications, interface charges, data-centre requirements and procurement model. The figures below are reference prices for related face-recognition/access-control equipment in Vietnam (Tân Phát, n.d.). They are indicative market references, not quotations for certified public-transport equipment.</p>
 
               <div class="overflow-x-auto bg-white border border-[#E5E3DE] rounded-[6px]">
                 <table class="academic-table w-full text-left border-collapse text-[14.5px]">
                   <thead>
                     <tr class="bg-[#F3F2EE] border-b border-[#E5E3DE] text-[#1A202C] font-serif-editorial text-sm">
-                      <th class="font-bold w-[30%]">Cost component (20-terminal pilot)</th>
-                      <th class="font-bold">Scope / Description</th>
-                      <th class="font-bold text-right w-[22%]">Indicative cost (USD)</th>
+                      <th class="font-bold w-[28%]">Cost item</th>
+                      <th class="font-bold">Why do we need this?</th>
+                      <th class="font-bold text-right w-[22%]">Estimate cost (USD)</th>
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-[#E5E3DE]">
-                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C]">Facial-recognition terminals (20 units)</td><td>Indicative reference hardware for pilot bus doors and metro gates (Tân Phát, n.d.).</td><td class="text-right font-semibold text-[#1A202C]">$8,000</td></tr>
-                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C]">Installation, mounting &amp; signage</td><td>Onboard/station mounting hardware, wiring, connectivity setup, and passenger signage.</td><td class="text-right font-semibold text-[#1A202C]">$3,000</td></tr>
-                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C]">Backend development and integration</td><td>• Receive facial-recognition results from the terminals.<br>• Verify the passenger’s identity through an authorized identity-verification process.</td><td class="text-right font-semibold text-[#1A202C]">$25,000</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Face-recognition terminal</td><td class="align-top">These are the devices that scan passengers’ faces when they approach the gates. Each terminal includes or is assumed to include the necessary camera and facial-recognition reader.</td><td class="text-right font-semibold text-[#1A202C] align-top">$8,000</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Station retrofitting and network infrastructure</td><td class="align-top">Mounting brackets to attach terminals to existing gates; electrical and network cabling; network switches to connect terminals to the backend system; installation materials and basic infrastructure adjustments.</td><td class="text-right font-semibold text-[#1A202C] align-top">$3,000</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Backend development and integration</td><td class="align-top">Receive facial-recognition results from the terminals; verify the passenger’s identity through an authorized identity-verification process; check the passenger’s linked payment account or travel entitlement; confirm the fare and process the payment; record the transaction so the system can manage passenger journeys and payments.</td><td class="text-right font-semibold text-[#1A202C] align-top">$25,000</td></tr>
+                    <tr class="bg-[#F3F2EE] font-bold text-[#1A202C] border-t-2 border-[#D6D3D1]"><td class="font-serif-editorial">TOTAL (Initial Pilot CapEx)</td><td></td><td class="text-right text-[#9A6B26] text-base">$36,000</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Annual (OpEx)</td><td class="align-top">Cloud/server hosting, software licensing, security patches, hardware maintenance (~10–15% of hardware CapEx/yr)</td><td class="text-right font-semibold text-[#1A202C] align-top whitespace-nowrap">$8,000 - $12,000</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">End of life (5+ years)</td><td class="align-top">Secure cryptographic wipe of terminal storage &amp; certified e-waste recycling/disposal</td><td class="text-right font-semibold text-[#1A202C] align-top whitespace-nowrap">$500 - $1,500</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -1652,37 +1667,59 @@
     /* ======================== 9. REFERENCES ======================== */
     function viewReferences(pageObj) {
       const refs = [
-        { text: 'Alessandro Mascellino. (2022, November 3). Moscow Metro biometric payment system marks usage milestones, anniversary.', url: 'https://www.biometricupdate.com/202211/moscow-metro-biometric-payment-system-marks-usage-milestones-anniversary' },
         { text: 'Báo Điện tử Chính phủ. (2026, June 25). Hà Nội chính thức vận hành hệ thống vé điện tử liên thông giao thông công cộng [Hanoi officially operates the integrated e-ticket system for public transport].', url: 'https://thanglong.baochinhphu.vn/ha-noi-chinh-thuc-van-hanh-he-thong-ve-dien-tu-lien-thong-giao-thong-cong-cong-103260625094945069.htm' },
         { text: 'DTiNews. (2019, August 27). Hundreds of old people queue to get free bus pass.', url: 'https://dtinews.dantri.com.vn/vietnam-today/hundreds-of-old-people-queue-to-get-free-bus-pass-20190827082609500.htm' },
-        { text: 'DTiNews. (2026, July 5). Hanoi issues chip-enabled transport cards for free bus users.', url: 'https://dtinews.dantri.com.vn/vietnam-today/hanoi-issues-chip-enabled-transport-cards-for-free-bus-users-20260705171322861.htm' },
+        { text: 'DTiNews. (2026a, July 5). Hanoi issues chip-enabled transport cards for free bus users.', url: 'https://dtinews.dantri.com.vn/vietnam-today/hanoi-issues-chip-enabled-transport-cards-for-free-bus-users-20260705171322861.htm' },
         { text: 'DTiNews. (2026b, June 24). Hanoi launches an integrated e-ticket system for public transport.', url: 'https://dtinews.dantri.com.vn/vietnam-today/hanoi-launches-integrated-e-ticket-system-for-public-transport-20260624150234875.htm' },
-        { text: 'Hoang, V. C. (2026). Cash, code, and congestion: A case study on MaaS adoption barriers and policy implications in Hanoi. Case Studies on Transport Policy, 23, Article 101643.', url: 'https://doi.org/10.1016/j.cstp.2025.101643' },
         { text: 'IQAir. (2026). 2025 world air quality report.', url: 'https://www.iqair.com/world-air-quality-report' },
         { text: 'Kim Anh. (2026, July 2). Ha Noi ends paper monthly bus passes from July 1. Viet Nam Government Portal.', url: 'https://hanoicapital.chinhphu.vn/english/ha-noi-ends-paper-monthly-bus-passes-from-july-1-110260702094724856.htm' },
-        { text: 'Maritime Bank. (2026, April 29). Pay for public transport fares with your MSB NAPAS card.', url: 'https://www.msb.com.vn/en/about-us/news-events/msb-news/pay-for-public-transport-fares-with-your-msb-napas-card/' },
+        { text: 'Maritime Bank [MSB]. (2026, April 29). Pay for public transport fares with your MSB NAPAS card.', url: 'https://www.msb.com.vn/en/about-us/news-events/msb-news/pay-for-public-transport-fares-with-your-msb-napas-card/' },
+        { text: 'Mascellino, A. (2022, November 3). Moscow Metro biometric payment system marks usage milestones, anniversary. Biometric Update.', url: 'https://www.biometricupdate.com/202211/moscow-metro-biometric-payment-system-marks-usage-milestones-anniversary' },
         { text: 'Minh Tuệ. (2026, July 1). Ngày đầu miễn phí xe buýt trong vành đai 1, hành khách phản ánh vẫn bị trừ tiền [On the first day of free buses within Ring Road 1, passengers say they were still charged]. VTC News.', url: 'https://vtcnews.vn/ngay-dau-mien-phi-xe-buyt-trong-vanh-dai-1-hanh-khach-phan-anh-van-bi-tru-tien-ar1026726.html' },
         { text: 'Nhân Dân. (2026, July 14). Ha Noi marks a new step in building a smart transport ecosystem.', url: 'https://en.nhandan.vn/ha-noi-marks-new-step-in-building-a-smart-transport-ecosystem-post164353.html' },
         { text: 'Tân Phát. (n.d.). Máy chấm công nhận dạng khuôn mặt [Facial recognition time-attendance devices].', url: 'https://tanphat.com.vn/cham-cong-nhan-dang-khuon-mat.html' }
+      ];
+
+      const imgRefs = [
+        { text: 'Global Times. (2020, February 19). China’s first facial recognition thermometers installed on buses.', url: 'https://www.globaltimes.cn/content/1180079.shtml' },
+        { text: 'Gray, S. (2023, July 23). Person passing through ticket gates at a London railway station [Photograph]. Unsplash.', url: 'https://unsplash.com/photos/a-man-standing-in-front-of-a-row-of-parking-meters-rMPEkeEp-ns' },
+        { text: 'Luu, M. (n.d.). Gray high-rise buildings under gray clouds during golden hour [Photograph]. Unsplash.', url: 'https://unsplash.com/photos/gray-high-rise-buildings-under-gray-clouds-during-golden-hour-XZHK8gR1xh4' },
+        { text: 'Nguyen, P. N. A. (2024). A bus with people on it at night [Photograph]. Unsplash.', url: 'https://unsplash.com/photos/ENnybiOp33g' },
+        { text: 'Nguyen, Q. V. (2023). Overground metro station in Hanoi, Vietnam [Photograph]. Pexels.', url: 'https://www.pexels.com/photo/overground-metro-station-in-hanoi-vietnam-17703402/' },
+        { text: 'Williams, S. (2018). People riding motorcycles and bicycles on street during daytime [Photograph]. Unsplash.', url: 'https://unsplash.com/photos/0IDa0OQIgNo' }
       ];
 
       return `
         ${renderSubPageBanner(pageObj, 'References (APA 7th)')}
 
         <article class="bg-white py-16 sm:py-20 px-6 sm:px-10">
-          <div class="max-w-[840px] mx-auto editorial-body space-y-8">
-            <div class="reveal pb-4 border-b border-[#E5E3DE]">
-              <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26] mb-1.5">Bibliography</div>
-              <h2 class="font-serif-editorial text-2xl font-bold text-[#1A202C]">References (APA 7th Edition)</h2>
+          <div class="max-w-[840px] mx-auto editorial-body space-y-12">
+            <div class="space-y-8">
+              <div class="reveal pb-4 border-b border-[#E5E3DE]">
+                <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26] mb-1.5">Bibliography</div>
+                <h2 class="font-serif-editorial text-2xl font-bold text-[#1A202C]">References (APA 7th)</h2>
+              </div>
+
+              <div class="space-y-5 text-[15px] leading-[1.75]">
+                ${refs.map(r => `
+                  <p class="reveal apa-ref">
+                    ${r.text}
+                    <a href="${r.url}" target="_blank" rel="noopener" class="text-[#9A6B26] underline underline-offset-3 break-all hover:opacity-75">${r.url}</a>
+                  </p>
+                `).join('')}
+              </div>
             </div>
 
-            <div class="space-y-5 text-[15px] leading-[1.75]">
-              ${refs.map(r => `
-                <p class="reveal apa-ref">
-                  ${r.text}
-                  <a href="${r.url}" target="_blank" rel="noopener" class="text-[#9A6B26] underline underline-offset-3 break-all hover:opacity-75">${r.url}</a>
-                </p>
-              `).join('')}
+            <div class="space-y-6 pt-4 border-t border-[#E5E3DE]">
+              <h3 class="reveal font-serif-editorial text-xl font-bold text-[#1A202C]">Images</h3>
+              <div class="space-y-4 text-[15px] leading-[1.75]">
+                ${imgRefs.map(r => `
+                  <p class="reveal apa-ref">
+                    ${r.text}
+                    <a href="${r.url}" target="_blank" rel="noopener" class="text-[#9A6B26] underline underline-offset-3 break-all hover:opacity-75">${r.url}</a>
+                  </p>
+                `).join('')}
+              </div>
             </div>
 
             ${renderPrevNext('references')}
@@ -1695,14 +1732,15 @@
     function viewAppendices(pageObj) {
       if (pageObj.id === 'appendices') {
         return `
-          ${renderSubPageBanner(pageObj, 'Appendices')}
+          ${renderSubPageBanner(pageObj, 'Appendices & Supporting Documentation')}
           <article class="bg-white py-16 sm:py-20 px-6 sm:px-10">
-            <div class="max-w-[840px] mx-auto editorial-body space-y-8">
-              <div class="reveal grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="max-w-[960px] mx-auto editorial-body space-y-8">
+              <div class="reveal grid grid-cols-1 sm:grid-cols-2 gap-6">
                 ${[
-                  { id: 'appendix-1', num: 'Appendix 1', title: 'Meeting Minutes', desc: 'Group Raumania weekly meeting records, decisions, and task tracking.' },
-                  { id: 'appendix-2', num: 'Appendix 2', title: 'Prototype', desc: 'Supplementary prototype documentation, screenshots, and test evidence.' },
-                  { id: 'appendix-3', num: 'Appendix 3', title: 'Prompt Log', desc: 'AI assistance log and prompt documentation supporting project work.' }
+                  { id: 'appendix-1', num: 'Appendix 1', title: 'Group Charter', desc: 'Group Raumania Charter 2026.docx — team roles, communication agreements, and collaboration guidelines.' },
+                  { id: 'appendix-2', num: 'Appendix 2', title: 'Prototype', desc: 'Live web prototype, walkthrough video (FaceID_Video_Raumania.mp4), and core interface screen documentation.' },
+                  { id: 'appendix-3', num: 'Appendix 3', title: 'Meeting Minutes', desc: 'Five recorded team meetings (29/10/2026 – 12/9/2026) tracking decisions and action items.' },
+                  { id: 'appendix-4', num: 'Appendix 4', title: 'AI Use Statement & Prompt Log', desc: 'Statement on generative AI support (ChatGPT & Antigravity Gemini) and full prompt-use log.' }
                 ].map(a => `
                   <button onclick="navigate('${a.id}')" class="process-index-card bg-[#F8F7F4] rounded-[4px] p-6 text-left flex flex-col justify-between cursor-pointer group">
                     <div>
@@ -1720,18 +1758,132 @@
         `;
       }
 
-      return `
-        ${renderSubPageBanner(pageObj, pageObj.title)}
-        <article class="bg-white py-16 sm:py-20 px-6 sm:px-10">
-          <div class="max-w-[840px] mx-auto editorial-body">
-            <div class="reveal bg-[#F8F7F4] border border-[#E5E3DE] rounded-[6px] p-8 space-y-2.5">
-              <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26]">Appendix Document</div>
-              <h2 class="font-serif-editorial text-xl font-bold text-[#1A202C]">${pageObj.title}</h2>
-              <p class="text-stone-600 text-[15.5px] !mb-0">
-                Supporting appendix materials for Group Raumania will be attached here as finalised.
-              </p>
+      if (pageObj.id === 'appendix-1') {
+        return `
+          ${renderSubPageBanner(pageObj, 'Appendix 1: Group Charter')}
+          <article class="bg-white py-16 sm:py-20 px-6 sm:px-10">
+            <div class="max-w-[840px] mx-auto editorial-body space-y-6">
+              <div class="reveal bg-[#F8F7F4] border border-[#E5E3DE] rounded-[6px] p-8 space-y-3">
+                <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26]">Supporting Document</div>
+                <h2 class="font-serif-editorial text-xl font-bold text-[#1A202C]">Group Raumania Charter 2026.docx</h2>
+                <p class="text-stone-600 text-[15px] !mb-0">Formal group charter establishing team roles, decision-making agreements, communication channels, and workload allocation across all six members of Group Raumania.</p>
+              </div>
+              ${renderPrevNext('appendix-1')}
             </div>
-            ${renderPrevNext(pageObj.id)}
+          </article>
+        `;
+      }
+
+      if (pageObj.id === 'appendix-2') {
+        return `
+          ${renderSubPageBanner(pageObj, 'Appendix 2: Prototype')}
+          <article class="bg-white py-16 sm:py-20 px-6 sm:px-10">
+            <div class="max-w-[840px] mx-auto editorial-body space-y-8">
+              <div class="reveal bg-[#F8F7F4] border border-[#E5E3DE] rounded-[6px] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9A6B26] mb-1">Live Web Prototype</div>
+                  <div class="font-serif-editorial font-bold text-[#1A202C]">https://hovtrung20052008-bot.github.io/faceid-raumanian-demo/</div>
+                  <div class="text-xs text-stone-500 mt-1">Walkthrough Video: FaceID_Video_Raumania.mp4</div>
+                </div>
+                <a href="https://hovtrung20052008-bot.github.io/faceid-raumanian-demo/" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] bg-[#9A6B26] hover:bg-[#B45309] text-white text-sm font-semibold transition">Open Demo ↗</a>
+              </div>
+
+              <div class="reveal grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-[#F8F7F4] border border-[#E5E3DE] rounded-[6px] p-5 space-y-2">
+                  <div class="text-xs font-bold uppercase tracking-wider text-[#9A6B26]">Screen 1 • Enrolment</div>
+                  <p class="text-sm !mb-0">Consent-based enrolment interface requiring explicit user opt-in before simulated template capture.</p>
+                </div>
+                <div class="bg-[#F8F7F4] border border-[#E5E3DE] rounded-[6px] p-5 space-y-2">
+                  <div class="text-xs font-bold uppercase tracking-wider text-[#9A6B26]">Screen 2 • Scan &amp; Fare</div>
+                  <p class="text-sm !mb-0">Simulated webcam capture, account match, and fare confirmation screen.</p>
+                </div>
+                <div class="bg-[#F8F7F4] border border-[#E5E3DE] rounded-[6px] p-5 space-y-2">
+                  <div class="text-xs font-bold uppercase tracking-wider text-[#9A6B26]">Screen 3 • Fallback</div>
+                  <p class="text-sm !mb-0">Failed-scan notification directing passengers to existing non-biometric payment methods.</p>
+                </div>
+              </div>
+              ${renderPrevNext('appendix-2')}
+            </div>
+          </article>
+        `;
+      }
+
+      if (pageObj.id === 'appendix-3') {
+        const meetings = [
+          ['Meeting 1\n29/10/2026', 'All 6 members', 'Finalised group charter, selected Hanoi Integrated Payment System design area, drafted initial How Might We statement.', 'Complete background scoping on Hanoi e-ticketing'],
+          ['Meeting 2\n25/11/2026', 'All 6 members', 'Reviewed June/July 2026 Hanoi e-ticketing launch; reframed Hanoi FacePay as an optional layer rather than a replacement; agreed on 6 design criteria.', 'Draft stakeholder matrix & 3 design options.'],
+          ['Meeting 3\n27/11/2026', 'All 6 members', 'Completed weighted decision matrix screening; selected Option 3 (optional FacePay + retained card/QR fallback); scoped non-production prototype.', 'Build html mock-up prototype; verify Vietnam privacy law.'],
+          ['Meeting 4\n2/12/2026', 'All 6 members', 'Reviewed prototype; finalised 20-terminal pilot BOM and costings.', 'Compile full report, verify APA 7th references, and assemble Google Sites'],
+          ['Meeting 5\n12/9/2026', 'All 6 members', 'Conducted cohesive proofreading pass, word-count audit (<4,000 words), and Google Sites link/visual QA before submission.', 'Final upload of prototype photos and AI prompt screenshots']
+        ];
+
+        return `
+          ${renderSubPageBanner(pageObj, 'Appendix 3: Meeting Minutes')}
+          <article class="bg-white py-16 sm:py-20 px-6 sm:px-10">
+            <div class="max-w-[960px] mx-auto editorial-body space-y-8">
+              <div class="reveal overflow-x-auto bg-white border border-[#E5E3DE] rounded-[6px]">
+                <table class="academic-table w-full text-left border-collapse text-[14px]">
+                  <thead>
+                    <tr class="bg-[#F3F2EE] border-b border-[#E5E3DE] text-[#1A202C] font-serif-editorial text-xs uppercase tracking-wider">
+                      <th class="font-bold w-[16%]">Meeting date</th>
+                      <th class="font-bold w-[14%]">Attendees</th>
+                      <th class="font-bold w-[42%]">Decisions made</th>
+                      <th class="font-bold w-[28%]">Actions / owner / due date</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[#E5E3DE]">
+                    ${meetings.map(([d, a, dec, act]) => `
+                      <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#9A6B26] align-top whitespace-pre-line">${d}</td><td class="align-top text-stone-700">${a}</td><td class="align-top">${dec}</td><td class="align-top text-stone-600">${act}</td></tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+              ${renderPrevNext('appendix-3')}
+            </div>
+          </article>
+        `;
+      }
+
+      /* Appendix 4: AI use statement and prompt log */
+      const prompts = [
+        ['1 December 2026', 'ChatGPT', 'Create an editable Word version of the EWB/CITP Task 3 website report using the supplied website template and rubric, based on the Hanoi FacePay project context.', 'Used to create a structured first draft. The team must verify, edit and add evidence; include screenshot of prompt and output.'],
+        ['7 December 2026', 'ChatGPT', 'Refine the staged implementation plan, including activities, stakeholder involvement, decision gates, training, evaluation indicators and ownership responsibilities.', 'Used to improve the clarity and organisation of the implementation section.'],
+        ['9 December 2026', 'ChatGPT', 'Develop a passenger journey map based on the provided six journey stages, showing passenger experiences, pain points and design responses.', 'Used to organise the passenger journey and prepare content for a visual journey map.'],
+        ['10 December 2026', 'ChatGPT', 'Explain who should fund Hanoi FacePay and how the project could be promoted to different passenger groups.', 'Used to develop the proposed funding responsibilities and public engagement strategies.'],
+        ['10 December 2026', 'Antigravity (Gemini)', 'Review the Design Selection and Justification to evaluate three options.', 'Used to assess three options and shorten the content of three options.'],
+        ['10 December 2026', 'Antigravity (Gemini)', 'Review the attached file and find the appropriate information for the prototype.', 'Used as reference for finding information about the prototype part.'],
+        ['11 December 2026', 'Antigravity (Gemini)', 'Review the final Hanoi FacePay website report, identify weaknesses and suggest improvements based on the report content.', 'Used as a final review checklist to identify missing evidence, inconsistencies and areas requiring correction.']
+      ];
+
+      return `
+        ${renderSubPageBanner(pageObj, 'Appendix 4: AI Use Statement & Prompt Log')}
+        <article class="bg-white py-16 sm:py-20 px-6 sm:px-10">
+          <div class="max-w-[960px] mx-auto editorial-body space-y-10">
+            <div class="reveal bg-[#F8F7F4] border-l-[3.5px] border-[#9A6B26] rounded-r-[6px] p-6 sm:p-8 space-y-3">
+              <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26]">AI Use Statement</div>
+              <p>Generative AI (ChatGPT) was used as a supporting tool during the development of the Hanoi FacePay project. Its main purpose was to assist the team in improving the organisation, clarity and presentation of the website report.</p>
+              <p class="!mb-0">AI was used to refine written content, develop explanations of the proposed solution, organise implementation ideas and review the report for areas requiring further improvement. It served as a drafting and review assistant rather than replacing the team’s research, discussions or design decisions.</p>
+            </div>
+
+            <div class="reveal overflow-x-auto bg-white border border-[#E5E3DE] rounded-[6px]">
+              <table class="academic-table w-full text-left border-collapse text-[14px]">
+                <thead>
+                  <tr class="bg-[#F3F2EE] border-b border-[#E5E3DE] text-[#1A202C] font-serif-editorial text-xs uppercase tracking-wider">
+                    <th class="font-bold w-[16%]">Date</th>
+                    <th class="font-bold w-[16%]">Tool</th>
+                    <th class="font-bold w-[36%]">Prompt / purpose</th>
+                    <th class="font-bold w-[32%]">How output was used / checked</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#E5E3DE]">
+                  ${prompts.map(([dt, tl, pr, us]) => `
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#9A6B26] align-top whitespace-nowrap">${dt}</td><td class="font-semibold text-[#1A202C] align-top">${tl}</td><td class="align-top">${pr}</td><td class="align-top text-stone-600">${us}</td></tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+
+            ${renderPrevNext('appendix-4')}
           </div>
         </article>
       `;
