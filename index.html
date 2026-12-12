@@ -430,8 +430,26 @@
   </div>
 
   <script>
-    const HERO_PHOTO = "./assets/images/hanoi-old-quarter.jpg";
+    const HERO_PHOTO = "./assets/images/doc/doc-01.jpg";
     const COMMUTER_PHOTO = "./assets/images/hanoi-metro-line2a.jpg";
+
+    const PAGE_BANNERS = {
+      'home': './assets/images/doc/doc-01.jpg',
+      'project-details': './assets/images/banners/banner-project-bus.jpg',
+      'problem-criteria': './assets/images/banners/banner-project-bus.jpg',
+      'design-options': './assets/images/banners/banner-design-metro.jpg',
+      'detailed-design': './assets/images/banners/banner-design-metro.jpg',
+      'prototyping': './assets/images/banners/banner-design-metro.jpg',
+      'implementation-costs': './assets/images/banners/banner-implement-station.jpg',
+      'other-recommendations': './assets/images/banners/banner-implement-station.jpg',
+      'references': './assets/images/banners/banner-implement-station.jpg',
+      'appendices': './assets/images/banners/banner-implement-station.jpg',
+      'appendix-1': './assets/images/banners/banner-implement-station.jpg',
+      'appendix-2': './assets/images/banners/banner-design-metro.jpg',
+      'appendix-3': './assets/images/banners/banner-implement-station.jpg',
+      'appendix-4': './assets/images/banners/banner-implement-station.jpg',
+      'contact': './assets/images/banners/banner-implement-station.jpg'
+    };
 
     const DOC_IMAGES = [
       { id: 1, cat: 'context', src: './assets/images/doc/doc-01.jpg', title: 'Cover — Hanoi Integrated Payment System', desc: 'Report cover visual representing Hanoi’s modernised public transport payment ecosystem.' },
@@ -705,11 +723,12 @@
       }
       crumbs.push(`<span class="opacity-50 mx-2">/</span>`);
       crumbs.push(`<span class="text-white">${pageObj.title}</span>`);
+      const bannerBg = PAGE_BANNERS[pageObj.id] || HERO_PHOTO;
 
       return `
         <section class="hero-sub-height relative overflow-hidden pt-20 pb-10 px-6 flex flex-col items-center justify-center text-center">
           <div id="hero-parallax-wrap" class="absolute inset-0 pointer-events-none">
-            <img src="${HERO_PHOTO}" alt="Hanoi Old Quarter street" class="hero-bg-layer" />
+            <img src="${bannerBg}" alt="${pageObj.title}" class="hero-bg-layer" />
           </div>
           <div class="hero-amber-overlay absolute inset-0 pointer-events-none"></div>
           <div class="relative z-10 max-w-[840px] w-full flex flex-col items-center">
@@ -1006,11 +1025,22 @@
               <h2 class="font-serif-editorial text-2xl sm:text-[26px] font-bold text-[#1A202C]"><span class="section-num">1.</span>Project details</h2>
             </div>
 
-            <div id="sec-1-1" class="reveal scroll-mt-24 space-y-4">
+            <div id="sec-1-1" class="reveal scroll-mt-24 space-y-5">
               <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]"><span class="section-num">1.1</span>Context and project selection</h3>
-              <p>Our group, Raumania, selected Design Brief Topic 3, an integrated payment system for public transport, from the Challenge brief for Hanoi, in support of Topic 2, increasing the use of public transport.</p>
-              <p>The project focuses on the passenger payment experience across Hanoi’s public transport network, particularly buses and urban rail. Public transport is an important part of a more accessible and lower-emission urban mobility system. However, a payment method only improves the passenger experience if it is quick, understandable, dependable and available to people with different levels of digital access.</p>
-              <p>Hanoi’s electronic ticketing environment has developed since the project was first scoped. The city introduced an integrated electronic ticketing system in June 2026, supporting multiple payment channels across public transport. Passengers can use transport cards, bank cards, QR codes and digital payment options; age-based and other concession arrangements are also supported (DTiNews, 2026; Kim Anh, 2026).</p>
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                <div class="md:col-span-7 space-y-4">
+                  <p>Our group, Raumania, selected Design Brief Topic 3, an integrated payment system for public transport, from the Challenge brief for Hanoi, in support of Topic 2, increasing the use of public transport.</p>
+                  <p>The project focuses on the passenger payment experience across Hanoi’s public transport network, particularly buses and urban rail. Public transport is an important part of a more accessible and lower-emission urban mobility system. However, a payment method only improves the passenger experience if it is quick, understandable, dependable and available to people with different levels of digital access.</p>
+                  <p class="!mb-0">Hanoi’s electronic ticketing environment has developed since the project was first scoped. The city introduced an integrated electronic ticketing system in June 2026, supporting multiple payment channels across public transport. Passengers can use transport cards, bank cards, QR codes and digital payment options; age-based and other concession arrangements are also supported (DTiNews, 2026; Kim Anh, 2026).</p>
+                </div>
+                <figure class="md:col-span-5 m-0">
+                  <div onclick="openLightbox('./assets/images/doc/doc-02.jpg', '1. Project Details — Hanoi public transport boarding context')" class="editorial-photo-wrap" title="Click to inspect">
+                    <img src="./assets/images/doc/doc-02.jpg" alt="1. Project Details — Public transport context" class="w-full h-auto aspect-[4/3] object-cover block" />
+                    <span class="photo-zoom-hint absolute bottom-2.5 right-2.5 bg-stone-900/75 text-white text-[10px] tracking-wider uppercase px-2 py-0.5 rounded">Inspect ⤢</span>
+                  </div>
+                  <figcaption class="mt-2 text-[12px] italic text-stone-500">Figure 1.1 — Public transport boarding and payment context.</figcaption>
+                </figure>
+              </div>
             </div>
 
             <hr class="border-[#EFECE6]" />
@@ -1034,8 +1064,15 @@
               <h2 class="font-serif-editorial text-2xl sm:text-[26px] font-bold text-[#1A202C]"><span class="section-num">2.</span>Background and stakeholder empathy</h2>
             </div>
 
-            <div id="sec-2-1" class="reveal scroll-mt-24 space-y-4">
+            <div id="sec-2-1" class="reveal scroll-mt-24 space-y-5">
               <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]"><span class="section-num">2.1</span>Transport and payment context</h3>
+              <figure class="m-0">
+                <div onclick="openLightbox('./assets/images/doc/doc-03.jpg', '2. Background and stakeholder empathy — Hanoi public transport network')" class="editorial-photo-wrap" title="Click to inspect">
+                  <img src="./assets/images/doc/doc-03.jpg" alt="2. Background and stakeholder empathy" class="w-full max-h-[300px] object-cover block" />
+                  <span class="photo-zoom-hint absolute bottom-2.5 right-2.5 bg-stone-900/75 text-white text-[10px] tracking-wider uppercase px-2 py-0.5 rounded">Inspect ⤢</span>
+                </div>
+                <figcaption class="mt-2 text-[12px] italic text-stone-500">Figure 2.1 — Hanoi urban mobility and integrated e-ticketing environment.</figcaption>
+              </figure>
               <p>The transition to integrated electronic ticketing provides a foundation for Hanoi FacePay. In June 2026, Hanoi’s integrated ticket system was reported to support transport cards, bank cards, QR codes and digital cards across the public transport network (DTiNews, 2026). A July 2026 report stated that the system covered 128 bus routes and the city’s two metro lines, allowing passengers to travel across modes using a shared ticketing environment (Nhân Dân, 2026). This progress should be recognised: Hanoi FacePay is an extension proposal that would need to interoperate with this environment.</p>
             </div>
 
@@ -1197,19 +1234,28 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div id="sec-4-1" class="reveal scroll-mt-24 bg-[#F8F7F4] border border-[#E5E3DE] rounded-[6px] p-6 space-y-3">
+              <div id="sec-4-1" class="reveal scroll-mt-24 bg-[#F8F7F4] border border-[#E5E3DE] rounded-[6px] p-5 space-y-3.5 flex flex-col">
+                <div onclick="openLightbox('./assets/images/doc/doc-04.jpg', '4.1 Option 1 — Physical contactless transit card')" class="editorial-photo-wrap" title="Click to inspect">
+                  <img src="./assets/images/doc/doc-04.jpg" alt="4.1 Option 1 — Physical contactless transit card" class="w-full aspect-[16/10] object-cover block" />
+                </div>
                 <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9A6B26]">Option 1</div>
                 <h3 class="font-serif-editorial text-[17px] font-bold text-[#1A202C]">Physical contactless transit card</h3>
                 <p class="text-[14.5px] leading-[1.7] !mb-0">Passengers tap a contactless bank card (e.g., NAPAS) on the vehicle’s reader to pay directly through the existing ticketing platform, eliminating separate transit cards and manual top-ups. This has been successfully deployed for bus and metro fares in Hanoi and Ho Chi Minh City (Maritime Bank [MSB], 2026). However, it still requires passengers to carry a physical card.</p>
               </div>
 
-              <div id="sec-4-2" class="reveal scroll-mt-24 bg-[#F8F7F4] border border-[#E5E3DE] rounded-[6px] p-6 space-y-3">
+              <div id="sec-4-2" class="reveal scroll-mt-24 bg-[#F8F7F4] border border-[#E5E3DE] rounded-[6px] p-5 space-y-3.5 flex flex-col">
+                <div onclick="openLightbox('./assets/images/doc/doc-05.jpg', '4.2 Option 2 — Mobile QR / app-based ticket')" class="editorial-photo-wrap" title="Click to inspect">
+                  <img src="./assets/images/doc/doc-05.jpg" alt="4.2 Option 2 — Mobile QR / app-based ticket" class="w-full aspect-[16/10] object-cover block" />
+                </div>
                 <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9A6B26]">Option 2</div>
                 <h3 class="font-serif-editorial text-[17px] font-bold text-[#1A202C]">Mobile QR / app-based ticket</h3>
                 <p class="text-[14.5px] leading-[1.7] !mb-0">Passengers scan a digital QR ticket via a transport app or e-wallet on the vehicle’s reader, integrating seamlessly with the existing ticketing system. Its local feasibility is demonstrated by Hanoi’s integrated e-ticketing system (Báo điện tử chính phủ, 2026). However, this method relies heavily on smartphone availability, battery life, and smooth scanning.</p>
               </div>
 
-              <div id="sec-4-3" class="reveal scroll-mt-24 bg-[#F8F7F4] border-2 border-[#9A6B26] rounded-[6px] p-6 space-y-3">
+              <div id="sec-4-3" class="reveal scroll-mt-24 bg-[#F8F7F4] border-2 border-[#9A6B26] rounded-[6px] p-5 space-y-3.5 flex flex-col">
+                <div onclick="openLightbox('./assets/images/doc/doc-06.jpg', '4.3 Option 3 — Optional facial-recognition payment')" class="editorial-photo-wrap" title="Click to inspect">
+                  <img src="./assets/images/doc/doc-06.jpg" alt="4.3 Option 3 — Optional facial-recognition payment" class="w-full aspect-[16/10] object-cover block" />
+                </div>
                 <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9A6B26]">Option 3 • Selected</div>
                 <h3 class="font-serif-editorial text-[17px] font-bold text-[#1A202C]">Optional facial-recognition payment</h3>
                 <p class="text-[14.5px] leading-[1.7] !mb-0">Registered passengers board hands-free as an onboard camera verifies their linked facial data to process fares via the ticketing platform. A proven example is the Moscow Metro’s Face Pay system (Mascellino, 2022). Despite its convenience, this approach requires strict privacy protection, high recognition accuracy, and backup payment methods.</p>
@@ -1879,10 +1925,21 @@
 
             <hr class="border-[#EFECE6]" />
 
-            <div id="sec-9-2" class="reveal scroll-mt-24 max-w-[840px] space-y-4">
+            <div id="sec-9-2" class="reveal scroll-mt-24 max-w-[960px] space-y-5">
               <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]"><span class="section-num">9.2</span>Environmental and social considerations</h3>
-              <p>Hanoi FacePay does not directly reduce vehicle emissions. Its possible contribution is indirect: if a more convenient public transport experience supports greater public transport use, it may complement wider policies that reduce reliance on private vehicles. Hanoi’s air-quality challenge is significant: the 2025 World Air Quality Report recorded an annual average PM2.5 concentration of 45.9 μg/m³ for Hanoi (IQAir, 2026). The project should therefore be positioned as a small service-design improvement within a much broader sustainable-mobility strategy, not as a standalone air-pollution solution.</p>
-              <p>Social acceptance is equally important. Some commuters may welcome hands-free payment; others may reject biometric processing or lack confidence in automated recognition. The design must preserve meaningful choice and avoid creating a two-tier service in which people who opt out experience slower or less dignified access.</p>
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                <div class="md:col-span-7 space-y-4">
+                  <p>Hanoi FacePay does not directly reduce vehicle emissions. Its possible contribution is indirect: if a more convenient public transport experience supports greater public transport use, it may complement wider policies that reduce reliance on private vehicles. Hanoi’s air-quality challenge is significant: the 2025 World Air Quality Report recorded an annual average PM2.5 concentration of 45.9 μg/m³ for Hanoi (IQAir, 2026). The project should therefore be positioned as a small service-design improvement within a much broader sustainable-mobility strategy, not as a standalone air-pollution solution.</p>
+                  <p class="!mb-0">Social acceptance is equally important. Some commuters may welcome hands-free payment; others may reject biometric processing or lack confidence in automated recognition. The design must preserve meaningful choice and avoid creating a two-tier service in which people who opt out experience slower or less dignified access.</p>
+                </div>
+                <figure class="md:col-span-5 m-0">
+                  <div onclick="openLightbox('./assets/images/doc/doc-07.jpg', '9.2 Environmental and social considerations — Hanoi street traffic')" class="editorial-photo-wrap" title="Click to inspect">
+                    <img src="./assets/images/doc/doc-07.jpg" alt="9.2 Environmental and social considerations" class="w-full h-auto aspect-[4/3] object-cover block" />
+                    <span class="photo-zoom-hint absolute bottom-2.5 right-2.5 bg-stone-900/75 text-white text-[10px] tracking-wider uppercase px-2 py-0.5 rounded">Inspect ⤢</span>
+                  </div>
+                  <figcaption class="mt-2 text-[12px] italic text-stone-500">Figure 9.2 — Urban traffic and air-quality context in Hanoi.</figcaption>
+                </figure>
+              </div>
             </div>
           </div>
         </section>
