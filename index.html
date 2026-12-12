@@ -898,7 +898,7 @@
                   <strong class="text-[#1A202C]">Hanoi FacePay</strong> proposes an optional facial-recognition payment method that connects to Hanoi’s existing integrated public transport ticketing environment. It is not a replacement for the city’s transport card, QR code, bank-card or e-wallet options. Instead, it explores whether a registered passenger could choose face-based authentication for selected journeys, allowing payment to be verified without presenting a card or phone at every boarding point.
                 </p>
                 <p>
-                  The project responds to the need for a convenient, inclusive and reliable passenger experience as Hanoi continues to modernise its transport network. This context has changed quickly: in June 2026, Hanoi introduced an integrated electronic ticketing system across its public transport network, with transport cards, bank cards, QR codes and digital options; reporting in July 2026 described coverage across 128 bus routes and two metro lines (DTiNews, 2026; Nhân Dân, 2026). Therefore, the design opportunity is no longer simply to connect separate payment systems. It is to investigate whether an additional, optional authentication method can improve convenience while respecting existing infrastructure, user choice, privacy and accessibility.
+                  The project responds to the need for a convenient, inclusive and reliable passenger experience as Hanoi continues to modernise its transport network. This context has changed quickly: in June 2026, Hanoi introduced an integrated electronic ticketing system across its public transport network, with transport cards, bank cards, QR codes and digital options; reporting in July 2026 described coverage across 128 bus routes and two metro lines (DTiNews, 2026b; Nhân Dân, 2026). Therefore, the design opportunity is no longer simply to connect separate payment systems. It is to investigate whether an additional, optional authentication method can improve convenience while respecting existing infrastructure, user choice, privacy and accessibility.
                 </p>
                 <p>
                   The proposed service uses one-time enrolment, consent-based face-template registration, liveness checking, account matching and fare processing. Passengers who do not want facial recognition, cannot use it, or experience a failed scan can continue using existing payment methods.
@@ -1010,6 +1010,7 @@
         ${renderSectionJumpBar([
           { id: 'sec-1-1', label: '1.1 Context' },
           { id: 'sec-1-2', label: '1.2 Needs' },
+          { id: 'sec-1-3', label: '1.3 Scope' },
           { id: 'sec-2-1', label: '2.1 Transport' },
           { id: 'sec-2-2', label: '2.2 Friction' },
           { id: 'sec-2-3', label: '2.3 Gaps' },
@@ -1031,7 +1032,7 @@
                 <div class="md:col-span-7 space-y-4">
                   <p>Our group, Raumania, selected Design Brief Topic 3, an integrated payment system for public transport, from the Challenge brief for Hanoi, in support of Topic 2, increasing the use of public transport.</p>
                   <p>The project focuses on the passenger payment experience across Hanoi’s public transport network, particularly buses and urban rail. Public transport is an important part of a more accessible and lower-emission urban mobility system. However, a payment method only improves the passenger experience if it is quick, understandable, dependable and available to people with different levels of digital access.</p>
-                  <p class="!mb-0">Hanoi’s electronic ticketing environment has developed since the project was first scoped. The city introduced an integrated electronic ticketing system in June 2026, supporting multiple payment channels across public transport. Passengers can use transport cards, bank cards, QR codes and digital payment options; age-based and other concession arrangements are also supported (DTiNews, 2026; Kim Anh, 2026).</p>
+                  <p class="!mb-0">Hanoi’s electronic ticketing environment has developed since the project was first scoped. The city introduced an integrated electronic ticketing system in June 2026, supporting multiple payment channels across public transport. Passengers can use transport cards, bank cards, QR codes and digital payment options; age-based and other concession arrangements are also supported (DTiNews, 2026b; Kim Anh, 2026).</p>
                 </div>
                 <figure class="md:col-span-5 m-0">
                   <div onclick="openLightbox('./assets/images/doc/doc-02.jpg', '1. Project Details — Hanoi public transport boarding context')" class="editorial-photo-wrap" title="Click to inspect">
@@ -1054,6 +1055,32 @@
                 </p>
               </blockquote>
             </div>
+
+            <hr class="border-[#EFECE6]" />
+
+            <div id="sec-1-3" class="reveal scroll-mt-24 space-y-5">
+              <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]"><span class="section-num">1.3</span>Project Scope</h3>
+              <div class="border border-[#E5E3DE] rounded-[6px] divide-y divide-[#E5E3DE] bg-white">
+                <div class="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6">
+                  <div class="sm:col-span-3 font-serif-editorial text-[14.5px] font-bold text-[#1A202C]">In scope</div>
+                  <div class="sm:col-span-9 text-[15.5px] leading-[1.75] text-[#2D3748]">
+                    An optional face-authentication journey; one-time user enrolment; connection to an existing passenger account and fare system; bus and metro use cases; fallback payment methods; privacy, accessibility and operational considerations.
+                  </div>
+                </div>
+                <div class="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 bg-[#FCFCFB]">
+                  <div class="sm:col-span-3 font-serif-editorial text-[14.5px] font-bold text-[#1A202C]">Out of scope</div>
+                  <div class="sm:col-span-9 text-[15.5px] leading-[1.75] text-[#2D3748]">
+                    Replacing Hanoi’s integrated ticketing platform; replacing all existing cards, QR codes or bank payments; designing a city-wide biometric database; determining government concession policy; and claiming city-wide deployment costs without procurement data.
+                  </div>
+                </div>
+                <div class="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6">
+                  <div class="sm:col-span-3 font-serif-editorial text-[14.5px] font-bold text-[#9A6B26]">Assumption to validate</div>
+                  <div class="sm:col-span-9 text-[15.5px] leading-[1.75] text-[#2D3748]">
+                    The existing ticketing operator and transport authorities would permit a secure interface for a third-party or supplementary authentication method. This requires technical, legal and commercial approval.
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -1073,14 +1100,14 @@
                 </div>
                 <figcaption class="mt-2 text-[12px] italic text-stone-500">Figure 2.1 — Hanoi urban mobility and integrated e-ticketing environment.</figcaption>
               </figure>
-              <p>The transition to integrated electronic ticketing provides a foundation for Hanoi FacePay. In June 2026, Hanoi’s integrated ticket system was reported to support transport cards, bank cards, QR codes and digital cards across the public transport network (DTiNews, 2026). A July 2026 report stated that the system covered 128 bus routes and the city’s two metro lines, allowing passengers to travel across modes using a shared ticketing environment (Nhân Dân, 2026). This progress should be recognised: Hanoi FacePay is an extension proposal that would need to interoperate with this environment.</p>
+              <p>The transition to integrated electronic ticketing provides a foundation for Hanoi FacePay. In June 2026, Hanoi’s integrated ticket system was reported to support transport cards, bank cards, QR codes and digital cards across the public transport network (DTiNews, 2026b). A July 2026 report stated that the system covered 128 bus routes and the city’s two metro lines, allowing passengers to travel across modes using a shared ticketing environment (Nhân Dân, 2026). This progress should be recognised: Hanoi FacePay is an extension proposal that would need to interoperate with this environment.</p>
             </div>
 
             <hr class="border-[#E5E3DE]" />
 
             <div id="sec-2-2" class="reveal scroll-mt-24 space-y-4">
               <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]"><span class="section-num">2.2</span>Why payment friction matters to passengers and stakeholders</h3>
-              <p>Payment is the first and last interaction a passenger has with every trip, so small difficulties repeat daily. Access to concession travel has long involved paperwork and queues: when free bus passes were introduced in 2019, hundreds of residents aged 60 to 80 queued outside Thuy Loi University to apply (DTiNews, 2019). In 2026, eligible passengers apply for the new chip cards online by uploading photos of both sides of their national ID card and a portrait (DTiNews, 2026). Cash-reliant passengers have also had to adapt, as monthly passes can now only be bought or renewed with cashless payment (Kim Anh, 2026). When a credential cannot be read, the passenger bears the cost: on 1 July 2026, a passenger holding a valid monthly e-ticket could not tap on route 27 because the reader was broken, and was made to buy a 10,000 VND single ticket (Minh Tuệ, 2026). For operators and the transport authority, these moments mean slower boarding, more complaints and lower trust in the new system.</p>
+              <p>Payment is the first and last interaction a passenger has with every trip, so small difficulties repeat daily. Access to concession travel has long involved paperwork and queues: when free bus passes were introduced in 2019, hundreds of residents aged 60 to 80 queued outside Thuy Loi University to apply (DTiNews, 2019). In 2026, eligible passengers apply for the new chip cards online by uploading photos of both sides of their national ID card and a portrait (DTiNews, 2026a). Cash-reliant passengers have also had to adapt, as monthly passes can now only be bought or renewed with cashless payment (Kim Anh, 2026). When a credential cannot be read, the passenger bears the cost: on 1 July 2026, a passenger holding a valid monthly e-ticket could not tap on route 27 because the reader was broken, and was made to buy a 10,000 VND single ticket (Minh Tuệ, 2026). For operators and the transport authority, these moments mean slower boarding, more complaints and lower trust in the new system.</p>
             </div>
 
             <hr class="border-[#E5E3DE]" />
@@ -1249,7 +1276,7 @@
                 </div>
                 <div class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9A6B26]">Option 2</div>
                 <h3 class="font-serif-editorial text-[17px] font-bold text-[#1A202C]">Mobile QR / app-based ticket</h3>
-                <p class="text-[14.5px] leading-[1.7] !mb-0">Passengers scan a digital QR ticket via a transport app or e-wallet on the vehicle’s reader, integrating seamlessly with the existing ticketing system. Its local feasibility is demonstrated by Hanoi’s integrated e-ticketing system (Báo điện tử chính phủ, 2026). However, this method relies heavily on smartphone availability, battery life, and smooth scanning.</p>
+                <p class="text-[14.5px] leading-[1.7] !mb-0">Passengers scan a digital QR ticket via a transport app or e-wallet on the vehicle’s reader, integrating seamlessly with the existing ticketing system. Its local feasibility is demonstrated by Hanoi’s integrated e-ticketing system (Báo Điện tử Chính phủ, 2026). However, this method relies heavily on smartphone availability, battery life, and smooth scanning.</p>
               </div>
 
               <div id="sec-4-3" class="reveal scroll-mt-24 bg-[#F8F7F4] border-2 border-[#9A6B26] rounded-[6px] p-5 space-y-3.5 flex flex-col">
@@ -1409,7 +1436,7 @@
                 </div>
               </div>
 
-              <p>The existing integrated ticketing platform remains responsible for fare rules, account balances, concession eligibility and transaction records. Hanoi FacePay is an authentication pathway that requests a fare action; it should not independently invent fares or maintain a competing passenger balance.</p>
+              <p>The existing integrated ticketing platform remains responsible for fare rules, account balances, concession eligibility, and transaction records. Hanoi FacePay is an authentication pathway that requests a fare action; it should not independently invent fares or maintain a competing passenger balance.</p>
             </div>
 
             <hr class="border-[#EFECE6]" />
@@ -1619,7 +1646,7 @@
                     <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#9A6B26] align-top">2. Co-design and procurement</td><td class="align-top">Specify transport-grade equipment, accessibility, security, support and service levels; obtain competitive quotations.</td><td class="align-top">Test reader placement and information materials with passengers and frontline staff.</td><td class="align-top">Approve design, supplier and full cost plan.</td></tr>
                     <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#9A6B26] align-top">3. Controlled pilot</td><td class="align-top">Install a small number of readers at selected bus and metro locations; use test accounts before live use.</td><td class="align-top">Invite opt-in volunteers; provide staff support and alternative payment routes.</td><td class="align-top">Review safety, speed, accuracy, trust and reliability.</td></tr>
                     <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#9A6B26] align-top">4. Evaluation and refinement</td><td class="align-top">Analyse transaction logs, complaints, failures, maintenance and user feedback.</td><td class="align-top">Publish a plain-language pilot summary and gather community feedback.</td><td class="align-top">Modify, pause or stop based on evidence.</td></tr>
-                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#9A6B26] align-top">5. Scale-up decision</td><td class="align-top">Expand only if the pilot meets agreed performance, privacy, accessibility and cost thresholds.</td><td class="align-top">Consult affected operators and communities before expansion.</td><td class="align-top">Approve a separately cost deployment plan.</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#9A6B26] align-top">5. Scale-up decision</td><td class="align-top">Expand only if the pilot meets agreed performance, privacy, accessibility and cost thresholds.</td><td class="align-top">Consult affected operators and communities before expansion.</td><td class="align-top">Approve a separately costed deployment plan.</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -2149,7 +2176,7 @@
           ['Meeting 2\n25/11/2026', 'All 6 members', 'Reviewed June/July 2026 Hanoi e-ticketing launch; reframed Hanoi FacePay as an optional layer rather than a replacement; agreed on 6 design criteria.', 'Draft stakeholder matrix & 3 design options.'],
           ['Meeting 3\n27/11/2026', 'All 6 members', 'Completed weighted decision matrix screening; selected Option 3 (optional FacePay + retained card/QR fallback); scoped non-production prototype.', 'Build html mock-up prototype; verify Vietnam privacy law.'],
           ['Meeting 4\n2/12/2026', 'All 6 members', 'Reviewed prototype; finalised 20-terminal pilot BOM and costings.', 'Compile full report, verify APA 7th references, and assemble Google Sites'],
-          ['Meeting 5\n12/9/2026', 'All 6 members', 'Conducted cohesive proofreading pass, word-count audit (<4,000 words), and Google Sites link/visual QA before submission.', 'Final upload of prototype photos and AI prompt screenshots']
+          ['Meeting 5\n09/12/2026', 'All 6 members', 'Conducted cohesive proofreading pass, word-count audit (<4,000 words), and Google Sites link/visual QA before submission.', 'Final upload of prototype photos and AI prompt screenshots']
         ];
 
         return `
@@ -2240,8 +2267,8 @@
             <div class="reveal space-y-3">
               <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9A6B26]">Inquiries</div>
               <h2 class="font-serif-editorial text-2xl font-bold text-[#1A202C]">Get in Touch</h2>
-              <p>If you have any questions or you want to know more information, feel free to contact with us through our email, our phone number or our address.</p>
-              <p>We always here to help you and give you more information about our topic. Therefore, donnot be shy.🥰</p>
+              <p>If you have any questions or would like further information about the Hanoi FacePay project, please feel free to contact Team The Raumania using any of the details below.</p>
+              <p>We are always happy to clarify our design documentation, methodology, or prototype findings.</p>
             </div>
 
             <div class="reveal bg-[#F8F7F4] border border-[#E5E3DE] rounded-[6px] divide-y divide-[#E5E3DE] text-[15.5px]">
