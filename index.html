@@ -1400,14 +1400,14 @@
 
             <div id="sec-5-2" class="reveal scroll-mt-24 space-y-6">
               <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]"><span class="section-num">5.2</span>High-Level System Flow</h3>
-              <p>The passenger journey follows four sequential stages:</p>
+              <p>The journey of passenger includes four stages:</p>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 ${[
-                  ['Stage 1', 'Opt-In Registration and Consent', 'Before travelling, passengers voluntarily enrol via app or assisted station counter, give explicit Decree 13/2023/ND-CP consent, and link an encrypted facial template to their existing transport account.'],
-                  ['Stage 2', 'Live Capture and Liveness Check', 'At the doorway, the camera-reader captures a live frame and runs ISO/IEC 30107-3 anti-spoofing liveness verification before matching (International Organization for Standardization [ISO], 2023).'],
-                  ['Stage 3', 'Account Matching and Fare Validation', 'On a verified match, the backend queries the existing ticketing platform to validate fare rules or concession status, deducts the fare, and displays a green confirmation tick.'],
-                  ['Stage 4', 'Zero-Delay Non-Biometric Fallback', 'If lighting, masks, or network faults prevent matching, a clear prompt directs the rider to tap a card, scan a QR ticket, or pay cash without delaying the queue.']
+                  ['Stage 1', 'Passenger Registration and Consent', 'Before traveling, passengers voluntarily register their facial data, provide explicit consent for biometric data processing, and link their profile to a transport payment account.'],
+                  ['Stage 2', 'Live Image Capture and Liveness Verification', 'During boarding, the onboard camera captures a live image of the passenger and conducts liveness verification to prevent spoofing before running facial authentication.'],
+                  ['Stage 3', 'Successful Authentication and Fare Processing', 'If facial authentication is successful, the system performs account matching to identify the linked profile, proceeds with fare validation, and issues a transaction confirmation to allow seamless boarding.'],
+                  ['Stage 4', 'Alternative Payment and Failure Handling', 'If facial authentication fails, the passenger is prompted to complete the trip using an alternative integrated payment method (e.g., contactless bank card or VNEID QR) to manage the exception without causing boarding delays.']
                 ].map(([st, t, d]) => `
                   <div class="bg-[#F8F7F4] border border-[#E5E3DE] rounded-[6px] p-5">
                     <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#9A6B26] mb-1">${st}</div>
