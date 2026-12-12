@@ -928,14 +928,13 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
               ${[
-                { num: '01', id: 'problem-criteria', title: 'Problem & Design Criteria', desc: 'Identifying commuter friction & evaluation benchmarks' },
-                { num: '02', id: 'design-options', title: 'Solution Options', desc: 'Comparing ticketing & authentication architectures' },
-                { num: '03', id: 'detailed-design', title: 'Detailed Design & Prototyping', desc: 'Hanoi FacePay system flow & hardware/UX prototype' },
-                { num: '04', id: 'implementation-costs', title: 'Implementation & Cost Analysis', desc: 'Rollout roadmap, feasibility & financial model' }
+                { id: 'problem-criteria', title: 'Problem & Design Criteria', desc: 'Identifying commuter friction & evaluation benchmarks' },
+                { id: 'design-options', title: 'Solution Options', desc: 'Comparing ticketing & authentication architectures' },
+                { id: 'detailed-design', title: 'Detailed Design & Prototyping', desc: 'Hanoi FacePay system flow & hardware/UX prototype' },
+                { id: 'implementation-costs', title: 'Implementation & Cost Analysis', desc: 'Rollout roadmap, feasibility & financial model' }
               ].map(item => `
                 <button onclick="navigate('${item.id}')" class="reveal process-index-card text-left pt-5 pb-2 flex flex-col justify-between cursor-pointer group">
                   <div>
-                    <div class="font-serif-editorial text-xs font-bold tracking-[0.16em] text-[#9A6B26] mb-3">${item.num}</div>
                     <h3 class="font-serif-editorial text-[17px] font-bold text-[#1A202C] group-hover:text-[#9A6B26] transition leading-snug mb-2.5">${item.title}</h3>
                     <p class="text-sm text-stone-600 leading-relaxed mb-6">${item.desc}</p>
                   </div>
