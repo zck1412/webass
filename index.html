@@ -2086,7 +2086,7 @@
                   { id: 'appendix-2', num: 'Appendix 2', title: 'Technical Specifications, Prototype & Test Plan', desc: 'Live prototype screens (Figs A2.1–A2.3) and full 7-area test plan (Table A2.2).' },
                   { id: 'appendix-3', num: 'Appendix 3', title: 'Meeting Minutes', desc: 'Five recorded team meetings (29/10/2026 – 9/12/2026) tracking decisions and action items.' },
                   { id: 'appendix-4', num: 'Appendix 4', title: 'AI Use Statement & Prompt Log', desc: 'Statement on generative AI support (ChatGPT & Antigravity Gemini), chronological prompt log, and inline screenshots.' },
-                  { id: 'appendix-5', num: 'Appendix 5', title: 'Extended Stakeholder, Outreach & KPI Tables', desc: 'Complete 8-stakeholder matrix (Table A5.1), full multi-channel public engagement plan (Table A5.2), and 7-KPI pilot evaluation framework (Table A5.3).' }
+                  { id: 'appendix-5', num: 'Appendix 5', title: 'Extended Stakeholder & KPI Tables', desc: 'Complete stakeholder matrix (Table A5.1) and 7-KPI pilot evaluation framework (Table A5.3).' }
                 ].map(a => `
                   <button onclick="navigate('${a.id}')" class="process-index-card bg-[#F8F7F4] rounded-[4px] p-6 text-left flex flex-col justify-between cursor-pointer group">
                     <div>
@@ -2307,25 +2307,6 @@
                     ${fullStakeholders.map(([s, n, r]) => `
                       <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">${s}</td><td class="align-top">${n}</td><td class="align-top text-stone-700">${r}</td></tr>
                     `).join('')}
-                  </tbody>
-                </table>
-              </div>
-
-              <div class="reveal overflow-x-auto bg-white border border-[#E5E3DE] rounded-[6px]">
-                <div class="px-5 py-3 bg-[#FAF9F6] border-b border-[#E5E3DE] text-xs font-serif-editorial font-bold text-[#1A202C]">
-                  Table A5.2 — Full Multi-Channel Promotion &amp; Public Engagement Plan
-                </div>
-                <table class="academic-table w-full text-left border-collapse text-[14px]">
-                  <thead>
-                    <tr class="bg-[#F3F2EE] border-b border-[#E5E3DE] text-[#1A202C] font-serif-editorial text-xs uppercase tracking-wider">
-                      <th class="font-bold w-[26%]">Engagement Pillar</th>
-                      <th class="font-bold">Detailed Channels, Target Audiences &amp; Privacy Disclosures</th>
-                    </tr>
-                  </thead>
-                  <tbody class="divide-y divide-[#E5E3DE]">
-                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">1. Raise Public Awareness</td><td class="align-top"><strong>VNeID &amp; SMS:</strong> official announcements, enrolment steps, and privacy notices. <strong>Bus &amp; metro audio:</strong> station speakers and onboard announcements. <strong>Traditional media:</strong> local radio, newspapers, and TV for less digital riders. <strong>On-site signage:</strong> bilingual posters and step-by-step instructions at pilot stops.</td></tr>
-                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">2. Demonstrate Practical Benefits</td><td class="align-top"><strong>Working adults:</strong> eliminates searching for cash, cards, or phones during rush hour. <strong>Middle-aged riders:</strong> highlights savings on fuel, parking, and maintenance while easing congestion. <strong>Older passengers:</strong> assisted counter enrolment and clear explanations while keeping existing passes. <strong>Children &amp; tourists:</strong> simple instructions and immediate card/QR/cash options.</td></tr>
-                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">3. Build Trust Through Transparency</td><td class="align-top">Plain-language disclosure of (a) what facial data is collected and why, (b) how templates are encrypted and who can access them, (c) retention limits, (d) how to withdraw consent or request immediate deletion, and (e) all non-biometric alternatives available.</td></tr>
                   </tbody>
                 </table>
               </div>
