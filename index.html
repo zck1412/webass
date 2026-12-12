@@ -247,6 +247,107 @@
       border-color: #D6D3D1;
       color: #1A202C;
     }
+
+    /* Stacked Photo Deck & "Full Expecting" Hover Animation */
+    .stack-deck {
+      position: relative;
+      height: 230px;
+      cursor: pointer;
+      perspective: 900px;
+    }
+
+    .stack-layer {
+      position: absolute;
+      inset: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 10px 26px rgba(18, 16, 14, 0.12);
+      transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 380ms ease;
+      background: #FFFFFF;
+    }
+
+    .stack-layer-3 {
+      transform: translate(-8px, 8px) rotate(-4.5deg);
+      z-index: 1;
+      opacity: 0.82;
+    }
+
+    .stack-layer-2 {
+      transform: translate(8px, 4px) rotate(3.5deg);
+      z-index: 2;
+      opacity: 0.92;
+    }
+
+    .stack-layer-1 {
+      transform: translate(0, 0) rotate(0deg);
+      z-index: 3;
+    }
+
+    .stack-group:hover .stack-layer-3 {
+      transform: translate(-18px, 12px) rotate(-8deg);
+    }
+
+    .stack-group:hover .stack-layer-2 {
+      transform: translate(18px, 6px) rotate(7deg);
+    }
+
+    .stack-group:hover .stack-layer-1 {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 18px 38px rgba(18, 16, 14, 0.20);
+    }
+
+    .stack-hover-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      background: linear-gradient(180deg, rgba(18, 16, 14, 0.18) 0%, rgba(18, 16, 14, 0.62) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      opacity: 0;
+      transition: opacity 280ms ease;
+    }
+
+    .stack-group:hover .stack-hover-overlay {
+      opacity: 1;
+    }
+
+    .full-expecting-pill {
+      padding: 8px 18px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.95);
+      color: #1A202C;
+      font-family: "Merriweather", Georgia, serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+      transform: translateY(8px);
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stack-group:hover .full-expecting-pill {
+      transform: translateY(0);
+    }
+
+    /* Translucent Side-Backdrop Vertical Scroll Gallery Modal */
+    #gallery-modal {
+      opacity: 0;
+      visibility: hidden;
+      background: rgba(20, 18, 15, 0.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: opacity 260ms ease, visibility 260ms ease;
+    }
+
+    #gallery-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
   </style>
 </head>
 <body class="bg-white text-[#2D3748] antialiased">
@@ -312,9 +413,134 @@
     </div>
   </div>
 
+  <!-- Translucent Side-Backdrop Vertical Scroll Gallery Modal (Shows All Document Images) -->
+  <div id="gallery-modal" onclick="closeGalleryModal()" class="fixed inset-0 z-[110] overflow-y-auto px-4 sm:px-8 py-8">
+    <div class="max-w-[860px] mx-auto" onclick="event.stopPropagation()">
+      <!-- Sticky Top Filter & Close Bar -->
+      <div class="sticky top-0 z-20 mb-6 bg-white/95 backdrop-blur-md border border-[#E5E3DE] rounded-[8px] px-4 sm:px-6 py-3.5 shadow-lg flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-1.5" id="gallery-tabs"></div>
+        <button onclick="closeGalleryModal()" class="shrink-0 px-3.5 py-1.5 rounded-[5px] bg-[#1A202C] hover:bg-[#9A6B26] text-white text-xs font-semibold uppercase tracking-wider transition cursor-pointer">
+          Close ✕
+        </button>
+      </div>
+
+      <!-- Vertical Scrollable Image Feed -->
+      <div id="gallery-feed" class="space-y-6 pb-12"></div>
+    </div>
+  </div>
+
   <script>
     const HERO_PHOTO = "./assets/images/hanoi-old-quarter.jpg";
     const COMMUTER_PHOTO = "./assets/images/hanoi-metro-line2a.jpg";
+
+    const DOC_IMAGES = [
+      { id: 1, cat: 'context', src: './assets/images/doc/doc-01.jpg', title: 'Cover — Hanoi Integrated Payment System', desc: 'Report cover visual representing Hanoi’s modernised public transport payment ecosystem.' },
+      { id: 2, cat: 'context', src: './assets/images/doc/doc-02.jpg', title: '1. Project Details — Public Transport Network', desc: 'Urban public transport boarding context supporting Hanoi’s 2026 integrated ticketing rollout.' },
+      { id: 3, cat: 'context', src: './assets/images/doc/doc-03.jpg', title: '2. Background & Stakeholder Empathy', desc: 'Daily commuter mobility and payment interaction across Hanoi’s bus and metro network.' },
+      { id: 4, cat: 'context', src: './assets/images/doc/doc-04.jpg', title: '4.1 Option 1 — Physical Contactless Transit Card', desc: 'Contactless bank/transit card tap payment option evaluated in Section 4.1.' },
+      { id: 5, cat: 'context', src: './assets/images/doc/doc-05.jpg', title: '4.2 Option 2 — Mobile QR / App-Based Ticket', desc: 'Smartphone QR ticket scanning workflow evaluated in Section 4.2.' },
+      { id: 6, cat: 'context', src: './assets/images/doc/doc-06.jpg', title: '4.3 Option 3 — Optional Facial-Recognition Payment', desc: 'Hands-free FacePay boarding concept selected in Section 4.3.' },
+      { id: 7, cat: 'context', src: './assets/images/doc/doc-07.jpg', title: '9.2 Environmental & Social Considerations', desc: 'Urban mobility and sustainable transport context in Hanoi (Section 9.2).' },
+
+      { id: 8, cat: 'diagrams', src: './assets/images/doc/doc-08.jpg', title: '4.4 Design Selection — Weighted Decision Matrix', desc: 'Group scoring matrix comparing Bank Card (76), Mobile QR (68), and FacePay (77).' },
+      { id: 9, cat: 'diagrams', src: './assets/images/doc/doc-09.jpg', title: '5.2 High-Level System Flow', desc: 'Four-stage FacePay boarding flowchart with liveness check, fare deduction, and fallback.' },
+      { id: 10, cat: 'diagrams', src: './assets/images/doc/doc-10.jpg', title: '5.4 Community Concerns & Risks Mitigation', desc: 'Structured mitigation table covering privacy, accessibility, errors, and trust.' },
+      { id: 11, cat: 'diagrams', src: './assets/images/doc/doc-11.jpg', title: '9.1 Passenger Journey Map', desc: 'Three-stage emotional curve, events, breakthroughs, and pain points across the journey.' },
+
+      { id: 12, cat: 'prototype', src: './assets/images/doc/doc-12.jpg', title: 'Appendix 2 — Consent-Based Enrolment Interface', desc: 'Explicit opt-in enrolment screen prior to simulated facial template capture.' },
+      { id: 13, cat: 'prototype', src: './assets/images/doc/doc-13.jpg', title: 'Appendix 2 — Simulated Webcam Capture & Fare Confirmation', desc: 'Live camera simulation, account matching, and transaction confirmation screen.' },
+      { id: 14, cat: 'prototype', src: './assets/images/doc/doc-14.jpg', title: 'Appendix 2 — Failed-Scan Fallback Notification', desc: 'Clear fallback prompt directing passengers to existing non-biometric payment methods.' },
+
+      { id: 15, cat: 'prompts', src: './assets/images/doc/doc-15.jpg', title: 'Appendix 4 — AI Prompt & Response Screenshot 1', desc: 'Documented generative AI prompt and review output from Appendix 4.' },
+      { id: 16, cat: 'prompts', src: './assets/images/doc/doc-16.jpg', title: 'Appendix 4 — AI Prompt & Response Screenshot 2', desc: 'Documented generative AI prompt and review output from Appendix 4.' },
+      { id: 17, cat: 'prompts', src: './assets/images/doc/doc-17.jpg', title: 'Appendix 4 — AI Prompt & Response Screenshot 3', desc: 'Documented generative AI prompt and review output from Appendix 4.' },
+      { id: 18, cat: 'prompts', src: './assets/images/doc/doc-18.jpg', title: 'Appendix 4 — AI Prompt & Response Screenshot 4', desc: 'Documented generative AI prompt and review output from Appendix 4.' },
+      { id: 19, cat: 'prompts', src: './assets/images/doc/doc-19.jpg', title: 'Appendix 4 — AI Prompt & Response Screenshot 5', desc: 'Documented generative AI prompt and review output from Appendix 4.' }
+    ];
+
+    const GALLERY_GROUPS = [
+      { key: 'all', label: 'All Figures (19)' },
+      { key: 'context', label: 'Context & Options (7)', subtitle: 'Sections 1, 2, 4.1–4.3 & 9.2' },
+      { key: 'diagrams', label: 'Diagrams & Matrices (4)', subtitle: 'Sections 4.4, 5.2, 5.4 & 9.1' },
+      { key: 'prototype', label: 'Prototype Screens (3)', subtitle: 'Appendix 2 UI Evidence' },
+      { key: 'prompts', label: 'AI Prompt Log (5)', subtitle: 'Appendix 4 Screenshots' }
+    ];
+
+    function renderStackCard(groupKey, title, subtitle) {
+      const imgs = DOC_IMAGES.filter(img => groupKey === 'all' ? true : img.cat === groupKey);
+      const p1 = imgs[0];
+      const p2 = imgs[1] || imgs[0];
+      const p3 = imgs[2] || imgs[1] || imgs[0];
+      return `
+        <div onclick="openGalleryModal('${groupKey}')" class="stack-group reveal cursor-pointer select-none">
+          <div class="stack-deck mb-5">
+            <div class="stack-layer stack-layer-3">
+              <img src="${p3.src}" alt="${p3.title}" class="w-full h-full object-cover" loading="lazy" />
+            </div>
+            <div class="stack-layer stack-layer-2">
+              <img src="${p2.src}" alt="${p2.title}" class="w-full h-full object-cover" loading="lazy" />
+            </div>
+            <div class="stack-layer stack-layer-1">
+              <img src="${p1.src}" alt="${p1.title}" class="w-full h-full object-cover" loading="lazy" />
+              <div class="stack-hover-overlay">
+                <span class="full-expecting-pill">Full Expecting</span>
+                <span class="text-[11px] font-medium tracking-wider uppercase text-white/90">${imgs.length} Images • Click to scroll all</span>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-1 px-1">
+            <div class="text-[10.5px] font-semibold uppercase tracking-[0.15em] text-[#9A6B26]">${subtitle} • ${imgs.length} Figures</div>
+            <h3 class="font-serif-editorial text-[16.5px] font-bold text-[#1A202C] group-hover:text-[#9A6B26] transition">${title}</h3>
+          </div>
+        </div>
+      `;
+    }
+
+    function openGalleryModal(catKey) {
+      const modal = document.getElementById('gallery-modal');
+      modal.classList.add('is-open');
+      modal.scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+      switchGalleryTab(catKey || 'all');
+    }
+
+    function switchGalleryTab(catKey) {
+      const tabsEl = document.getElementById('gallery-tabs');
+      tabsEl.innerHTML = GALLERY_GROUPS.map(g => {
+        const active = g.key === catKey;
+        return `
+          <button onclick="switchGalleryTab('${g.key}')" class="px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer ${active ? 'bg-[#9A6B26] text-white' : 'bg-[#F8F7F4] text-stone-700 hover:bg-stone-200/70'}">
+            ${g.label}
+          </button>
+        `;
+      }).join('');
+
+      const list = catKey === 'all' ? DOC_IMAGES : DOC_IMAGES.filter(x => x.cat === catKey);
+      const feedEl = document.getElementById('gallery-feed');
+      feedEl.innerHTML = list.map((item, idx) => `
+        <figure class="bg-white border border-[#E5E3DE] rounded-[8px] overflow-hidden shadow-xl">
+          <div class="px-5 py-3.5 bg-[#F8F7F4] border-b border-[#E5E3DE] flex items-center justify-between gap-3">
+            <div>
+              <span class="font-serif-editorial text-xs font-bold text-[#9A6B26] mr-2">${String(idx + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}</span>
+              <span class="font-serif-editorial text-sm font-bold text-[#1A202C]">${item.title}</span>
+            </div>
+            <span class="text-[11px] uppercase tracking-wider text-stone-400">Figure ${item.id}</span>
+          </div>
+          <div class="bg-stone-100 flex items-center justify-center p-3 sm:p-5">
+            <img src="${item.src}" alt="${item.title}" class="max-h-[75vh] w-auto max-w-full rounded-[4px] object-contain shadow-sm" />
+          </div>
+          <figcaption class="px-5 py-3 text-xs sm:text-[13px] text-stone-600 bg-white border-t border-[#F0EFEA]">
+            ${item.desc}
+          </figcaption>
+        </figure>
+      `).join('');
+      document.getElementById('gallery-modal').scrollTop = 0;
+    }
+
+    function closeGalleryModal() {
+      document.getElementById('gallery-modal').classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
 
     const ALL_PAGES = [
       { id: 'home', title: 'Home' },
@@ -387,7 +613,12 @@
       document.body.style.overflow = '';
     }
 
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLightbox();
+        closeGalleryModal();
+      }
+    });
 
     function handleScroll() {
       const scrollY = window.scrollY || document.documentElement.scrollTop;
@@ -697,6 +928,26 @@
                   </div>
                 </button>
               `).join('')}
+            </div>
+
+            <!-- Document Visual Archive (Organized Stacked Decks -> "Full Expecting" -> Translucent Scroll Gallery) -->
+            <div class="reveal mt-16 pt-12 border-t border-[#E5E3DE] space-y-10">
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                  <div class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9A6B26] mb-2">Report Visual Archive</div>
+                  <h3 class="font-serif-editorial text-2xl font-bold text-[#1A202C]">All Document Figures &amp; Evidence</h3>
+                </div>
+                <button onclick="openGalleryModal('all')" class="cta-text-link shrink-0 text-xs font-semibold uppercase tracking-[0.14em] text-[#1A202C] hover:text-[#9A6B26] border-b border-[#9A6B26] pb-1 transition cursor-pointer">
+                  View All 19 Figures <span class="arrow-next ml-1">→</span>
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                ${renderStackCard('context', 'Context & Transit Options', 'Sections 1, 2, 4 & 9.2')}
+                ${renderStackCard('diagrams', 'Diagrams & Matrices', 'Sections 4.4, 5.2, 5.4 & 9.1')}
+                ${renderStackCard('prototype', 'Prototype Screens', 'Appendix 2 UI')}
+                ${renderStackCard('prompts', 'AI Prompt Evidence', 'Appendix 4 Logs')}
+              </div>
             </div>
 
             <!-- Group Declaration & Contributions Table -->
@@ -1812,6 +2063,12 @@
                   <p class="text-sm !mb-0">Failed-scan notification directing passengers to existing non-biometric payment methods.</p>
                 </div>
               </div>
+
+              <div class="pt-4">
+                <div class="max-w-sm">
+                  ${renderStackCard('prototype', 'Prototype Interface Gallery', 'Appendix 2 Screens')}
+                </div>
+              </div>
               ${renderPrevNext('appendix-2')}
             </div>
           </article>
@@ -1891,6 +2148,12 @@
                   `).join('')}
                 </tbody>
               </table>
+            </div>
+
+            <div class="pt-2">
+              <div class="max-w-sm">
+                ${renderStackCard('prompts', 'AI Prompts & Responses Gallery', 'Appendix 4 Evidence')}
+              </div>
             </div>
 
             ${renderPrevNext('appendix-4')}
