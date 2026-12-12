@@ -448,6 +448,7 @@
       'appendix-2': './assets/images/banners/banner-design-metro.jpg',
       'appendix-3': './assets/images/banners/pick-longbien-bridge.jpg',
       'appendix-4': './assets/images/banners/pick-longbien-bridge.jpg',
+      'appendix-5': './assets/images/banners/pick-galongbien.jpg',
       'contact': './assets/images/banners/pick-longbien-bridge.jpg'
     };
 
@@ -575,6 +576,7 @@
       { id: 'appendix-2', title: 'Appendix 2: Specifications & Prototype', parent: 'Appendices', parentId: 'appendices' },
       { id: 'appendix-3', title: 'Appendix 3: Meeting Minutes', parent: 'Appendices', parentId: 'appendices' },
       { id: 'appendix-4', title: 'Appendix 4: AI Use Statement & Prompt Log', parent: 'Appendices', parentId: 'appendices' },
+      { id: 'appendix-5', title: 'Appendix 5: Extended Stakeholder, Outreach & KPI Tables', parent: 'Appendices', parentId: 'appendices' },
       { id: 'contact', title: 'Contact & Help' }
     ];
 
@@ -603,6 +605,7 @@
           { id: 'appendix-2', label: '— Appendix 2: Specifications & Prototype' },
           { id: 'appendix-3', label: '— Appendix 3: Meeting Minutes' },
           { id: 'appendix-4', label: '— Appendix 4: AI Use & Prompt Log' },
+          { id: 'appendix-5', label: '— Appendix 5: Extended Research Tables' },
           { id: 'contact', label: 'Contact & Help' }
         ]
       }
@@ -1107,27 +1110,24 @@
 
             <div id="sec-2-3" class="reveal scroll-mt-24 space-y-5">
               <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]"><span class="section-num">2.3</span>Stakeholder Culture, Needs, and Design Response</h3>
-              <p>Hanoi’s commuter culture blends tech-savvy university students and office workers with older residents who value face-to-face assistance, cash habits, and straightforward concession access, alongside strong public sensitivity toward personal data misuse and double charging. Table 2.1 maps every affected stakeholder group’s needs directly to our design decisions.</p>
+              <p>Hanoi’s commuter culture blends tech-savvy students and office workers with older residents who value face-to-face assistance, cash habits, and straightforward concession access, alongside strong public sensitivity toward data misuse and double charging. Table 2.1 summarises our core stakeholder groups and design responses (see <button onclick="navigate('appendix-5')" class="text-[#9A6B26] font-semibold underline underline-offset-2 cursor-pointer hover:opacity-75">Appendix 5, Table A5.1</button> for the complete 8-stakeholder matrix).</p>
               <div class="overflow-x-auto bg-white border border-[#E5E3DE] rounded-[6px]">
                 <div class="px-5 py-3 bg-[#FAF9F6] border-b border-[#E5E3DE] text-xs font-serif-editorial font-bold text-[#1A202C]">
-                  Table 2.1 — Stakeholder Analysis, Cultural Needs, and Design Responses
+                  Table 2.1 — Core Stakeholder Summary and Design Responses (Full 8-Group Matrix in Appendix 5)
                 </div>
                 <table class="academic-table w-full text-left border-collapse text-[14.5px]">
                   <thead>
                     <tr class="bg-[#F3F2EE] border-b border-[#E5E3DE] text-[#1A202C] font-serif-editorial text-sm">
-                      <th class="font-bold w-[26%]">Stakeholder</th>
-                      <th class="font-bold w-[36%]">Needs &amp; Cultural Concerns</th>
-                      <th class="font-bold w-[38%]">Design Response</th>
+                      <th class="font-bold w-[28%]">Stakeholder Group</th>
+                      <th class="font-bold w-[35%]">Core Needs &amp; Concerns</th>
+                      <th class="font-bold w-[37%]">Design Response</th>
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-[#E5E3DE]">
-                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Daily commuters</td><td class="align-top">Fast hands-free boarding, transparent fares, and rush-hour reliability.</td><td class="align-top">Optional FacePay lane; retain card, QR, and cash channels.</td></tr>
-                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Older &amp; concession riders</td><td class="align-top">Simple concession access without repeated ID checks or smartphone barriers.</td><td class="align-top">One-time counter verification linked to account; no phone needed per trip.</td></tr>
-                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Riders with disabilities</td><td class="align-top">Accessible camera height, unhurried boarding, and non-biometric parity.</td><td class="align-top">Tilt-adjustable mount (1.15–1.55 m), tactile signage, equal-speed lanes.</td></tr>
-                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Transport authority &amp; operator</td><td class="align-top">Fare accuracy, interoperability, privacy compliance, and continuity.</td><td class="align-top">Approved API gateway, audit logs, Decree 13/2023/ND-CP compliance.</td></tr>
-                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Frontline staff</td><td class="align-top">Short dwell times, simple fault isolation, and practical training.</td><td class="align-top">One-step fallback protocol, status LEDs, supplier escalation SLAs.</td></tr>
-                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Payment &amp; tech partners</td><td class="align-top">Accurate settlement, anti-spoofing security, and clear APIs.</td><td class="align-top">Tokenised account IDs, ISO/IEC 30107-3 liveness, REST APIs.</td></tr>
-                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Community &amp; civil society</td><td class="align-top">Fairness, zero coercion, transparency, and deletion rights.</td><td class="align-top">Strict opt-in consent, bilingual notices, instant deletion, audits.</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Daily, older &amp; disabled passengers</td><td class="align-top">Fast boarding, simple concession access, accessible height, and non-biometric choice.</td><td class="align-top">Optional FacePay lane, one-time counter concession link, tilt-adjustable mount (1.15–1.55 m), retained card/QR/cash.</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Transport authority &amp; frontline operators</td><td class="align-top">Fare accuracy, interoperability, short dwell times, and legal continuity.</td><td class="align-top">Approved API gateway, Decree 13/2023/ND-CP compliance, one-step fallback protocol, and supplier SLAs.</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Payment partners &amp; tech integrators</td><td class="align-top">Accurate settlement, anti-spoofing security, and documented interfaces.</td><td class="align-top">Tokenised account IDs, ISO/IEC 30107-3 liveness checks, and REST APIs.</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Community &amp; civil society</td><td class="align-top">Fairness, zero coercion, plain-language transparency, and deletion rights.</td><td class="align-top">Strict opt-in consent, bilingual notices, instant deletion, and independent audits.</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -1477,38 +1477,9 @@
 
             <hr class="border-[#E5E3DE]" />
 
-            <div id="sec-5-5" class="reveal scroll-mt-24 space-y-6">
+            <div id="sec-5-5" class="reveal scroll-mt-24 space-y-5">
               <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]"><span class="section-num">5.5</span>Public Engagement and Adoption Strategy</h3>
-              <p>Voluntary adoption depends on public understanding and trust. Outreach targets diverse commuter segments through three pillars before and during the pilot:</p>
-
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <div class="bg-white border border-[#E5E3DE] rounded-[6px] p-5 space-y-2.5">
-                  <div class="text-xs font-bold uppercase tracking-wider text-[#9A6B26]">1. Multi-Channel Awareness</div>
-                  <ul class="space-y-2 text-[14px] list-disc pl-4 leading-relaxed">
-                    <li><strong>VNeID &amp; SMS:</strong> Official opt-in notices and privacy summaries.</li>
-                    <li><strong>Station &amp; bus signage:</strong> Bilingual visual guides and audio prompts.</li>
-                    <li><strong>Local media:</strong> Radio, television, and community bulletins.</li>
-                  </ul>
-                </div>
-
-                <div class="bg-white border border-[#E5E3DE] rounded-[6px] p-5 space-y-2.5">
-                  <div class="text-xs font-bold uppercase tracking-wider text-[#9A6B26]">2. Tailored User Benefits</div>
-                  <ul class="space-y-2 text-[14px] list-disc pl-4 leading-relaxed">
-                    <li><strong>Daily commuters:</strong> Faster hands-free rush-hour boarding.</li>
-                    <li><strong>Older &amp; concession riders:</strong> Assisted counter enrolment with zero smartphone requirement.</li>
-                    <li><strong>Visitors &amp; opt-out riders:</strong> Unchanged card, QR, and cash access.</li>
-                  </ul>
-                </div>
-
-                <div class="bg-white border border-[#E5E3DE] rounded-[6px] p-5 space-y-2.5">
-                  <div class="text-xs font-bold uppercase tracking-wider text-[#9A6B26]">3. Radical Transparency</div>
-                  <ul class="space-y-2 text-[14px] list-disc pl-4 leading-relaxed">
-                    <li>Plain-language disclosure of what data is stored and why.</li>
-                    <li>Published retention limits and independent audit summaries.</li>
-                    <li>One-step consent withdrawal and template deletion.</li>
-                  </ul>
-                </div>
-              </div>
+              <p>Because participation is strictly voluntary, adoption relies on three pillars: <strong class="text-[#1A202C]">multi-channel awareness</strong> (VNeID/SMS, station announcements, local radio/TV, and on-site posters), <strong class="text-[#1A202C]">tailored value messaging</strong> for working adults, middle-aged riders, older passengers, and tourists, and <strong class="text-[#1A202C]">radical privacy transparency</strong> covering data collection, retention, deletion, and non-biometric alternatives. The complete channel and demographic outreach plan is detailed in <button onclick="navigate('appendix-5')" class="text-[#9A6B26] font-semibold underline underline-offset-2 cursor-pointer hover:opacity-75">Appendix 5 (Table A5.2)</button>.</p>
             </div>
 
             ${renderPrevNext('detailed-design')}
@@ -1589,29 +1560,9 @@
         </section>
 
         <section id="sec-6-3" class="scroll-mt-20 bg-[#F8F7F4] border-t border-[#E5E3DE] py-16 sm:py-20 px-6 sm:px-10">
-          <div class="max-w-[840px] mx-auto editorial-body space-y-6">
-            <h3 class="reveal font-serif-editorial text-[19px] font-bold text-[#1A202C]"><span class="section-num">6.3</span>Validation Test Plan and Proposed Measures</h3>
-            <div class="reveal overflow-x-auto bg-white border border-[#E5E3DE] rounded-[6px]">
-              <div class="px-5 py-3 bg-[#FAF9F6] border-b border-[#E5E3DE] text-xs font-serif-editorial font-bold text-[#1A202C]">
-                Table 6.1 — Prototype Validation Test Plan and Evaluation Metrics
-              </div>
-              <table class="academic-table w-full text-left border-collapse text-[14.5px]">
-                <thead>
-                  <tr class="bg-[#F3F2EE] border-b border-[#E5E3DE] text-[#1A202C] font-serif-editorial text-sm">
-                    <th class="font-bold w-[24%]">Test area</th>
-                    <th class="font-bold w-[38%]">Method</th>
-                    <th class="font-bold w-[38%]">Measure / evidence</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-[#E5E3DE]">
-                  <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Task completion</td><td class="align-top">Complete enrolment and a simulated journey.</td><td class="align-top">Completion rate and steps needing help.</td></tr>
-                  <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Speed</td><td class="align-top">Time scan-to-confirmation across repeated trials.</td><td class="align-top">Median and range of completion time.</td></tr>
-                  <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Matching &amp; spoofing</td><td class="align-top">Controlled consented trials plus photo/video spoof tests.</td><td class="align-top">Match, false-rejection, and spoof-rejection rates.</td></tr>
-                  <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Payment &amp; fallback</td><td class="align-top">Test valid, low-balance, concession, and offline/camera-fault cases.</td><td class="align-top">Accurate fare deduction and smooth card/QR fallback.</td></tr>
-                  <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Accessibility &amp; trust</td><td class="align-top">Collect feedback across diverse commuter profiles.</td><td class="align-top">Perceived fairness, clarity, and opt-in willingness.</td></tr>
-                </tbody>
-              </table>
-            </div>
+          <div class="max-w-[840px] mx-auto editorial-body space-y-5">
+            <h3 class="reveal font-serif-editorial text-[19px] font-bold text-[#1A202C]"><span class="section-num">6.3</span>Validation Test Plan Overview</h3>
+            <p class="reveal">Before requesting live ticketing integration, the prototype is evaluated across seven structured test areas—<strong class="text-[#1A202C]">task completion, scan speed, matching accuracy, spoof resistance, payment logic, failure recovery, and accessibility/trust</strong>—using consented safe test data without claiming production accuracy from a small demo. The complete 7-area test matrix and measures are documented in <button onclick="navigate('appendix-2')" class="text-[#9A6B26] font-semibold underline underline-offset-2 cursor-pointer hover:opacity-75">Appendix 2 (Table A2.2)</button>.</p>
             ${renderPrevNext('prototyping')}
           </div>
         </section>
@@ -1681,12 +1632,7 @@
 
             <div id="sec-7-2" class="reveal scroll-mt-24 space-y-4">
               <h3 class="font-serif-editorial text-[19px] font-bold text-[#1A202C]"><span class="section-num">7.2</span>Pilot Evaluation Indicators</h3>
-              <p>Before expansion, the pilot must be measured against pre-agreed targets across six operational benchmarks (proposed measures, not yet achieved):</p>
-              <ul class="space-y-2 list-disc pl-6">
-                <li><strong class="text-[#1A202C]">Speed &amp; accuracy:</strong> Median scan time vs. card/QR, false rejection rate, zero duplicate charges, 100% spoof rejection.</li>
-                <li><strong class="text-[#1A202C]">Reliability &amp; cost:</strong> Terminal uptime, fallback success rate, mean repair time, and cost per transaction.</li>
-                <li><strong class="text-[#1A202C]">Adoption &amp; equity:</strong> Opt-in retention, withdrawal rate, and satisfaction across older and disabled riders.</li>
-              </ul>
+              <p>Before scaling, the pilot is measured against pre-agreed targets across seven proposed indicators—<strong class="text-[#1A202C]">processing time, transaction accuracy, system reliability, user adoption, user experience, accessibility, and cost efficiency</strong>—to verify measurable benefit without exclusion (full 7-KPI framework in <button onclick="navigate('appendix-5')" class="text-[#9A6B26] font-semibold underline underline-offset-2 cursor-pointer hover:opacity-75">Appendix 5, Table A5.3</button>).</p>
             </div>
           </div>
         </section>
@@ -2039,12 +1985,18 @@
             <div id="sec-10-2" class="reveal scroll-mt-24 space-y-4">
               <h3 class="font-serif-editorial text-[18px] font-bold text-[#1A202C]"><span class="section-num">10.2</span>Recommendations for Implementation and Future Work</h3>
               <ol class="space-y-2.5 list-decimal pl-6">
-                <li>Conduct field co-design with older adults, disabled riders, and cash-reliant commuters before finalising enrolment.</li>
-                <li>Confirm API access, settlement governance, and contractual liability with Hanoi’s transport authority and ticketing operator.</li>
+                <li>Conduct broader passenger research with older adults, disabled riders, occasional travellers, cash-reliant riders, and non-smartphone users.</li>
+                <li>Confirm technical and contractual API feasibility with the Hanoi transport authority and existing ticketing operator.</li>
                 <li>Complete an independent Decree 13/2023/ND-CP privacy and cybersecurity impact assessment before live biometric collection.</li>
-                <li>Validate IP65 terminal accuracy in humid, low-light, and masked-commuter trials to inform formal supplier tenders.</li>
-                <li>Execute the 20-terminal opt-in pilot strictly behind pre-agreed KPI gates while keeping card, QR, and cash channels permanent.</li>
+                <li>Validate the non-production prototype with simulated accounts before requesting live-system access.</li>
+                <li>Obtain formal supplier quotations for IP65 transport-grade hardware, API integration, connectivity, security testing, and lifecycle maintenance.</li>
+                <li>Execute a bounded 20-terminal opt-in pilot only after authority and specialist approval.</li>
+                <li>Retain all existing payment channels permanently and monitor whether FacePay delivers measurable speed gains without increasing exclusion or cost.</li>
               </ol>
+              <div class="bg-white border border-[#E5E3DE] rounded-[6px] p-5 text-[14.5px]">
+                <strong class="text-[#9A6B26] uppercase tracking-wider text-xs block mb-1">Further Research</strong>
+                Further study is required on real-world camera accuracy in humid, low-light, and masked bus/metro conditions, commuter willingness to enrol, biometric legal compliance, integration cost, and measured boarding-time impact.
+              </div>
             </div>
 
             ${renderPrevNext('other-recommendations')}
@@ -2130,9 +2082,10 @@
               <div class="reveal grid grid-cols-1 sm:grid-cols-2 gap-6">
                 ${[
                   { id: 'appendix-1', num: 'Appendix 1', title: 'Group Charter', desc: 'Group Raumania Charter 2026.docx — team roles, communication agreements, and collaboration guidelines.' },
-                  { id: 'appendix-2', num: 'Appendix 2', title: 'Technical Specifications & Prototype', desc: 'Detailed hardware/privacy/accessibility specifications, live web prototype, walkthrough video, and interface screens.' },
+                  { id: 'appendix-2', num: 'Appendix 2', title: 'Technical Specifications, Prototype & Test Plan', desc: 'Hardware/privacy/accessibility specs (Table A2.1), live prototype screens (Figs A2.1–A2.3), and full 7-area test plan (Table A2.2).' },
                   { id: 'appendix-3', num: 'Appendix 3', title: 'Meeting Minutes', desc: 'Five recorded team meetings (29/10/2026 – 9/12/2026) tracking decisions and action items.' },
-                  { id: 'appendix-4', num: 'Appendix 4', title: 'AI Use Statement & Prompt Log', desc: 'Statement on generative AI support (ChatGPT & Antigravity Gemini) and full prompt-use log.' }
+                  { id: 'appendix-4', num: 'Appendix 4', title: 'AI Use Statement & Prompt Log', desc: 'Statement on generative AI support (ChatGPT & Antigravity Gemini), chronological prompt log, and inline screenshots.' },
+                  { id: 'appendix-5', num: 'Appendix 5', title: 'Extended Stakeholder, Outreach & KPI Tables', desc: 'Complete 8-stakeholder matrix (Table A5.1), full multi-channel public engagement plan (Table A5.2), and 7-KPI pilot evaluation framework (Table A5.3).' }
                 ].map(a => `
                   <button onclick="navigate('${a.id}')" class="process-index-card bg-[#F8F7F4] rounded-[4px] p-6 text-left flex flex-col justify-between cursor-pointer group">
                     <div>
@@ -2242,6 +2195,30 @@
                   `).join('')}
                 </div>
               </div>
+
+              <div class="reveal overflow-x-auto bg-white border border-[#E5E3DE] rounded-[6px]">
+                <div class="px-5 py-3 bg-[#FAF9F6] border-b border-[#E5E3DE] text-xs font-serif-editorial font-bold text-[#1A202C]">
+                  Table A2.2 — Complete Seven-Area Prototype Validation Test Plan (Referenced from Section 6.3)
+                </div>
+                <table class="academic-table w-full text-left border-collapse text-[14px]">
+                  <thead>
+                    <tr class="bg-[#F3F2EE] border-b border-[#E5E3DE] text-[#1A202C] font-serif-editorial text-xs uppercase tracking-wider">
+                      <th class="font-bold w-[22%]">Test Area</th>
+                      <th class="font-bold w-[39%]">Method</th>
+                      <th class="font-bold w-[39%]">Measure / Evidence</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[#E5E3DE]">
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Task completion</td><td class="align-top">Ask participants to complete enrolment and a simulated journey.</td><td class="align-top">Completion rate; steps requiring help; participant comments.</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Speed</td><td class="align-top">Time the scan-to-confirmation interaction in repeated trials.</td><td class="align-top">Median and range of completion time.</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Recognition / matching</td><td class="align-top">Use a controlled test set with consent and safe test data.</td><td class="align-top">Correct-match rate and false-rejection rate; do not claim production accuracy from a small demo.</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Spoof resistance</td><td class="align-top">Test safe simulated photo/video attacks in a controlled environment.</td><td class="align-top">Whether the prototype rejects each attempted spoof.</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Payment logic</td><td class="align-top">Test valid balance, insufficient balance, expired account, and concession cases.</td><td class="align-top">Correct approval/rejection and accurate fare calculation.</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Failure recovery</td><td class="align-top">Disable network or simulate camera failure.</td><td class="align-top">Whether the user receives a clear error and switches smoothly to an existing payment method.</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">Accessibility &amp; trust</td><td class="align-top">Seek feedback from diverse passenger profiles.</td><td class="align-top">Understanding, comfort, perceived fairness, and willingness to opt in.</td></tr>
+                  </tbody>
+                </table>
+              </div>
               ${renderPrevNext('appendix-2')}
             </div>
           </article>
@@ -2279,6 +2256,96 @@
                 </table>
               </div>
               ${renderPrevNext('appendix-3')}
+            </div>
+          </article>
+        `;
+      }
+
+      if (pageObj.id === 'appendix-5') {
+        const fullStakeholders = [
+          ['Passengers / commuters', 'Fast boarding, clear fares, choice, reliability, and accessible alternatives.', 'Optional face payment; retain card, QR, bank-card, and other accepted methods; clear error messages.'],
+          ['Older passengers and concession users', 'Simple access to eligible concessions without repeated document checks.', 'Verify eligibility at enrolment using the authorised process; link concession status to the account; no national ID or phone required at every trip.'],
+          ['Passengers with disabilities', 'Accessible camera placement, adequate time, staff assistance, and non-biometric options.', 'Accessible tilt-adjustable installation (1.15–1.55 m) tested with users; never make facial recognition the only route.'],
+          ['Hanoi transport authority / ticketing operator', 'Fare accuracy, interoperability, accountability, cybersecurity, and operational continuity.', 'Use approved API interfaces, audit logs, controlled 20-terminal pilot, and clear service-level responsibilities.'],
+          ['Bus and metro operators / frontline staff', 'Short boarding times, easy fault handling, manageable training, and minimal disruption.', 'Simple staff status dashboard, one-step fallback procedure, maintenance plan, and supplier escalation contacts.'],
+          ['Banks / e-wallet and payment partners', 'Accurate settlement, fraud prevention, and secure data exchange.', 'Tokenised account references and payment confirmation through approved settlement systems.'],
+          ['Technology supplier / system integrator', 'Clear specifications, support obligations, and safe integration.', 'Documented procurement requirements, testing criteria, warranty SLAs, and REST APIs.'],
+          ['Community and civil-society representatives', 'Fair access, privacy, transparency, and public trust.', 'Public consultation, bilingual plain-language notices, Decree 13/2023/ND-CP opt-in consent, and independent pilot review.']
+        ];
+
+        const fullKpis = [
+          ['Processing time', 'Median authentication and fare-confirmation time compared with existing contactless card and QR methods.'],
+          ['Transaction accuracy', 'Successful transaction rate, false rejection rate, and zero incorrect or duplicate-charge rate.'],
+          ['System reliability', 'Terminal uptime, network-related fallback rate, and average repair time (MTTR).'],
+          ['User adoption', 'Proportion of commuters who voluntarily enrol, continue using FacePay, or withdraw consent.'],
+          ['User experience', 'Passenger satisfaction and trust scores disaggregated across commuter age and accessibility groups.'],
+          ['Accessibility', 'Accessibility-related complaints, use of alternative payment channels, and evidence of zero passenger exclusion.'],
+          ['Cost efficiency', 'Cost per successful verified transaction and actual total cost of ownership versus pilot budget.']
+        ];
+
+        return `
+          ${renderSubPageBanner(pageObj, 'Appendix 5: Extended Stakeholder, Outreach & KPI Tables')}
+          <article class="bg-white py-16 sm:py-20 px-6 sm:px-10">
+            <div class="max-w-[960px] mx-auto editorial-body space-y-12">
+              <div class="reveal overflow-x-auto bg-white border border-[#E5E3DE] rounded-[6px]">
+                <div class="px-5 py-3 bg-[#FAF9F6] border-b border-[#E5E3DE] text-xs font-serif-editorial font-bold text-[#1A202C]">
+                  Table A5.1 — Complete Eight-Stakeholder Needs &amp; Design Response Matrix (Referenced from Section 2.3)
+                </div>
+                <table class="academic-table w-full text-left border-collapse text-[14px]">
+                  <thead>
+                    <tr class="bg-[#F3F2EE] border-b border-[#E5E3DE] text-[#1A202C] font-serif-editorial text-xs uppercase tracking-wider">
+                      <th class="font-bold w-[25%]">Stakeholder</th>
+                      <th class="font-bold w-[36%]">Needs / Concerns</th>
+                      <th class="font-bold w-[39%]">Design Response</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[#E5E3DE]">
+                    ${fullStakeholders.map(([s, n, r]) => `
+                      <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">${s}</td><td class="align-top">${n}</td><td class="align-top text-stone-700">${r}</td></tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="reveal overflow-x-auto bg-white border border-[#E5E3DE] rounded-[6px]">
+                <div class="px-5 py-3 bg-[#FAF9F6] border-b border-[#E5E3DE] text-xs font-serif-editorial font-bold text-[#1A202C]">
+                  Table A5.2 — Full Multi-Channel Promotion &amp; Public Engagement Plan (Referenced from Section 5.5)
+                </div>
+                <table class="academic-table w-full text-left border-collapse text-[14px]">
+                  <thead>
+                    <tr class="bg-[#F3F2EE] border-b border-[#E5E3DE] text-[#1A202C] font-serif-editorial text-xs uppercase tracking-wider">
+                      <th class="font-bold w-[26%]">Engagement Pillar</th>
+                      <th class="font-bold">Detailed Channels, Target Audiences &amp; Privacy Disclosures</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[#E5E3DE]">
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">1. Raise Public Awareness</td><td class="align-top"><strong>VNeID &amp; SMS:</strong> official announcements, enrolment steps, and privacy notices. <strong>Bus &amp; metro audio:</strong> station speakers and onboard announcements. <strong>Traditional media:</strong> local radio, newspapers, and TV for less digital riders. <strong>On-site signage:</strong> bilingual posters and step-by-step instructions at pilot stops.</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">2. Demonstrate Practical Benefits</td><td class="align-top"><strong>Working adults:</strong> eliminates searching for cash, cards, or phones during rush hour. <strong>Middle-aged riders:</strong> highlights savings on fuel, parking, and maintenance while easing congestion. <strong>Older passengers:</strong> assisted counter enrolment and clear explanations while keeping existing passes. <strong>Children &amp; tourists:</strong> simple instructions and immediate card/QR/cash options.</td></tr>
+                    <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">3. Build Trust Through Transparency</td><td class="align-top">Plain-language disclosure of (a) what facial data is collected and why, (b) how templates are encrypted and who can access them, (c) retention limits, (d) how to withdraw consent or request immediate deletion, and (e) all non-biometric alternatives available.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="reveal overflow-x-auto bg-white border border-[#E5E3DE] rounded-[6px]">
+                <div class="px-5 py-3 bg-[#FAF9F6] border-b border-[#E5E3DE] text-xs font-serif-editorial font-bold text-[#1A202C]">
+                  Table A5.3 — Complete Seven-KPI Pilot Evaluation Framework (Referenced from Section 7.2)
+                </div>
+                <table class="academic-table w-full text-left border-collapse text-[14px]">
+                  <thead>
+                    <tr class="bg-[#F3F2EE] border-b border-[#E5E3DE] text-[#1A202C] font-serif-editorial text-xs uppercase tracking-wider">
+                      <th class="font-bold w-[26%]">Evaluation Indicator</th>
+                      <th class="font-bold">Proposed Measurement Basis (Targets Set Prior to Pilot)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[#E5E3DE]">
+                    ${fullKpis.map(([k, d]) => `
+                      <tr class="hover:bg-[#FAF9F6]"><td class="font-semibold text-[#1A202C] align-top">${k}</td><td class="align-top">${d}</td></tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+
+              ${renderPrevNext('appendix-5')}
             </div>
           </article>
         `;
