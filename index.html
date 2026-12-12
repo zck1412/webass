@@ -948,23 +948,33 @@
               `).join('')}
             </div>
 
-            <!-- Document Visual Archive (Organized Stacked Decks -> Translucent Scroll Gallery) -->
-            <div class="reveal mt-16 pt-12 border-t border-[#E5E3DE] space-y-10">
-              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <!-- Key Project Highlights Strip (Replaces Visual Archive on Home; Visual Archive Moved to Appendices) -->
+            <div class="reveal mt-16 pt-12 border-t border-[#E5E3DE] space-y-6">
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                 <div>
-                  <div class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9A6B26] mb-2">Report Visual Archive</div>
-                  <h3 class="font-serif-editorial text-2xl font-bold text-[#1A202C]">All Document Figures &amp; Evidence</h3>
+                  <div class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9A6B26] mb-1.5">At a Glance</div>
+                  <h3 class="font-serif-editorial text-xl font-bold text-[#1A202C]">Proposal Highlights</h3>
                 </div>
-                <button onclick="openGalleryModal('all')" class="cta-text-link shrink-0 text-xs font-semibold uppercase tracking-[0.14em] text-[#1A202C] hover:text-[#9A6B26] border-b border-[#9A6B26] pb-1 transition cursor-pointer">
-                  View All 19 Figures <span class="arrow-next ml-1">→</span>
+                <button onclick="navigate('appendices')" class="cta-text-link shrink-0 text-xs font-semibold uppercase tracking-[0.14em] text-[#1A202C] hover:text-[#9A6B26] border-b border-[#9A6B26] pb-1 transition cursor-pointer">
+                  Browse Visual Archive in Appendices <span class="arrow-next ml-1">→</span>
                 </button>
               </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                ${renderStackCard('context', 'Context & Transit Options', 'Sections 1, 2, 4 & 9.2')}
-                ${renderStackCard('diagrams', 'Diagrams & Matrices', 'Sections 4.4, 5.2, 5.4 & 9.1')}
-                ${renderStackCard('prototype', 'Prototype Screens', 'Appendix 2 UI')}
-                ${renderStackCard('prompts', 'AI Prompt Evidence', 'Appendix 4 Logs')}
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-white border border-[#E5E3DE] rounded-[6px] p-5 space-y-1.5">
+                  <div class="font-serif-editorial text-xl font-bold text-[#9A6B26]">128 Routes · 2 Metro</div>
+                  <div class="text-xs font-semibold uppercase tracking-wider text-[#1A202C]">Interoperable Extension</div>
+                  <p class="text-[13.5px] text-stone-600 leading-relaxed !mb-0">Connects via API to Hanoi’s June 2026 integrated e-ticketing ecosystem without replacing cards or QR.</p>
+                </div>
+                <div class="bg-white border border-[#E5E3DE] rounded-[6px] p-5 space-y-1.5">
+                  <div class="font-serif-editorial text-xl font-bold text-[#9A6B26]">US$36,000 Pilot</div>
+                  <div class="text-xs font-semibold uppercase tracking-wider text-[#1A202C]">20-Terminal Bounded Rollout</div>
+                  <p class="text-[13.5px] text-stone-600 leading-relaxed !mb-0">Publicly funded proof-of-concept with strict KPI decision gates and zero extra fee for commuters.</p>
+                </div>
+                <div class="bg-white border border-[#E5E3DE] rounded-[6px] p-5 space-y-1.5">
+                  <div class="font-serif-editorial text-xl font-bold text-[#9A6B26]">100% Opt-In</div>
+                  <div class="text-xs font-semibold uppercase tracking-wider text-[#1A202C]">Privacy &amp; Inclusive Parity</div>
+                  <p class="text-[13.5px] text-stone-600 leading-relaxed !mb-0">Decree 13/2023/ND-CP consent, ISO/IEC 30107-3 liveness, and instant card, QR, and cash fallbacks.</p>
+                </div>
               </div>
             </div>
 
@@ -2097,6 +2107,34 @@
                   </button>
                 `).join('')}
               </div>
+
+              <!-- Decorated Report Visual Archive Showcase (Moved from Home for Better Reading Flow) -->
+              <div class="reveal mt-12 rounded-[10px] border border-[#E5E3DE] bg-gradient-to-b from-[#FAF9F6] to-[#F4F1EA] p-6 sm:p-9 shadow-[0_12px_36px_rgba(18,16,14,0.05)] space-y-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#E5E3DE]">
+                  <div class="space-y-1.5">
+                    <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9A6B26]">
+                      <span class="w-5 h-px bg-[#9A6B26]"></span>
+                      <span>Report Visual Archive • 19 Figures · 4 Collections</span>
+                    </div>
+                    <h2 class="font-serif-editorial text-2xl sm:text-[26px] font-bold text-[#1A202C]">All Document Figures &amp; Visual Evidence</h2>
+                    <p class="text-sm text-stone-600 max-w-2xl !mb-0">
+                      Click any curated card stack below to open the full-screen scrollable archive of context photos, decision matrices, prototype screens, and AI prompt logs.
+                    </p>
+                  </div>
+                  <button onclick="openGalleryModal('all')" class="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-[5px] bg-[#1A202C] hover:bg-[#9A6B26] text-white text-xs font-semibold uppercase tracking-[0.14em] transition shadow-sm cursor-pointer">
+                    <span>Open All 19 Figures</span>
+                    <span>→</span>
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pt-2">
+                  ${renderStackCard('context', 'Context & Transit Options', 'Sections 1, 2, 4 & 9.3')}
+                  ${renderStackCard('diagrams', 'Diagrams & Matrices', 'Sections 4.4, 5.2, 5.4 & 9.1')}
+                  ${renderStackCard('prototype', 'Prototype Screens', 'Appendix 2 UI')}
+                  ${renderStackCard('prompts', 'AI Prompt Evidence', 'Appendix 4 Logs')}
+                </div>
+              </div>
+
               ${renderPrevNext('appendices')}
             </div>
           </article>
